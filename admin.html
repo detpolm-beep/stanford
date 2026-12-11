@@ -1,0 +1,1616 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Stanford School — Boshqaruv Tizimi</title>
+<script src="app-sync.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07091a;--sb:#04060f;--card:rgba(255,255,255,.04);
+  --b1:rgba(255,255,255,.07);--b2:rgba(255,255,255,.12);
+  --blue:#3b82f6;--blue2:#1d4ed8;--gold:#f59e0b;--green:#10b981;
+  --red:#ef4444;--purple:#8b5cf6;--orange:#f97316;
+  --t1:rgba(255,255,255,.9);--t2:rgba(255,255,255,.52);--t3:rgba(255,255,255,.26);
+  --r:13px;--tr:all .2s ease
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--t1);min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse 700px 500px at -5% -5%,rgba(59,130,246,.11),transparent),
+             radial-gradient(ellipse 600px 400px at 105% 105%,rgba(139,92,246,.07),transparent)}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;font-family:'Inter',sans-serif}
+input,select,textarea{font-family:'Inter',sans-serif}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.09);border-radius:2px}
+
+/* ══ SCREENS ══ */
+.scr{display:none;position:relative;z-index:1;min-height:100vh;
+     align-items:center;justify-content:center;padding:1.5rem}
+.scr.on{display:flex}
+.layout{display:none;position:relative;z-index:1}
+.layout.on{display:block}
+
+/* ══ FORM helpers ══ */
+.fg{margin-bottom:.85rem}
+.fg label{display:block;font-size:.73rem;font-weight:600;color:var(--t2);margin-bottom:.34rem}
+.fi{width:100%;padding:.7rem .95rem;background:rgba(255,255,255,.06);
+   border:1.5px solid var(--b1);border-radius:10px;color:var(--t1);
+   font-size:.86rem;outline:none;transition:var(--tr)}
+.fi::placeholder{color:var(--t3)}
+.fi:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(59,130,246,.13)}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.frow3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.8rem}
+.err-box{display:none;color:#f87171;font-size:.74rem;font-weight:600;
+         margin-bottom:.7rem;background:rgba(239,68,68,.08);
+         border:1px solid rgba(239,68,68,.2);border-radius:8px;padding:.5rem .8rem}
+
+/* ══ BUTTONS ══ */
+.btn{display:inline-flex;align-items:center;gap:5px;padding:.52rem 1.1rem;
+     border-radius:9px;border:none;font-size:.78rem;font-weight:700;transition:var(--tr)}
+.btn:disabled{opacity:.38;cursor:not-allowed}
+.btn-blue{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;
+          box-shadow:0 3px 14px rgba(59,130,246,.28)}
+.btn-blue:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 6px 20px rgba(59,130,246,.42)}
+.btn-green{background:linear-gradient(135deg,var(--green),#059669);color:#fff;
+           box-shadow:0 3px 14px rgba(16,185,129,.25)}
+.btn-green:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 6px 20px rgba(16,185,129,.4)}
+.btn-gold{background:linear-gradient(135deg,var(--gold),#d97706);color:#1a1100;
+          box-shadow:0 3px 14px rgba(245,158,11,.25)}
+.btn-gold:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 6px 20px rgba(245,158,11,.4)}
+.btn-red{background:linear-gradient(135deg,var(--red),#dc2626);color:#fff;
+         box-shadow:0 3px 14px rgba(239,68,68,.22)}
+.btn-red:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 6px 20px rgba(239,68,68,.38)}
+.btn-ghost{background:rgba(255,255,255,.06);border:1px solid var(--b2);color:var(--t2)}
+.btn-ghost:hover:not(:disabled){background:rgba(255,255,255,.1);color:var(--t1)}
+.btn-purple{background:linear-gradient(135deg,var(--purple),#6d28d9);color:#fff;
+            box-shadow:0 3px 14px rgba(139,92,246,.25)}
+.btn-purple:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 6px 20px rgba(139,92,246,.4)}
+.btn-sm{padding:.34rem .75rem;font-size:.7rem}
+
+/* ══ BADGES ══ */
+.bx{display:inline-flex;align-items:center;gap:3px;padding:.19rem .58rem;
+    border-radius:6px;font-size:.67rem;font-weight:700;white-space:nowrap}
+.b-blue{background:rgba(59,130,246,.12);color:#93c5fd;border:1px solid rgba(59,130,246,.2)}
+.b-gold{background:rgba(245,158,11,.12);color:#fbbf24;border:1px solid rgba(245,158,11,.2)}
+.b-green{background:rgba(16,185,129,.12);color:#34d399;border:1px solid rgba(16,185,129,.2)}
+.b-red{background:rgba(239,68,68,.12);color:#f87171;border:1px solid rgba(239,68,68,.2)}
+.b-purple{background:rgba(139,92,246,.12);color:#c4b5fd;border:1px solid rgba(139,92,246,.2)}
+.b-orange{background:rgba(249,115,22,.12);color:#fdba74;border:1px solid rgba(249,115,22,.2)}
+.b-gray{background:rgba(255,255,255,.06);color:var(--t2);border:1px solid var(--b1)}
+
+/* ══ TABLE ══ */
+.tbl{width:100%;border-collapse:collapse;font-size:.79rem}
+.tbl th{padding:.6rem .85rem;text-align:left;font-size:.65rem;font-weight:700;
+        color:var(--t3);text-transform:uppercase;letter-spacing:.7px;
+        border-bottom:1px solid var(--b1)}
+.tbl td{padding:.66rem .85rem;border-bottom:1px solid rgba(255,255,255,.03);vertical-align:middle}
+.tbl tbody tr:nth-child(even) td{background:rgba(255,255,255,.015)}
+.tbl tbody tr:hover td{background:rgba(255,255,255,.04)}
+.tbl tr:last-child td{border-bottom:none}
+.tbl-empty{text-align:center;padding:2.5rem;color:var(--t3);font-size:.8rem}
+
+/* ══ TOGGLE ══ */
+.tg{position:relative;width:40px;height:22px;flex-shrink:0}
+.tg input{display:none}
+.tg-t{position:absolute;inset:0;background:rgba(255,255,255,.08);border-radius:11px;cursor:pointer;transition:.28s}
+.tg input:checked+.tg-t{background:var(--blue)}
+.tg-t::after{content:'';position:absolute;width:16px;height:16px;background:#fff;
+             border-radius:50%;top:3px;left:3px;transition:.28s;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.tg input:checked+.tg-t::after{left:21px}
+
+/* ══ CARD ══ */
+.card{background:var(--card);border:1px solid var(--b1);border-radius:var(--r);padding:1.25rem;margin-bottom:1.25rem}
+.ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.1rem;flex-wrap:wrap;gap:.6rem}
+.ch h3{font-size:.9rem;font-weight:700}
+.ch-s{font-size:.71rem;color:var(--t3);margin-top:.1rem}
+
+/* ══ GRADE CHECKBOXES ══ */
+.gcgrid{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.4rem}
+.gcitem{display:flex;align-items:center;gap:4px;padding:.38rem .65rem;
+        border-radius:8px;border:1.5px solid var(--b1);background:rgba(255,255,255,.04);
+        cursor:pointer;font-size:.74rem;font-weight:600;transition:var(--tr);user-select:none}
+.gcitem input{display:none}
+.gcitem.sel{background:rgba(59,130,246,.15);border-color:rgba(59,130,246,.35);color:#93c5fd}
+.gcitem:hover:not(.sel){border-color:var(--b2);background:rgba(255,255,255,.07)}
+
+/* ══ CZ ROW ══ */
+.czrow{display:flex;align-items:center;justify-content:space-between;
+       padding:.54rem 0;border-bottom:1px solid rgba(255,255,255,.035)}
+.czrow:last-child{border-bottom:none}
+.czlbl{font-size:.78rem;color:var(--t1)}
+.czhint{font-size:.67rem;color:var(--t3);margin-top:.05rem}
+
+/* ══ NOTIF ══ */
+.nlist{display:flex;flex-direction:column;gap:.5rem;max-height:440px;overflow-y:auto}
+.nitem{display:flex;align-items:flex-start;gap:.75rem;padding:.82rem .9rem;
+       background:rgba(255,255,255,.04);border:1px solid var(--b1);
+       border-radius:11px;transition:var(--tr)}
+.nitem.new{border-color:rgba(59,130,246,.22);background:rgba(59,130,246,.06)}
+.nitem.grant{border-color:rgba(245,158,11,.2);background:rgba(245,158,11,.04)}
+.nitem.reg{border-color:rgba(16,185,129,.2);background:rgba(16,185,129,.04)}
+.nitem.staff{border-color:rgba(139,92,246,.2);background:rgba(139,92,246,.04)}
+.nbody strong{font-size:.79rem;display:block;margin-bottom:.13rem}
+.nbody span{font-size:.72rem;color:var(--t2)}
+.ntime{font-size:.66rem;color:var(--t3);white-space:nowrap;flex-shrink:0}
+
+/* ══ ANNOUNCE ══ */
+.aitem{display:flex;align-items:flex-start;gap:.7rem;padding:.82rem .9rem;
+       background:rgba(255,255,255,.04);border:1px solid var(--b1);
+       border-radius:11px;margin-bottom:.45rem}
+.abody strong{font-size:.79rem;display:block;margin-bottom:.12rem}
+.abody span{font-size:.72rem;color:var(--t2)}
+
+/* ══ BAR CHART ══ */
+.bchart{display:flex;align-items:flex-end;gap:.36rem;height:68px;margin-top:.45rem}
+.bcol{flex:1;display:flex;flex-direction:column;align-items:center;gap:.2rem}
+.bfill{width:100%;border-radius:4px 4px 0 0;min-height:3px;
+       background:linear-gradient(180deg,#3b82f6,#1d4ed8);transition:height .55s ease}
+.blbl{font-size:.57rem;color:var(--t3)}
+
+/* ══════════════════════════════
+   LOGIN PAGE
+══════════════════════════════ */
+.login-card{background:rgba(255,255,255,.055);border:1px solid var(--b2);border-radius:22px;
+            padding:2.6rem 2.3rem;width:100%;max-width:400px;
+            backdrop-filter:blur(20px);box-shadow:0 30px 80px rgba(0,0,0,.5);
+            animation:ci .4s cubic-bezier(.34,1.2,.64,1)}
+@keyframes ci{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.logo-box{text-align:center;margin-bottom:1.8rem}
+.logo-shield{width:74px;height:74px;border-radius:20px;margin:0 auto .85rem;
+             background:linear-gradient(135deg,#3b82f6,#1d4ed8);
+             display:flex;align-items:center;justify-content:center;
+             box-shadow:0 12px 35px rgba(59,130,246,.42);position:relative;overflow:hidden}
+.logo-shield::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,.18),transparent)}
+.logo-shield svg{width:46px;height:46px;position:relative;z-index:1}
+.logo-box h1{font-size:1.45rem;font-weight:800;letter-spacing:-.3px}
+.logo-box p{font-size:.79rem;color:var(--t2);margin-top:.28rem}
+
+/* Tab switcher */
+.ltabs{display:flex;background:rgba(255,255,255,.05);border:1px solid var(--b1);
+       border-radius:11px;padding:3px;margin-bottom:1.5rem;gap:2px}
+.ltab{flex:1;padding:.48rem .3rem;border-radius:8px;border:none;background:transparent;
+      color:var(--t2);font-size:.73rem;font-weight:600;transition:var(--tr);white-space:nowrap}
+.ltab.on{background:var(--blue);color:#fff;box-shadow:0 3px 12px rgba(59,130,246,.35)}
+.ltab:hover:not(.on){color:var(--t1);background:rgba(255,255,255,.06)}
+
+.hint-box{background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.18);
+          border-radius:9px;padding:.6rem .85rem;font-size:.73rem;
+          color:rgba(245,158,11,.82);margin-top:.9rem;line-height:1.65}
+
+/* ══════════════════════════════
+   ADMIN LAYOUT
+══════════════════════════════ */
+/* Sidebar */
+.sb{position:fixed;top:0;left:0;width:248px;height:100vh;background:var(--sb);
+    border-right:1px solid var(--b1);backdrop-filter:blur(20px);
+    display:flex;flex-direction:column;z-index:200}
+.sb-head{padding:1.15rem 1.1rem;border-bottom:1px solid var(--b1);
+         display:flex;align-items:center;gap:9px}
+.sb-ic{width:36px;height:36px;border-radius:9px;flex-shrink:0;
+       background:linear-gradient(135deg,var(--blue),var(--blue2));
+       display:flex;align-items:center;justify-content:center;
+       box-shadow:0 4px 14px rgba(59,130,246,.35)}
+.sb-ic svg{width:24px;height:24px}
+.sb-brand .sb-m{font-size:.84rem;font-weight:800;letter-spacing:.4px}
+.sb-brand .sb-s{font-size:.58rem;color:var(--gold);letter-spacing:2px;font-weight:600;text-transform:uppercase}
+.sbnav{padding:.65rem .65rem;flex:1;overflow-y:auto}
+.sbnav::-webkit-scrollbar{width:3px}
+.ni{display:flex;align-items:center;gap:8px;padding:.62rem .85rem;border-radius:9px;
+    color:var(--t2);font-size:.8rem;font-weight:500;transition:var(--tr);
+    cursor:pointer;position:relative;user-select:none;margin-bottom:.1rem}
+.ni:hover{background:rgba(255,255,255,.055);color:var(--t1)}
+.ni.on{background:linear-gradient(135deg,rgba(59,130,246,.18),rgba(59,130,246,.07));
+       color:#60a5fa;border:1px solid rgba(59,130,246,.2)}
+.ni .ico{font-size:.9rem;width:18px;text-align:center;flex-shrink:0}
+.ni .nbg{position:absolute;right:.8rem;background:var(--red);color:#fff;
+         font-size:.59rem;font-weight:700;padding:.1rem .38rem;border-radius:5px;min-width:16px;text-align:center}
+.sbsep{height:1px;background:var(--b1);margin:.4rem .85rem}
+.sb-foot{padding:.8rem .9rem;border-top:1px solid var(--b1)}
+.sb-usr{display:flex;align-items:center;gap:8px;margin-bottom:.62rem}
+.sb-av{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#b45309);
+       display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.78rem;color:#1a1100;flex-shrink:0}
+.sb-uname{font-size:.77rem;font-weight:600}
+.sb-urole{font-size:.65rem;color:var(--t3);margin-top:.04rem}
+.sb-out{width:100%;padding:.44rem;border-radius:8px;border:1px solid var(--b1);
+        background:transparent;color:var(--t3);font-size:.72rem;font-weight:600;transition:var(--tr)}
+.sb-out:hover{background:rgba(239,68,68,.1);border-color:rgba(239,68,68,.22);color:#fca5a5}
+
+/* Topbar */
+.topbar{position:fixed;top:0;left:248px;right:0;height:52px;z-index:100;
+        background:rgba(4,6,15,.92);border-bottom:1px solid var(--b1);
+        backdrop-filter:blur(14px);display:flex;align-items:center;
+        justify-content:space-between;padding:0 1.6rem}
+.tb-l{font-size:.81rem;color:var(--t2);font-weight:500}
+.tb-r{display:flex;align-items:center;gap:.75rem}
+.live{display:flex;align-items:center;gap:5px;background:rgba(16,185,129,.1);
+      border:1px solid rgba(16,185,129,.2);color:#34d399;
+      padding:.2rem .65rem;border-radius:13px;font-size:.67rem;font-weight:700}
+.live::before{content:'';width:5px;height:5px;background:#34d399;border-radius:50%;animation:lp 2s infinite}
+@keyframes lp{0%,100%{opacity:1}50%{opacity:.2}}
+.tb-clk{font-size:.73rem;color:var(--t3);font-variant-numeric:tabular-nums}
+.tb-back{display:flex;align-items:center;gap:4px;padding:.35rem .85rem;border-radius:8px;
+         border:1px solid var(--b2);background:rgba(255,255,255,.04);
+         color:var(--t2);font-size:.74rem;font-weight:600;transition:var(--tr)}
+.tb-back:hover{background:rgba(255,255,255,.09);color:var(--t1)}
+
+/* Main */
+.main{margin-left:248px;padding:calc(52px + 1.6rem) 1.6rem 2rem}
+.panel{display:none}
+.panel.on{display:block}
+.ph{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1.5rem;flex-wrap:wrap;gap:.8rem}
+.ph-title{font-size:1.3rem;font-weight:800;letter-spacing:-.3px}
+.ph-sub{font-size:.74rem;color:var(--t3);margin-top:.14rem}
+
+/* Stat grid */
+.sg{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.5rem}
+.sc{background:var(--card);border:1px solid var(--b1);border-radius:var(--r);
+    padding:1.25rem;transition:var(--tr);position:relative;overflow:hidden}
+.sc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--sc,transparent)}
+.sc:hover{background:rgba(255,255,255,.065);transform:translateY(-2px)}
+.sc-ico{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;
+        justify-content:center;font-size:1.2rem;margin-bottom:.8rem;
+        background:var(--sci);border:1px solid var(--scb)}
+.sc-val{font-size:1.7rem;font-weight:800;color:var(--scv);margin-bottom:.08rem}
+.sc-lbl{font-size:.67rem;color:var(--t3);text-transform:uppercase;letter-spacing:.65px;font-weight:600}
+
+/* Staff tabs inside panel */
+.stabs{display:flex;gap:.45rem;margin-bottom:1.2rem;flex-wrap:wrap}
+.stab{padding:.46rem 1rem;border-radius:8px;border:1px solid var(--b2);
+      background:rgba(255,255,255,.04);color:var(--t2);font-size:.77rem;
+      font-weight:600;transition:var(--tr)}
+.stab.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.stab:hover:not(.on){background:rgba(255,255,255,.08);color:var(--t1)}
+
+/* Form section */
+.fsec{background:rgba(255,255,255,.03);border:1px solid var(--b1);
+      border-radius:var(--r);padding:1.15rem;margin-bottom:1.1rem}
+.fsec h4{font-size:.8rem;font-weight:700;margin-bottom:.85rem;padding-bottom:.55rem;
+         border-bottom:1px solid var(--b1);display:flex;align-items:center;gap:6px}
+
+/* Search */
+.sinp{padding:.5rem .88rem;background:rgba(255,255,255,.06);border:1.5px solid var(--b1);
+      border-radius:9px;color:var(--t1);font-size:.79rem;outline:none;transition:var(--tr)}
+.sinp:focus{border-color:var(--blue)}
+.sinp::placeholder{color:var(--t3)}
+
+/* Preview */
+.pvbox{background:rgba(0,0,0,.3);border:1px solid var(--b1);border-radius:12px;padding:1.25rem;text-align:center}
+.pv-ic{width:64px;height:64px;border-radius:16px;margin:0 auto .8rem;
+       display:flex;align-items:center;justify-content:center;font-size:2rem;transition:.3s}
+.pv-nm{font-size:1.1rem;font-weight:800;transition:.3s}
+.pv-tg{font-size:.69rem;color:var(--t3)}
+
+/* ══════════════════════════════
+   COORDINATOR + STAFF PORTALS
+══════════════════════════════ */
+.portal{display:none;position:relative;z-index:1;min-height:100vh}
+.portal.on{display:block}
+.ptopbar{padding:.9rem 1.8rem;display:flex;align-items:center;
+         justify-content:space-between;flex-wrap:wrap;gap:.8rem;
+         border-bottom:1px solid rgba(255,255,255,.1)}
+.pto-left{display:flex;align-items:center;gap:.75rem}
+.pto-logoic{width:38px;height:38px;border-radius:10px;
+            display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+.pto-brand strong{display:block;font-size:.9rem;font-weight:800;color:#fff}
+.pto-brand span{font-size:.68rem;color:rgba(255,255,255,.45)}
+.pto-right{display:flex;align-items:center;gap:.65rem}
+.pto-av{width:34px;height:34px;border-radius:50%;display:flex;
+        align-items:center;justify-content:center;font-weight:800;font-size:.82rem;color:#fff}
+.pto-nm strong{display:block;font-size:.82rem;color:#fff}
+.pto-nm span{font-size:.67rem;color:rgba(255,255,255,.45)}
+.pbody{max-width:980px;margin:0 auto;padding:2rem 1.5rem}
+.ptabs{display:flex;gap:.45rem;margin-bottom:1.3rem;flex-wrap:wrap}
+.ptab{padding:.46rem 1rem;border-radius:8px;border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.05);color:rgba(255,255,255,.6);
+      font-size:.78rem;font-weight:600;transition:var(--tr)}
+.ptab.on{background:var(--green);border-color:var(--green);color:#fff}
+.ptab:hover:not(.on){background:rgba(255,255,255,.09);color:#fff}
+.ppanel{display:none}
+.ppanel.on{display:block}
+
+/* Welcome card */
+.wcard{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);
+       border-radius:var(--r);padding:2rem;text-align:center;margin-bottom:1.3rem}
+.wcard-ico{font-size:3.5rem;margin-bottom:.7rem}
+.wcard h2{font-size:1.4rem;font-weight:800;margin-bottom:.35rem}
+.wcard p{font-size:.85rem;color:var(--t2);line-height:1.65}
+
+@media(max-width:880px){
+  .sb{width:52px}.sb-brand,.ni span:not(.ico),.sb-uname,.sb-urole,.sb-out{display:none}
+  .ni{justify-content:center;padding:.62rem}.main{margin-left:52px}.topbar{left:52px}
+  .sg{grid-template-columns:repeat(2,1fr)}.frow,.frow3{grid-template-columns:1fr}
+}
+@media(max-width:560px){.sg{grid-template-columns:1fr 1fr}.main{padding:calc(52px + .9rem) .9rem 1.5rem}}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     SCREEN 1 — LOGIN
+══════════════════════════════════════════ -->
+<div class="scr on" id="sLogin">
+<div class="login-card">
+
+  <div class="logo-box">
+    <div class="logo-shield">
+      <svg viewBox="0 0 52 52" fill="none">
+        <path d="M26 5L7 13V27C7 38 15.5 47.8 26 49.8C36.5 47.8 45 38 45 27V13L26 5Z" fill="#f59e0b"/>
+        <path d="M20 27L16 31L20.5 35.5L36 20" stroke="#1d4ed8" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <h1>Stanford School</h1>
+    <p>Boshqaruv tizimi</p>
+  </div>
+
+  <!-- Tab switcher -->
+  <div class="ltabs">
+    <button class="ltab on" onclick="lTab('admin',this)">🔐 Admin</button>
+    <button class="ltab" onclick="lTab('coord',this)">🎯 Koordinator</button>
+    <button class="ltab" onclick="lTab('staff',this)">👔 Ustoz/Direktor</button>
+  </div>
+
+  <!-- Admin -->
+  <div id="lf-admin">
+    <div class="fg"><label>Login</label><input class="fi" id="li-l" placeholder="admin" autocomplete="username"></div>
+    <div class="fg"><label>Parol</label><input class="fi" id="li-p" type="password" placeholder="••••••••" autocomplete="current-password"></div>
+    <div class="err-box" id="le-admin">❌ Login yoki parol noto'g'ri!</div>
+    <button class="btn btn-blue" style="width:100%;padding:.82rem;font-size:.9rem" onclick="doAdminLogin()">Kirish →</button>
+    <div class="hint-box">💡 Admin: <strong>admin</strong> / <strong>stanford2024</strong></div>
+  </div>
+
+  <!-- Koordinator -->
+  <div id="lf-coord" style="display:none">
+    <div class="fg"><label>Email</label><input class="fi" id="lc-e" placeholder="koordinator@email.com" autocomplete="email"></div>
+    <div class="fg"><label>Parol</label><input class="fi" id="lc-p" type="password" placeholder="••••••••"></div>
+    <div class="err-box" id="le-coord">❌ Email yoki parol noto'g'ri!</div>
+    <button class="btn btn-green" style="width:100%;padding:.82rem;font-size:.9rem" onclick="doCoordLogin()">Kirish →</button>
+  </div>
+
+  <!-- Ustoz / Direktor -->
+  <div id="lf-staff" style="display:none">
+    <div class="fg"><label>Email</label><input class="fi" id="ls-e" placeholder="email@school.uz" autocomplete="email"></div>
+    <div class="fg"><label>Parol</label><input class="fi" id="ls-p" type="password" placeholder="••••••••"></div>
+    <div class="err-box" id="le-staff">❌ Email yoki parol noto'g'ri!</div>
+    <button class="btn btn-purple" style="width:100%;padding:.82rem;font-size:.9rem" onclick="doStaffLogin()">Kirish →</button>
+  </div>
+
+  <div style="text-align:center;margin-top:1.1rem">
+    <a href="index.html" style="font-size:.74rem;color:var(--t3);transition:color .2s" onmouseover="this.style.color='var(--t2)'" onmouseout="this.style.color='var(--t3)'">← Stanford School saytiga qaytish</a>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SCREEN 2 — ADMIN LAYOUT
+══════════════════════════════════════════ -->
+<div class="layout" id="lAdmin">
+
+  <!-- Sidebar -->
+  <div class="sb">
+    <div class="sb-head">
+      <div class="sb-ic"><svg viewBox="0 0 52 52" fill="none"><path d="M26 5L7 13V27C7 38 15.5 47.8 26 49.8C36.5 47.8 45 38 45 27V13L26 5Z" fill="#f59e0b"/><path d="M20 27L16 31L20.5 35.5L36 20" stroke="#1d4ed8" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="sb-brand"><div class="sb-m">STANFORD</div><div class="sb-s">Admin Panel</div></div>
+    </div>
+    <nav class="sbnav">
+      <div class="ni on" onclick="goP('dash')" id="t-dash"><span class="ico">📊</span><span>Dashboard</span></div>
+      <div class="ni" onclick="goP('students')" id="t-students"><span class="ico">👥</span><span>O'quvchilar</span><span class="nbg" id="nb-st">0</span></div>
+      <div class="ni" onclick="goP('scores')" id="t-scores"><span class="ico">🧩</span><span>Quiz natijalari</span></div>
+      <div class="ni" onclick="goP('staff')" id="t-staff"><span class="ico">👔</span><span>Xodimlar</span><span class="nbg" id="nb-sf" style="display:none">0</span></div>
+      <div class="sbsep"></div>
+      <div class="ni" onclick="goP('teachers')" id="t-teachers"><span class="ico">🏫</span><span>Ustozlar sahifasi</span></div>
+      <div class="ni" onclick="goP('notifs')" id="t-notifs"><span class="ico">🔔</span><span>Bildirishnomalar</span><span class="nbg" id="nb-no" style="display:none">0</span></div>
+      <div class="ni" onclick="goP('customize')" id="t-customize"><span class="ico">🎨</span><span>Saytni sozlash</span></div>
+      <div class="ni" onclick="goP('announce')" id="t-announce"><span class="ico">📢</span><span>E'lonlar</span></div>
+    </nav>
+    <div class="sb-foot">
+      <div class="sb-usr">
+        <div class="sb-av">A</div>
+        <div><div class="sb-uname">Admin</div><div class="sb-urole">Super Administrator</div></div>
+      </div>
+      <button class="sb-out" onclick="logout('admin')">🚪 Chiqish</button>
+    </div>
+  </div>
+
+  <!-- Topbar -->
+  <div class="topbar">
+    <div class="tb-l" id="tbLbl">📊 Dashboard</div>
+    <div class="tb-r">
+      <div class="live">Jonli</div>
+      <span class="tb-clk" id="tbClk"></span>
+      <a href="index.html" class="tb-back">← Sayt</a>
+    </div>
+  </div>
+
+  <!-- Main content -->
+  <div class="main">
+
+    <!-- ── DASHBOARD ── -->
+    <div class="panel on" id="p-dash">
+      <div class="ph">
+        <div><div class="ph-title">Dashboard</div><div class="ph-sub" id="dashG">Xayrli kun, Admin!</div></div>
+        <button class="btn btn-ghost btn-sm" onclick="loadAll()">🔄 Yangilash</button>
+      </div>
+      <div class="sg">
+        <div class="sc" style="--sc:var(--blue);--sci:rgba(59,130,246,.14);--scb:rgba(59,130,246,.2);--scv:#60a5fa">
+          <div class="sc-ico">👥</div><div class="sc-val" id="d-st">0</div><div class="sc-lbl">O'quvchilar</div></div>
+        <div class="sc" style="--sc:var(--gold);--sci:rgba(245,158,11,.12);--scb:rgba(245,158,11,.18);--scv:#fbbf24">
+          <div class="sc-ico">🧩</div><div class="sc-val" id="d-tc">0</div><div class="sc-lbl">Testlar</div></div>
+        <div class="sc" style="--sc:var(--green);--sci:rgba(16,185,129,.12);--scb:rgba(16,185,129,.18);--scv:#34d399">
+          <div class="sc-ico">🏆</div><div class="sc-val" id="d-gr">0</div><div class="sc-lbl">Grant olganlar</div></div>
+        <div class="sc" style="--sc:var(--purple);--sci:rgba(139,92,246,.12);--scb:rgba(139,92,246,.18);--scv:#c4b5fd">
+          <div class="sc-ico">👔</div><div class="sc-val" id="d-sf">0</div><div class="sc-lbl">Xodimlar</div></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.2rem">
+        <div class="card">
+          <div class="ch"><div><h3>🆕 So'nggi o'quvchilar</h3><div class="ch-s">5 ta yangi</div></div></div>
+          <table class="tbl"><thead><tr><th>Ism</th><th>Sinf</th><th>Ball</th></tr></thead>
+          <tbody id="rct-tb"><tr><td colspan="3" class="tbl-empty">Yo'q</td></tr></tbody></table>
+        </div>
+        <div class="card">
+          <div class="ch"><h3>📊 Sinflar bo'yicha</h3></div>
+          <div class="bchart" id="clChart"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ch"><h3>🏆 Top 5 natija</h3></div>
+        <table class="tbl"><thead><tr><th>#</th><th>Ism</th><th>Sinf</th><th>Ball</th><th>Grant</th></tr></thead>
+        <tbody id="top-tb"><tr><td colspan="5" class="tbl-empty">Yo'q</td></tr></tbody></table>
+      </div>
+    </div>
+
+    <!-- ── O'QUVCHILAR ── -->
+    <div class="panel" id="p-students">
+      <div class="ph">
+        <div><div class="ph-title">O'quvchilar</div><div class="ph-sub" id="st-cnt">0 ta</div></div>
+        <button class="btn btn-gold btn-sm" onclick="exportCSV()">⬇️ CSV</button>
+      </div>
+      <div class="card">
+        <div class="ch" style="margin-bottom:.8rem">
+          <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+            <input class="sinp" id="st-srch" oninput="filterSt()" placeholder="🔍 Ism yoki email...">
+            <select class="fi" id="st-g" onchange="filterSt()" style="width:125px">
+              <option value="">Barcha sinflar</option>
+              <option>1</option><option>2</option><option>3</option><option>4</option>
+              <option>5</option><option>6</option><option>7</option><option>8</option>
+              <option>9</option><option>10</option><option>11</option>
+            </select>
+          </div>
+        </div>
+        <div style="overflow-x:auto">
+        <table class="tbl"><thead><tr><th>#</th><th>Ism Familiya</th><th>Email</th><th>Sinf</th><th>Testlar</th><th>Eng yaxshi</th><th>Grant</th><th>Amal</th></tr></thead>
+        <tbody id="st-tb"><tr><td colspan="8" class="tbl-empty">Yo'q</td></tr></tbody></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── QUIZ NATIJALARI ── -->
+    <div class="panel" id="p-scores">
+      <div class="ph"><div><div class="ph-title">Quiz natijalari</div></div></div>
+      <div class="card"><div style="overflow-x:auto">
+        <table class="tbl"><thead><tr><th>#</th><th>Ism</th><th>Sinf</th><th>Ball</th><th>Matem</th><th>Ingliz</th><th>Vaqt</th><th>Grant</th><th>Sana</th></tr></thead>
+        <tbody id="sc-tb"><tr><td colspan="9" class="tbl-empty">Yo'q</td></tr></tbody></table>
+      </div></div>
+    </div>
+
+    <!-- ── XODIMLAR ── -->
+    <div class="panel" id="p-staff">
+      <div class="ph"><div><div class="ph-title">Xodimlar</div><div class="ph-sub">Ustozlar, direktorlar, koordinatorlar</div></div></div>
+      <div class="stabs">
+        <button class="stab on" onclick="stTab('list',this)" id="stt-list">📋 Ro'yxat</button>
+        <button class="stab" onclick="stTab('ateacher',this)" id="stt-ateacher">➕ Ustoz</button>
+        <button class="stab" onclick="stTab('adirector',this)" id="stt-adirector">➕ Direktor</button>
+        <button class="stab" onclick="stTab('acoord',this)" id="stt-acoord">➕ Koordinator</button>
+      </div>
+
+      <!-- Ro'yxat -->
+      <div id="sp-list">
+        <div class="card">
+          <div class="ch"><h3>Barcha xodimlar</h3><span class="ph-sub" id="sf-cnt">0 ta</span></div>
+          <div style="overflow-x:auto">
+          <table class="tbl"><thead><tr><th>#</th><th>Ism Familiya</th><th>Rol</th><th>Email</th><th>Fan / Sinf</th><th>Ruxsatlar</th><th>Amal</th></tr></thead>
+          <tbody id="sf-tb"><tr><td colspan="7" class="tbl-empty">Xodimlar yo'q</td></tr></tbody></table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ustoz qo'shish -->
+      <div id="sp-ateacher" style="display:none">
+        <div class="card" style="max-width:560px">
+          <div class="ch"><h3>👨‍🏫 Ustoz qo'shish</h3></div>
+          <div class="frow">
+            <div class="fg"><label>Ism</label><input class="fi" id="t-nm" placeholder="Ism"></div>
+            <div class="fg"><label>Familiya</label><input class="fi" id="t-sn" placeholder="Familiya"></div>
+          </div>
+          <div class="fg"><label>Email</label><input class="fi" id="t-em" type="email" placeholder="ustoz@email.com"></div>
+          <div class="fg"><label>Parol</label><input class="fi" id="t-pw" type="password" placeholder="Kamida 6 ta belgi"></div>
+          <div class="fg"><label>Qisqacha ma'lumot</label><input class="fi" id="t-bio" placeholder="Masalan: 10 yillik tajriba, matematika bo'yicha mutaxassis..."></div>
+          <div class="fg">
+            <label>Rasm yuklash</label>
+            <div style="display:flex;align-items:center;gap:.9rem;margin-top:.3rem">
+              <div id="t-img-preview" style="width:72px;height:72px;border-radius:14px;background:rgba(255,255,255,.08);border:2px dashed rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:2rem;flex-shrink:0;overflow:hidden">👨‍🏫</div>
+              <div style="flex:1">
+                <label style="display:inline-flex;align-items:center;gap:6px;padding:.48rem 1rem;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.12);border-radius:9px;cursor:pointer;font-size:.77rem;font-weight:600;color:rgba(255,255,255,.75);transition:all .2s" onmouseover="this.style.background='rgba(255,255,255,.12)'" onmouseout="this.style.background='rgba(255,255,255,.07)'">
+                  📷 Rasm tanlang
+                  <input type="file" id="t-img" accept="image/*" style="display:none" onchange="previewImg(this,'t-img-preview')">
+                </label>
+                <div style="font-size:.68rem;color:rgba(255,255,255,.3);margin-top:.4rem">JPG, PNG, WebP — max 2MB</div>
+              </div>
+            </div>
+          </div>
+          <div class="fg"><label>Fan</label>
+            <select class="fi" id="t-sub">
+              <option value="">— Fan tanlang —</option>
+              <option>Matematika</option><option>Ingliz tili</option><option>Fizika</option>
+              <option>Kimyo</option><option>Biologiya</option><option>Tarix</option>
+              <option>Geografiya</option><option>Adabiyot</option><option>Informatika</option>
+              <option>Rus tili</option><option>Chizmachilik</option>
+            </select>
+          </div>
+          <div class="err-box" id="t-err"></div>
+          <button class="btn btn-blue" onclick="addStaff('teacher')">✅ Ustoz qo'shish</button>
+        </div>
+      </div>
+
+      <!-- Direktor qo'shish -->
+      <div id="sp-adirector" style="display:none">
+        <div class="card" style="max-width:560px">
+          <div class="ch"><h3>👔 Direktor qo'shish</h3></div>
+          <div class="frow">
+            <div class="fg"><label>Ism</label><input class="fi" id="d-nm" placeholder="Ism"></div>
+            <div class="fg"><label>Familiya</label><input class="fi" id="d-sn" placeholder="Familiya"></div>
+          </div>
+          <div class="fg"><label>Email</label><input class="fi" id="d-em" type="email" placeholder="direktor@email.com"></div>
+          <div class="fg"><label>Parol</label><input class="fi" id="d-pw" type="password" placeholder="Kamida 6 ta belgi"></div>
+          <div class="fg"><label>Lavozim</label>
+            <select class="fi" id="d-tl">
+              <option value="Direktor">Direktor</option>
+              <option value="O'quv ishlari muovini">O'quv ishlari muovini</option>
+              <option value="Tarbiyaviy ishlar muovini">Tarbiyaviy ishlar muovini</option>
+              <option value="Boshlang'ich sinf metodisti">Boshlang'ich sinf metodisti</option>
+              <option value="XR mudiri">XR mudiri</option>
+            </select>
+          </div>
+          <div class="err-box" id="d-err"></div>
+          <button class="btn btn-green" onclick="addStaff('director')">✅ Direktor qo'shish</button>
+        </div>
+      </div>
+
+      <!-- Koordinator qo'shish -->
+      <div id="sp-acoord" style="display:none">
+        <div class="card" style="max-width:620px">
+          <div class="ch"><h3>🎯 Koordinator qo'shish</h3></div>
+          <div class="frow">
+            <div class="fg"><label>Ism</label><input class="fi" id="c-nm" placeholder="Ism"></div>
+            <div class="fg"><label>Familiya</label><input class="fi" id="c-sn" placeholder="Familiya"></div>
+          </div>
+          <div class="fg"><label>Email</label><input class="fi" id="c-em" type="email" placeholder="kord@email.com"></div>
+          <div class="fg"><label>Parol</label><input class="fi" id="c-pw" type="password" placeholder="Kamida 6 ta belgi"></div>
+          <div class="fg">
+            <label>Mas'ul sinflar</label>
+            <div class="gcgrid" id="cg-grid">
+              <label class="gcitem" onclick="toggleGC(this)"><input type="checkbox" value="1">1-sinf</label>
+              <label class="gcitem" onclick="toggleGC(this)"><input type="checkbox" value="2">2-sinf</label>
+              <label class="gcitem" onclick="toggleGC(this)"><input type="checkbox" value="3">3-sinf</label>
+              <label class="gcitem" onclick="toggleGC(this)"><input type="checkbox" value="4">4-sinf</label>
+              <label class="gcitem" onclick="toggleGC(this)"><input type="checkbox" value="5">5-sinf</label>
+              <label class="gcitem" onclick="toggleGC(this)"><input type="checkbox" value="6">6-sinf</label>
+              <label class="gcitem" onclick="toggleGC(this)"><input type="checkbox" value="7">7-sinf</label>
+              <label class="gcitem" onclick="toggleGC(this)"><input type="checkbox" value="8">8-sinf</label>
+              <label class="gcitem" onclick="toggleGC(this)"><input type="checkbox" value="9">9-sinf</label>
+              <label class="gcitem" onclick="toggleGC(this)"><input type="checkbox" value="10">10-sinf</label>
+              <label class="gcitem" onclick="toggleGC(this)"><input type="checkbox" value="11">11-sinf</label>
+            </div>
+          </div>
+          <div class="fsec" style="margin-top:.8rem">
+            <h4>🔑 Ruxsatlar</h4>
+            <div class="czrow"><div><div class="czlbl">O'quvchi qo'shish</div><div class="czhint">Yangi o'quvchi hisobi yaratish</div></div><label class="tg"><input type="checkbox" id="c-p-add" checked><div class="tg-t"></div></label></div>
+            <div class="czrow"><div><div class="czlbl">O'quvchilarni ko'rish</div><div class="czhint">Sinfidagi o'quvchilar ro'yxati</div></div><label class="tg"><input type="checkbox" id="c-p-view" checked><div class="tg-t"></div></label></div>
+            <div class="czrow"><div><div class="czlbl">Quiz natijalarini ko'rish</div><div class="czhint">Test natijalarini kuzatish</div></div><label class="tg"><input type="checkbox" id="c-p-score" checked><div class="tg-t"></div></label></div>
+          </div>
+          <div class="err-box" id="c-err"></div>
+          <button class="btn btn-green" onclick="addStaff('coordinator')">✅ Koordinator qo'shish</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── BILDIRISHNOMALAR ── -->
+    <div class="panel" id="p-notifs">
+      <div class="ph">
+        <div><div class="ph-title">Bildirishnomalar</div></div>
+        <button class="btn btn-ghost btn-sm" onclick="clearNotifs()">Barchasini o'qildi</button>
+      </div>
+      <div class="card">
+        <div class="nlist" id="n-list"><div class="tbl-empty">Bildirishnomalar yo'q</div></div>
+      </div>
+    </div>
+
+    <!-- ── SOZLASH ── -->
+    <div class="panel" id="p-customize">
+      <div class="ph">
+        <div><div class="ph-title">Saytni sozlash</div></div>
+        <button class="btn btn-blue" onclick="saveCZ(this)">💾 Saqlash</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1.15fr 1fr;gap:1.3rem">
+        <div>
+          <div class="fsec">
+            <h4>🏫 Asosiy ma'lumotlar</h4>
+            <div class="czrow"><div><div class="czlbl">Sayt nomi</div></div><input class="fi" id="cz-nm" value="STANFORD" style="width:145px" oninput="pvUp()"></div>
+            <div class="czrow"><div><div class="czlbl">Tagline</div></div><input class="fi" id="cz-tg" value="SCHOOL" style="width:145px" oninput="pvUp()"></div>
+            <div class="czrow"><div><div class="czlbl">Asosiy rang</div></div><input type="color" class="fi" id="cz-c1" value="#3b82f6" style="width:52px;padding:.26rem;cursor:pointer" oninput="pvUp()"></div>
+            <div class="czrow"><div><div class="czlbl">Sariq rang</div></div><input type="color" class="fi" id="cz-c2" value="#f59e0b" style="width:52px;padding:.26rem;cursor:pointer" oninput="pvUp()"></div>
+            <div class="czrow"><div><div class="czlbl">Logo emoji</div></div><input class="fi" id="cz-em" value="🛡️" style="width:70px;font-size:1.1rem;text-align:center" oninput="pvUp()"></div>
+          </div>
+          <div class="fsec" style="margin-top:1rem">
+            <h4>⚙️ Funksiyalar</h4>
+            <div class="czrow"><div><div class="czlbl">Online Quiz</div><div class="czhint">Quizga kirish</div></div><label class="tg"><input type="checkbox" id="cz-qz" checked><div class="tg-t"></div></label></div>
+            <div class="czrow"><div><div class="czlbl">Grant tizimi</div><div class="czhint">Test natijasida grant</div></div><label class="tg"><input type="checkbox" id="cz-gr" checked><div class="tg-t"></div></label></div>
+            <div class="czrow"><div><div class="czlbl">Eco School</div><div class="czhint">Navbarda havola</div></div><label class="tg"><input type="checkbox" id="cz-ec" checked><div class="tg-t"></div></label></div>
+            <div class="czrow"><div><div class="czlbl">Ro'yxatdan o'tish</div><div class="czhint">Yangi hisob ochish</div></div><label class="tg"><input type="checkbox" id="cz-rg" checked><div class="tg-t"></div></label></div>
+          </div>
+          <div class="fsec" style="margin-top:1rem">
+            <h4 style="color:var(--red)">⚠️ Xavfli amallar</h4>
+            <div class="czrow"><div><div class="czlbl" style="color:#fca5a5">Testlarni o'chirish</div></div><button class="btn btn-red btn-sm" onclick="dangerOp('scores')">O'chirish</button></div>
+            <div class="czrow"><div><div class="czlbl" style="color:#fca5a5">O'quvchilarni o'chirish</div></div><button class="btn btn-red btn-sm" onclick="dangerOp('students')">O'chirish</button></div>
+            <div class="czrow"><div><div class="czlbl" style="color:#fca5a5">Xodimlarni o'chirish</div></div><button class="btn btn-red btn-sm" onclick="dangerOp('staff')">O'chirish</button></div>
+          </div>
+        </div>
+        <!-- Preview -->
+        <div class="fsec">
+          <h4>👁️ Ko'rinish</h4>
+          <div class="pvbox">
+            <div class="pv-ic" id="pv-ic" style="background:#3b82f6">
+              <span id="pv-em" style="font-size:1.9rem">🛡️</span>
+            </div>
+            <div class="pv-nm" id="pv-nm">STANFORD</div>
+            <div class="pv-tg" id="pv-tg">SCHOOL</div>
+            <div style="margin-top:1rem;background:rgba(255,255,255,.04);border-radius:9px;padding:.7rem;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;font-size:.69rem">
+              <div style="display:flex;align-items:center;gap:.36rem">
+                <div id="pv-ni" style="width:22px;height:22px;border-radius:6px;background:#3b82f6;display:flex;align-items:center;justify-content:center;font-size:.64rem">🛡️</div>
+                <span id="pv-nn" style="font-weight:700">STANFORD</span>
+              </div>
+              <span style="color:var(--t3)">|</span>
+              <span style="color:var(--t2)">Bosh sahifa</span>
+              <span style="color:var(--t2)">Dasturlar</span>
+              <span id="pv-qb" style="padding:.18rem .55rem;border-radius:5px;background:#f59e0b;color:#1a1100;font-weight:700">🧩 Quiz</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── E'LONLAR ── -->
+    <div class="panel" id="p-announce">
+      <div class="ph"><div><div class="ph-title">E'lonlar</div></div></div>
+      <div class="card" style="max-width:580px">
+        <div class="ch"><h3>➕ Yangi e'lon</h3></div>
+        <div class="fg"><label>Sarlavha</label><input class="fi" id="an-t" placeholder="Sarlavha..."></div>
+        <div class="fg"><label>Matn</label><textarea class="fi" id="an-m" rows="3" style="resize:vertical" placeholder="Matn..."></textarea></div>
+        <div style="display:flex;gap:.6rem;align-items:center;margin-top:.5rem">
+          <select class="fi" id="an-tp" style="width:155px">
+            <option value="info">ℹ️ Ma'lumot</option>
+            <option value="warn">⚠️ Ogohlantirish</option>
+            <option value="ok">✅ Yangilik</option>
+          </select>
+          <button class="btn btn-blue" onclick="addAnn()">📢 Qo'shish</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ch"><h3>📋 Barcha e'lonlar</h3></div>
+        <div id="an-list"><div class="tbl-empty">E'lonlar yo'q</div></div>
+      </div>
+    </div>
+
+    <!-- ── USTOZLAR SAHIFASI ── -->
+    <div class="panel" id="p-teachers">
+      <div class="ph">
+        <div><div class="ph-title">🏫 Ustozlar sahifasi</div><div class="ph-sub">Saytdagi o'qituvchilar kartalarini boshqarish</div></div>
+        <button class="btn btn-blue btn-sm" onclick="addTeacherCard()">➕ Ustoz qo'shish</button>
+      </div>
+
+      <!-- Kartalar grid -->
+      <div id="tc-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.1rem;margin-bottom:1.4rem"></div>
+
+      <!-- Qo'shish / tahrirlash formasi -->
+      <div class="card" id="tc-form" style="display:none;max-width:520px">
+        <div class="ch"><h3 id="tc-form-title">➕ Yangi ustoz</h3></div>
+
+        <!-- Rasm -->
+        <div class="fg">
+          <label>Rasm</label>
+          <div style="display:flex;align-items:center;gap:.9rem;margin-top:.3rem">
+            <div id="tc-img-preview" style="width:80px;height:80px;border-radius:50%;background:rgba(255,255,255,.08);border:2px dashed rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:2.4rem;flex-shrink:0;overflow:hidden;background-size:cover;background-position:center">👨‍🏫</div>
+            <div>
+              <label style="display:inline-flex;align-items:center;gap:6px;padding:.44rem .95rem;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.12);border-radius:9px;cursor:pointer;font-size:.77rem;font-weight:600;color:rgba(255,255,255,.75);transition:all .2s" onmouseover="this.style.background='rgba(255,255,255,.12)'" onmouseout="this.style.background='rgba(255,255,255,.07)'">
+                📷 Rasm tanlang
+                <input type="file" id="tc-img" accept="image/*" style="display:none" onchange="previewImg(this,'tc-img-preview')">
+              </label>
+              <div style="font-size:.67rem;color:rgba(255,255,255,.28);margin-top:.38rem">JPG, PNG, WebP — max 2MB</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="frow">
+          <div class="fg"><label>Ism</label><input class="fi" id="tc-nm" placeholder="Ism"></div>
+          <div class="fg"><label>Familiya</label><input class="fi" id="tc-sn" placeholder="Familiya"></div>
+        </div>
+        <div class="fg"><label>Lavozim / Fan</label><input class="fi" id="tc-role" placeholder="Masalan: Matematika o'qituvchisi"></div>
+        <div class="fg"><label>Qisqacha bio</label><textarea class="fi" id="tc-bio" rows="3" style="resize:vertical" placeholder="Tajriba, yutuqlar..."></textarea></div>
+        <div class="err-box" id="tc-err"></div>
+        <div style="display:flex;gap:.7rem;flex-wrap:wrap">
+          <button class="btn btn-blue" onclick="saveTeacherCard()">💾 Saqlash</button>
+          <button class="btn btn-ghost" onclick="cancelTeacherCard()">Bekor qilish</button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /main -->
+</div><!-- /admin layout -->
+
+<!-- ══════════════════════════════════════════
+     SCREEN 3 — KOORDINATOR PORTALI
+══════════════════════════════════════════ -->
+<div class="portal" id="coordPortal">
+  <div class="ptopbar" style="background:linear-gradient(135deg,#052e1c,#064a28)">
+    <div class="pto-left">
+      <div class="pto-logoic" style="background:linear-gradient(135deg,var(--green),#059669)">🎯</div>
+      <div class="pto-brand"><strong>Koordinator Portali</strong><span>Stanford School</span></div>
+    </div>
+    <div class="pto-right">
+      <div class="pto-av" id="co-av" style="background:linear-gradient(135deg,var(--green),#059669)">K</div>
+      <div class="pto-nm"><strong id="co-name">Koordinator</strong><span id="co-grades">Sinflar</span></div>
+      <button class="btn btn-ghost btn-sm" onclick="logout('coord')">🚪 Chiqish</button>
+      <a href="index.html" class="btn btn-ghost btn-sm">← Sayt</a>
+    </div>
+  </div>
+  <div class="pbody">
+    <div class="ptabs">
+      <button class="ptab on" onclick="coTab('students',this)">👥 O'quvchilar</button>
+      <button class="ptab" id="co-scores-tab" onclick="coTab('scores',this)">🧩 Natijalar</button>
+      <button class="ptab" id="co-add-tab" onclick="coTab('add',this)">➕ O'quvchi qo'shish</button>
+    </div>
+
+    <!-- O'quvchilar -->
+    <div class="ppanel on" id="cop-students">
+      <div class="card">
+        <div class="ch"><h3>O'z sinfim o'quvchilari</h3><span class="ph-sub" id="co-st-cnt">0 ta</span></div>
+        <table class="tbl"><thead><tr><th>#</th><th>Ism Familiya</th><th>Email</th><th>Sinf</th><th>Testlar</th><th>Eng yaxshi</th></tr></thead>
+        <tbody id="co-st-tb"><tr><td colspan="6" class="tbl-empty">Yo'q</td></tr></tbody></table>
+      </div>
+    </div>
+
+    <!-- Natijalar -->
+    <div class="ppanel" id="cop-scores">
+      <div class="card">
+        <div class="ch"><h3>Sinfim quiz natijalari</h3></div>
+        <table class="tbl"><thead><tr><th>#</th><th>Ism</th><th>Sinf</th><th>Ball</th><th>Grant</th><th>Sana</th></tr></thead>
+        <tbody id="co-sc-tb"><tr><td colspan="6" class="tbl-empty">Yo'q</td></tr></tbody></table>
+      </div>
+    </div>
+
+    <!-- O'quvchi qo'shish -->
+    <div class="ppanel" id="cop-add">
+      <div class="card" style="max-width:520px">
+        <div class="ch"><h3>➕ Yangi o'quvchi qo'shish</h3></div>
+        <div class="frow">
+          <div class="fg"><label>Ism</label><input class="fi" id="co-s-nm" placeholder="Ism"></div>
+          <div class="fg"><label>Familiya</label><input class="fi" id="co-s-sn" placeholder="Familiya"></div>
+        </div>
+        <div class="fg"><label>Email</label><input class="fi" id="co-s-em" type="email" placeholder="email@manzil.com"></div>
+        <div class="fg"><label>Parol</label><input class="fi" id="co-s-pw" type="password" placeholder="Kamida 6 ta belgi"></div>
+        <div class="fg"><label>Sinf</label>
+          <select class="fi" id="co-s-gr"><option value="">— Sinf tanlang —</option></select>
+        </div>
+        <div class="err-box" id="co-s-err"></div>
+        <button class="btn btn-green" onclick="coordAddSt()">✅ Qo'shish</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SCREEN 4 — USTOZ / DIREKTOR PORTALI
+══════════════════════════════════════════ -->
+<div class="portal" id="staffPortal">
+  <div class="ptopbar" style="background:linear-gradient(135deg,#1e1b4b,#2e1065)">
+    <div class="pto-left">
+      <div class="pto-logoic" id="sf-logoic" style="background:linear-gradient(135deg,var(--purple),#6d28d9)">👔</div>
+      <div class="pto-brand"><strong id="sf-role-lbl">Ustoz Portali</strong><span>Stanford School</span></div>
+    </div>
+    <div class="pto-right">
+      <div class="pto-av" id="sf-av" style="background:linear-gradient(135deg,var(--purple),#6d28d9)">U</div>
+      <div class="pto-nm"><strong id="sf-name">Ustoz</strong><span id="sf-meta">Fan</span></div>
+      <button class="btn btn-ghost btn-sm" onclick="logout('staff')">🚪 Chiqish</button>
+      <a href="index.html" class="btn btn-ghost btn-sm">← Sayt</a>
+    </div>
+  </div>
+  <div class="pbody">
+    <div class="wcard">
+      <div class="wcard-ico" id="sf-wico">👋</div>
+      <h2 id="sf-wtitle">Xush kelibsiz!</h2>
+      <p id="sf-wsub">Tizimga muvaffaqiyatli kirdingiz.</p>
+    </div>
+    <div class="card">
+      <div class="ch"><h3>🧩 O'quvchilar quiz natijalari</h3></div>
+      <table class="tbl"><thead><tr><th>#</th><th>Ism</th><th>Sinf</th><th>Ball</th><th>Grant</th><th>Sana</th></tr></thead>
+      <tbody id="sf-sc-tb"><tr><td colspan="6" class="tbl-empty">Natijalar yo'q</td></tr></tbody></table>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════ -->
+<script>
+// ── STORAGE ──
+var KEY={users:'sUsers',scores:'sScores',staff:'admStaff',notifs:'admN',anns:'admAnn',cz:'sCZ'};
+function gArr(k){try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return[]}}
+function sArr(k,a){try{localStorage.setItem(k,JSON.stringify(a));return true;}catch(e){alert('Saqlashda xatolik (xotira to\'lgan bo\'lishi mumkin): kichikroq rasm tanlang.');return false;}}
+function gObj(k){try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){return{}}}
+function sObj(k,o){localStorage.setItem(k,JSON.stringify(o))}
+function gU(){return gArr(KEY.users)}
+function gSc(){return gArr(KEY.scores)}
+function gSf(){return gArr(KEY.staff)}
+function sSf(a){sArr(KEY.staff,a)}
+function gN(){return gArr(KEY.notifs)}
+function sN(a){if(a.length>200)a=a.slice(0,200);sArr(KEY.notifs,a)}
+function gAnn(){return gArr(KEY.anns)}
+function sAnn(a){sArr(KEY.anns,a)}
+function gCZ(){return gObj(KEY.cz)}
+function sCZ(o){sObj(KEY.cz,o)}
+
+// ── IMAGE PREVIEW ──
+function previewImg(input, previewId){
+  var file=input.files&&input.files[0];
+  if(!file)return;
+  if(file.size>2*1024*1024){alert('Rasm hajmi 2MB dan oshmasligi kerak!');input.value='';return;}
+  var reader=new FileReader();
+  reader.onload=function(e){
+    var rawUrl=e.target.result;
+    var applyPreview=function(dataUrl){
+      input.dataset.b64=dataUrl;
+      var prev=document.getElementById(previewId);
+      if(prev){
+        prev.innerHTML='';
+        prev.style.backgroundImage='url('+dataUrl+')';
+        prev.style.backgroundSize='cover';
+        prev.style.backgroundPosition='center';
+      }
+    };
+    var img=new Image();
+    img.onload=function(){
+      try{
+        var maxSide=400;
+        var w=img.width, h=img.height;
+        if(w>maxSide||h>maxSide){
+          if(w>=h){h=Math.round(h*maxSide/w);w=maxSide;}
+          else{w=Math.round(w*maxSide/h);h=maxSide;}
+        }
+        var c=document.createElement('canvas');
+        c.width=w;c.height=h;
+        c.getContext('2d').drawImage(img,0,0,w,h);
+        var compressed=c.toDataURL('image/jpeg',0.82);
+        applyPreview(compressed.length<rawUrl.length?compressed:rawUrl);
+      }catch(err){
+        applyPreview(rawUrl);
+      }
+    };
+    img.onerror=function(){ applyPreview(rawUrl); };
+    img.src=rawUrl;
+  };
+  reader.readAsDataURL(file);
+}
+
+// ── CLOCK ──
+function tick(){var el=document.getElementById('tbClk');if(el)el.textContent=new Date().toLocaleTimeString('uz-UZ')}
+setInterval(tick,1000);tick();
+
+// ── SHOW / HIDE ──
+function show(id){var el=document.getElementById(id);if(el){el.style.display='';if(el.classList.contains('scr')||el.classList.contains('layout'))el.classList.add('on')}}
+function hide(id){var el=document.getElementById(id);if(el){el.classList.remove('on');if(el.tagName==='DIV')el.style.display='none'}}
+function showLayout(id){
+  ['sLogin','lAdmin','coordPortal','staffPortal'].forEach(function(i){
+    var el=document.getElementById(i);if(!el)return;
+    el.classList.remove('on');el.style.display='none';
+  });
+  var el=document.getElementById(id);if(!el)return;
+  el.style.display='';
+  el.classList.add('on');
+}
+
+// ── LOGIN TAB ──
+function lTab(t,btn){
+  document.querySelectorAll('.ltab').forEach(function(b){b.classList.remove('on')});
+  btn.classList.add('on');
+  ['lf-admin','lf-coord','lf-staff'].forEach(function(id){document.getElementById(id).style.display='none'});
+  document.getElementById('lf-'+t).style.display='block';
+}
+
+// ── ADMIN LOGIN ──
+document.getElementById('li-p').addEventListener('keydown',function(e){if(e.key==='Enter')doAdminLogin()});
+function doAdminLogin(){
+  var l=document.getElementById('li-l').value.trim();
+  var p=document.getElementById('li-p').value;
+  var er=document.getElementById('le-admin');
+  var finish=function(ok){
+    if(ok){
+      er.style.display='none';
+      enterAdmin();
+    } else {
+      er.style.display='block';
+      document.getElementById('li-p').value='';
+    }
+  };
+  if(window.location&&window.location.protocol!=='file:'){
+    fetch('/api/admin-login',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({login:l,password:p})
+    }).then(function(r){return r.ok}).catch(function(){return false}).then(finish);
+  } else {
+    finish(l==='admin'&&p==='stanford2024');
+  }
+}
+
+// ── ADMIN PANELGA KIRISH (umumiy) ──
+function enterAdmin(){
+  // Saytdan login qilingan admin sessiyasini belgilash
+  try{ localStorage.setItem('sCur', JSON.stringify({username:'admin',name:'Admin',surname:'',isAdmin:true})); }catch(e){}
+  showLayout('lAdmin');
+  var h=new Date().getHours();
+  document.getElementById('dashG').textContent=(h<12?'🌅 Xayrli tong':h<17?'☀️ Xayrli kun':'🌙 Xayrli kech')+', Admin!';
+  loadAll();
+  startWatcher();
+}
+
+// ── AGAR ADMIN SIFATIDA LOGIN BO'LSA — AVTOMATIK PANELGA KIRISH ──
+(function autoEnterAdmin(){
+  var cur=null;
+  try{ cur=JSON.parse(localStorage.getItem('sCur')||'null'); }catch(e){}
+  if(cur && cur.isAdmin){
+    enterAdmin();
+  }
+})();
+
+// ── COORDINATOR LOGIN ──
+function doCoordLogin(){
+  var em=document.getElementById('lc-e').value.trim();
+  var pw=document.getElementById('lc-p').value;
+  var er=document.getElementById('le-coord');
+  var u=gSf().find(function(s){return s.email===em&&s.password===pw&&s.role==='coordinator'});
+  if(!u){er.style.display='block';return}
+  er.style.display='none';
+  showLayout('coordPortal');
+  // Top bar
+  document.getElementById('co-av').textContent=u.name.charAt(0);
+  document.getElementById('co-name').textContent=u.name+' '+u.surname;
+  var gr=Array.isArray(u.grades)?u.grades.map(function(g){return g+'-sinf'}).join(', '):'';
+  document.getElementById('co-grades').textContent=gr||'Koordinator';
+  // Ruxsatlar
+  var perms=u.perms||{add:true,view:true,score:true};
+  var addTab=document.getElementById('co-add-tab');
+  var scTab=document.getElementById('co-scores-tab');
+  if(addTab) addTab.style.display=perms.add?'':'none';
+  if(scTab) scTab.style.display=perms.score?'':'none';
+  // Sinf selector for add
+  var sel=document.getElementById('co-s-gr');
+  if(sel&&Array.isArray(u.grades)){
+    sel.innerHTML='<option value="">— Sinf tanlang —</option>';
+    u.grades.forEach(function(g){sel.innerHTML+='<option value="'+g+'">'+g+'-sinf</option>'});
+  }
+  loadCoordData(u);
+}
+
+function loadCoordData(u){
+  var grades=(Array.isArray(u.grades)?u.grades:[]).map(String);
+  var stu=gU().filter(function(s){return grades.indexOf(String(s.grade))>=0});
+  var sc=gSc().filter(function(s){return grades.indexOf(String(s.grade))>=0});
+  document.getElementById('co-st-cnt').textContent=stu.length+' ta';
+  var allSc=gSc();
+  var stb=document.getElementById('co-st-tb');
+  if(!stu.length){stb.innerHTML='<tr><td colspan="6" class="tbl-empty">O\'quvchilar yo\'q</td></tr>'}
+  else stb.innerHTML=stu.map(function(s,i){
+    var us=allSc.filter(function(x){return x.userId===s.id});
+    var best=us.length?Math.max.apply(null,us.map(function(x){return x.pct})):null;
+    return '<tr><td style="color:var(--t3)">'+(i+1)+'</td>'+
+      '<td>'+avEl(i)+s.name+' '+s.surname+'</td>'+
+      '<td style="color:var(--t2);font-size:.74rem">'+s.email+'</td>'+
+      '<td><span class="bx b-blue">'+s.grade+'-sinf</span></td>'+
+      '<td>'+us.length+'</td>'+
+      '<td>'+(best!==null?'<span class="bx '+(best>=26?'b-green':'b-blue')+'">'+best+'%</span>':'—')+'</td></tr>';
+  }).join('');
+  var scb=document.getElementById('co-sc-tb');
+  if(!sc.length){scb.innerHTML='<tr><td colspan="6" class="tbl-empty">Yo\'q</td></tr>'}
+  else scb.innerHTML=sc.map(function(s,i){
+    return '<tr><td style="color:var(--t3)">'+(i+1)+'</td><td>'+s.userName+'</td>'+
+      '<td><span class="bx b-blue">'+s.grade+'-sinf</span></td>'+
+      '<td><strong style="color:'+(s.pct>=86?'#34d399':s.pct>=60?'#fbbf24':'#f87171')+'">'+s.cor+'/'+(s.tot||10)+'</strong></td>'+
+      '<td>'+grantBx(s.gT)+'</td><td style="color:var(--t3);font-size:.72rem">'+s.date+'</td></tr>';
+  }).join('');
+}
+
+function coordAddSt(){
+  var nm=document.getElementById('co-s-nm').value.trim();
+  var sn=document.getElementById('co-s-sn').value.trim();
+  var em=document.getElementById('co-s-em').value.trim();
+  var pw=document.getElementById('co-s-pw').value;
+  var gr=document.getElementById('co-s-gr').value;
+  var er=document.getElementById('co-s-err');
+  er.style.display='none';
+  if(!nm||!sn||!em||pw.length<6||!gr){er.textContent='❌ Barcha maydonlarni to\'ldiring (parol ≥6)!';er.style.display='block';return}
+  var users=gU();
+  if(users.find(function(u){return u.email===em})){er.textContent='❌ Bu email allaqachon mavjud!';er.style.display='block';return}
+  users.push({id:Date.now(),name:nm,surname:sn,email:em,password:pw,grade:parseInt(gr)});
+  sArr(KEY.users,users);
+  pushN('reg',nm+' '+sn+' hisob ochildi! (Koordinator qo\'shdi)',gr+'-sinf • '+em);
+  ['co-s-nm','co-s-sn','co-s-em','co-s-pw'].forEach(function(id){document.getElementById(id).value=''});
+  document.getElementById('co-s-gr').value='';
+  alert('✅ '+nm+' '+sn+' muvaffaqiyatli qo\'shildi!');
+}
+
+function coTab(name,btn){
+  document.querySelectorAll('#coordPortal .ptab').forEach(function(b){b.classList.remove('on')});
+  document.querySelectorAll('#coordPortal .ppanel').forEach(function(p){p.classList.remove('on')});
+  btn.classList.add('on');
+  document.getElementById('cop-'+name).classList.add('on');
+}
+
+// ── STAFF LOGIN ──
+function doStaffLogin(){
+  var em=document.getElementById('ls-e').value.trim();
+  var pw=document.getElementById('ls-p').value;
+  var er=document.getElementById('le-staff');
+  var u=gSf().find(function(s){return s.email===em&&s.password===pw&&(s.role==='teacher'||s.role==='director')});
+  if(!u){er.style.display='block';return}
+  er.style.display='none';
+  showLayout('staffPortal');
+  var roleNames={teacher:'👨‍🏫 Ustoz Portali',director:'👔 Direktor Portali'};
+  var roleIco={teacher:'👨‍🏫',director:'👔'};
+  document.getElementById('sf-logoic').textContent=roleIco[u.role]||'👔';
+  document.getElementById('sf-role-lbl').textContent=roleNames[u.role]||'Portal';
+  document.getElementById('sf-av').textContent=u.name.charAt(0);
+  document.getElementById('sf-name').textContent=u.name+' '+u.surname;
+  document.getElementById('sf-meta').textContent=u.role==='teacher'?(u.subject||'Ustoz'):(u.title||'Direktor');
+  document.getElementById('sf-wico').textContent=u.role==='teacher'?'👨‍🏫':'👔';
+  document.getElementById('sf-wtitle').textContent='Xush kelibsiz, '+u.name+'!';
+  document.getElementById('sf-wsub').textContent=u.role==='teacher'?('Siz '+(u.subject||'')+" o'qituvchisisiz. Barcha o'quvchilar quiz natijalarini ko'rishingiz mumkin."):('Siz '+(u.title||'Direktor')+"siz. Barcha o'quvchilar natijalarini kuzating.");
+  var sc=gSc();
+  var tb=document.getElementById('sf-sc-tb');
+  if(!sc.length){tb.innerHTML='<tr><td colspan="6" class="tbl-empty">Natijalar yo\'q</td></tr>'}
+  else tb.innerHTML=sc.slice(0,50).map(function(s,i){
+    return '<tr><td style="color:var(--t3)">'+(i+1)+'</td><td>'+s.userName+'</td>'+
+      '<td><span class="bx b-blue">'+s.grade+'-sinf</span></td>'+
+      '<td><strong style="color:'+(s.pct>=86?'#34d399':s.pct>=60?'#fbbf24':'#f87171')+'">'+s.cor+'/'+(s.tot||10)+'</strong></td>'+
+      '<td>'+grantBx(s.gT)+'</td><td style="color:var(--t3);font-size:.72rem">'+s.date+'</td></tr>';
+  }).join('');
+}
+
+// ── LOGOUT ──
+function logout(type){
+  // Admin sessiyasini ham tozalash
+  try{ localStorage.removeItem('sCur'); }catch(e){}
+  showLayout('sLogin');
+  if(type==='coord'){lTab('coord',document.querySelectorAll('.ltab')[1]);document.querySelectorAll('.ltab')[1].click()}
+  else if(type==='staff'){lTab('staff',document.querySelectorAll('.ltab')[2]);document.querySelectorAll('.ltab')[2].click()}
+  else{lTab('admin',document.querySelectorAll('.ltab')[0])}
+}
+
+// ── PANEL SWITCH ──
+var panelLabels={dash:'📊 Dashboard',students:'👥 O\'quvchilar',scores:'🧩 Quiz natijalari',
+  staff:'👔 Xodimlar',notifs:'🔔 Bildirishnomalar',customize:'🎨 Sozlash',announce:'📢 E\'lonlar',
+  teachers:'🏫 Ustozlar sahifasi'};
+function goP(name){
+  document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('on')});
+  document.querySelectorAll('.ni').forEach(function(n){n.classList.remove('on')});
+  document.getElementById('p-'+name).classList.add('on');
+  document.getElementById('t-'+name).classList.add('on');
+  document.getElementById('tbLbl').textContent=panelLabels[name]||name;
+  if(name==='students')renderSt();
+  if(name==='scores')renderSc();
+  if(name==='staff'){renderSf();stTab('list',document.getElementById('stt-list'))}
+  if(name==='notifs')renderN();
+  if(name==='announce')renderAnn();
+  if(name==='customize'){loadCZ();pvUp()}
+  if(name==='teachers')renderTeacherCards();
+}
+
+// ── STAFF PANEL TABS ──
+function stTab(name,btn){
+  document.querySelectorAll('.stab').forEach(function(b){b.classList.remove('on')});
+  btn.classList.add('on');
+  ['sp-list','sp-ateacher','sp-adirector','sp-acoord'].forEach(function(id){
+    var el=document.getElementById(id);if(el)el.style.display='none';
+  });
+  document.getElementById('sp-'+name).style.display='block';
+}
+
+// ── LOAD ALL ──
+function loadAll(){
+  var U=gU(),Sc=gSc(),Sf=gSf();
+  var grants=Sc.filter(function(s){return s.gT==='full'||s.gT==='half'});
+  var avg=Sc.length?Math.round(Sc.reduce(function(a,s){return a+(s.pct||0)},0)/Sc.length):0;
+  document.getElementById('d-st').textContent=U.length;
+  document.getElementById('d-tc').textContent=Sc.length;
+  document.getElementById('d-gr').textContent=grants.length;
+  document.getElementById('d-sf').textContent=Sf.length;
+  document.getElementById('nb-st').textContent=U.length;
+  document.getElementById('st-cnt').textContent='Jami: '+U.length+' ta';
+  renderRecent();renderChart();renderTop();
+}
+
+function renderRecent(){
+  var U=[].concat(gU()).reverse().slice(0,5);
+  var Sc=gSc();var tb=document.getElementById('rct-tb');
+  if(!U.length){tb.innerHTML='<tr><td colspan="3" class="tbl-empty">Yo\'q</td></tr>';return}
+  tb.innerHTML=U.map(function(u,i){
+    var best=getBest(u.id,Sc);
+    return '<tr><td>'+avEl(i)+u.name+' '+u.surname+'</td>'+
+      '<td><span class="bx b-blue">'+u.grade+'-sinf</span></td>'+
+      '<td>'+(best!==null?'<span class="bx '+(best>=26?'b-green':'b-blue')+'">'+best+'%</span>':'—')+'</td></tr>';
+  }).join('');
+}
+
+function renderChart(){
+  var U=gU(),cnt={};
+  for(var g=1;g<=11;g++)cnt[g]=0;
+  U.forEach(function(u){if(cnt[u.grade]!==undefined)cnt[u.grade]++});
+  var mx=Math.max.apply(null,Object.values(cnt))||1;
+  document.getElementById('clChart').innerHTML=Object.keys(cnt).map(function(g){
+    var h=Math.round((cnt[g]/mx)*58)+3;
+    return '<div class="bcol"><div class="bfill" style="height:'+h+'px"></div><div class="blbl">'+g+'</div></div>';
+  }).join('');
+}
+
+function renderTop(){
+  var Sc=[].concat(gSc()).sort(function(a,b){return(b.pct||0)-(a.pct||0)}).slice(0,5);
+  var tb=document.getElementById('top-tb');
+  if(!Sc.length){tb.innerHTML='<tr><td colspan="5" class="tbl-empty">Yo\'q</td></tr>';return}
+  var m=['🥇','🥈','🥉','4️⃣','5️⃣'];
+  tb.innerHTML=Sc.map(function(s,i){
+    return '<tr><td>'+m[i]+'</td><td>'+s.userName+'</td>'+
+      '<td><span class="bx b-blue">'+s.grade+'-sinf</span></td>'+
+      '<td><strong style="color:'+(s.pct>=86?'#34d399':s.pct>=60?'#fbbf24':'#f87171')+'">'+s.cor+'/'+(s.tot||10)+' ('+s.pct+'%)</strong></td>'+
+      '<td>'+grantBx(s.gT)+'</td></tr>';
+  }).join('');
+}
+
+// ── STUDENTS ──
+function renderSt(){filterSt()}
+function filterSt(){
+  var U=gU();var q=(document.getElementById('st-srch').value||'').toLowerCase();
+  var gf=(document.getElementById('st-g').value||'');
+  var Sc=gSc();
+  var F=U.filter(function(u){
+    return(!q||(u.name+' '+u.surname+' '+u.email).toLowerCase().includes(q))&&(!gf||String(u.grade)===gf);
+  });
+  document.getElementById('st-cnt').textContent='Ko\'rsatilmoqda: '+F.length+'/'+U.length+' ta';
+  var tb=document.getElementById('st-tb');
+  if(!F.length){tb.innerHTML='<tr><td colspan="8" class="tbl-empty">Topilmadi</td></tr>';return}
+  tb.innerHTML=F.map(function(u,i){
+    var us=Sc.filter(function(s){return s.userId===u.id});
+    var best=us.length?Math.max.apply(null,us.map(function(s){return s.pct})):null;
+    var gr=us.filter(function(s){return s.gT==='full'||s.gT==='half'}).length;
+    return '<tr><td style="color:var(--t3)">'+(i+1)+'</td>'+
+      '<td>'+avEl(i)+u.name+' '+u.surname+'</td>'+
+      '<td style="color:var(--t2);font-size:.73rem">'+u.email+'</td>'+
+      '<td><span class="bx b-blue">'+u.grade+'-sinf</span></td>'+
+      '<td>'+us.length+'</td>'+
+      '<td>'+(best!==null?'<span class="bx '+(best>=26?'b-green':'b-blue')+'">'+best+'%</span>':'—')+'</td>'+
+      '<td>'+(gr?'<span class="bx b-gold">'+gr+' ta</span>':'—')+'</td>'+
+      '<td><button onclick="delSt(\''+u.id+'\')" class="btn btn-red btn-sm">O\'chirish</button></td></tr>';
+  }).join('');
+}
+function delSt(id){
+  if(!confirm('Bu o\'quvchini o\'chirasizmi?'))return;
+  sArr(KEY.users,gU().filter(function(u){return String(u.id)!==String(id)}));
+  try{var cur=JSON.parse(localStorage.getItem('sCur')||'null');if(cur&&String(cur.id)===String(id))localStorage.removeItem('sCur');}catch(e){}
+  loadAll();renderSt();
+}
+
+// ── SCORES ──
+function renderSc(){
+  var Sc=gSc();var tb=document.getElementById('sc-tb');
+  if(!Sc.length){tb.innerHTML='<tr><td colspan="9" class="tbl-empty">Yo\'q</td></tr>';return}
+  tb.innerHTML=Sc.map(function(s,i){
+    var tot=s.tot||10, half=Math.round(tot/2);
+    return '<tr><td style="color:var(--t3)">'+(i+1)+'</td><td>'+s.userName+'</td>'+
+      '<td><span class="bx b-blue">'+s.grade+'-sinf</span></td>'+
+      '<td><strong style="color:'+(s.pct>=86?'#34d399':s.pct>=60?'#fbbf24':'#f87171')+'">'+s.cor+'/'+tot+'</strong></td>'+
+      '<td style="color:#93c5fd">'+(s.mc||0)+'/'+half+'</td>'+
+      '<td style="color:#6ee7b7">'+(s.ec||0)+'/'+half+'</td>'+
+      '<td style="color:var(--t2)">'+s.time+'s</td>'+
+      '<td>'+grantBx(s.gT)+'</td>'+
+      '<td style="color:var(--t3);font-size:.72rem">'+s.date+'</td></tr>';
+  }).join('');
+}
+
+// ── STAFF ──
+function renderSf(){
+  var Sf=gSf();
+  document.getElementById('sf-cnt').textContent=Sf.length+' ta';
+  var nb=document.getElementById('nb-sf');
+  nb.textContent=Sf.length;nb.style.display=Sf.length?'':'none';
+  var tb=document.getElementById('sf-tb');
+  if(!Sf.length){tb.innerHTML='<tr><td colspan="7" class="tbl-empty">Xodimlar yo\'q</td></tr>';return}
+  var roleM={teacher:{lbl:'👨‍🏫 Ustoz',cls:'b-blue'},director:{lbl:'👔 Direktor',cls:'b-purple'},coordinator:{lbl:'🎯 Koordinator',cls:'b-green'}};
+  tb.innerHTML=Sf.map(function(s,i){
+    var rm=roleM[s.role]||{lbl:s.role,cls:'b-gray'};
+    var extra=s.role==='teacher'?(s.subject||'—'):s.role==='director'?(s.title||'Direktor'):((Array.isArray(s.grades)?s.grades.join(', '):'')+'‑sinf');
+    var perms=s.perms?Object.keys(s.perms).filter(function(k){return s.perms[k]}).map(function(k){return{add:'Qo\'shish',view:'Ko\'rish',score:'Natija'}[k]||k}).join(', '):'—';
+    return '<tr><td style="color:var(--t3)">'+(i+1)+'</td>'+
+      '<td>'+avEl(i)+s.name+' '+s.surname+'</td>'+
+      '<td><span class="bx '+rm.cls+'">'+rm.lbl+'</span></td>'+
+      '<td style="color:var(--t2);font-size:.73rem">'+s.email+'</td>'+
+      '<td style="color:var(--t2)">'+extra+'</td>'+
+      '<td style="color:var(--t3);font-size:.72rem">'+perms+'</td>'+
+      '<td><button onclick="delSf(\''+s.id+'\')" class="btn btn-red btn-sm">O\'chirish</button></td></tr>';
+  }).join('');
+}
+
+function addStaff(role){
+  var ids={teacher:{nm:'t-nm',sn:'t-sn',em:'t-em',pw:'t-pw',err:'t-err'},
+           director:{nm:'d-nm',sn:'d-sn',em:'d-em',pw:'d-pw',err:'d-err'},
+           coordinator:{nm:'c-nm',sn:'c-sn',em:'c-em',pw:'c-pw',err:'c-err'}};
+  var id=ids[role];
+  var nm=document.getElementById(id.nm).value.trim();
+  var sn=document.getElementById(id.sn).value.trim();
+  var em=document.getElementById(id.em).value.trim();
+  var pw=document.getElementById(id.pw).value;
+  var er=document.getElementById(id.err);
+  er.style.display='none';
+  if(!nm||!sn||!em||pw.length<6){er.textContent='❌ Barcha maydonlarni to\'ldiring (parol ≥6)!';er.style.display='block';return}
+  if(em.indexOf('@')<1){er.textContent='❌ To\'g\'ri email kiriting!';er.style.display='block';return}
+  var staff=gSf();
+  if(staff.find(function(s){return s.email===em})||gU().find(function(u){return u.email===em})){
+    er.textContent='❌ Bu email allaqachon mavjud!';er.style.display='block';return;
+  }
+  var obj={id:Date.now(),role:role,name:nm,surname:sn,email:em,password:pw};
+  if(role==='teacher') obj.subject=document.getElementById('t-sub').value||'';
+  if(role==='teacher') obj.bio=document.getElementById('t-bio').value.trim()||'';
+  if(role==='teacher'){var imgEl=document.getElementById('t-img');obj.photo=imgEl&&imgEl.dataset.b64?imgEl.dataset.b64:'';}
+  if(role==='director') obj.title=document.getElementById('d-tl').value||'Direktor';
+  if(role==='coordinator'){
+    var grades=[];
+    document.querySelectorAll('#cg-grid .gcitem.sel input').forEach(function(inp){grades.push(parseInt(inp.value))});
+    if(!grades.length){er.textContent='❌ Kamida bitta sinf tanlang!';er.style.display='block';return}
+    obj.grades=grades;
+    obj.perms={
+      add:document.getElementById('c-p-add').checked,
+      view:document.getElementById('c-p-view').checked,
+      score:document.getElementById('c-p-score').checked
+    };
+  }
+  staff.push(obj);
+  if(!sArr(KEY.staff,staff))return;
+  if(role==='teacher'){try{localStorage.setItem('teachersUpdated',Date.now().toString());}catch(e){}}
+  var roleNames={teacher:'Ustoz',director:'Direktor',coordinator:'Koordinator'};
+  pushN('staff',roleNames[role]+' '+nm+' '+sn+' qo\'shildi!','Email: '+em);
+  // Clear
+  [id.nm,id.sn,id.em,id.pw].forEach(function(fid){document.getElementById(fid).value=''});
+  if(role==='teacher'){
+    var bioEl=document.getElementById('t-bio');if(bioEl)bioEl.value='';
+    var imgEl=document.getElementById('t-img');if(imgEl){imgEl.value='';delete imgEl.dataset.b64;}
+    var prev=document.getElementById('t-img-preview');if(prev){prev.innerHTML='👨‍🏫';prev.style.backgroundImage='';}
+  }
+  if(role==='coordinator'){
+    document.querySelectorAll('#cg-grid .gcitem').forEach(function(el){el.classList.remove('sel');el.querySelector('input').checked=false});
+    ['c-p-add','c-p-view','c-p-score'].forEach(function(fid){document.getElementById(fid).checked=true});
+  }
+  alert('✅ '+roleNames[role]+' '+nm+' '+sn+' qo\'shildi!');
+  stTab('list',document.getElementById('stt-list'));renderSf();
+}
+
+function delSf(id){
+  if(!confirm('Bu xodimni o\'chirasizmi?'))return;
+  sSf(gSf().filter(function(s){return String(s.id)!==String(id)}));
+  try{localStorage.setItem('teachersUpdated',Date.now().toString());}catch(e){}
+  loadAll();renderSf();
+}
+
+function toggleGC(el){
+  el.classList.toggle('sel');
+  el.querySelector('input').checked=el.classList.contains('sel');
+}
+
+// ── NOTIFS ──
+var watchedUsers=0;
+function startWatcher(){
+  watchedUsers=gU().length;
+  checkN();
+  setInterval(checkN,8000);
+}
+function checkN(){
+  var U=gU(),Sc=gSc();var ns=gN();var changed=false;
+  U.forEach(function(u){
+    if(!ns.find(function(n){return n.uid===u.id&&n.type==='reg'})){
+      ns.unshift({id:Date.now()+Math.random(),type:'reg',uid:u.id,
+        title:u.name+' '+u.surname+' hisob ochdi!',
+        body:u.grade+'-sinf o\'quvchisi • '+u.email,
+        time:new Date().toLocaleTimeString('uz-UZ'),read:false});
+      changed=true;
+    }
+  });
+  Sc.forEach(function(s){
+    if((s.gT==='full'||s.gT==='half')&&!ns.find(function(n){return n.type==='grant'&&n.scKey===s.userId+''+s.date})){
+      ns.unshift({id:Date.now()+Math.random(),type:'grant',scKey:s.userId+''+s.date,
+        title:s.userName+' '+(s.gT==='full'?'100%':'50%')+' grant oldi!',
+        body:s.grade+'-sinf • '+s.cor+'/'+(s.tot||10)+' ('+s.pct+'%)',
+        time:s.date,read:false});
+      changed=true;
+    }
+  });
+  if(changed){if(ns.length>200)ns=ns.slice(0,200);sN(ns)}
+  var unread=ns.filter(function(n){return!n.read}).length;
+  var nb=document.getElementById('nb-no');
+  nb.textContent=unread;nb.style.display=unread?'block':'none';
+}
+function pushN(type,title,body){
+  var ns=gN();
+  ns.unshift({id:Date.now()+Math.random(),type:type,title:title,body:body,
+    time:new Date().toLocaleTimeString('uz-UZ'),read:false});
+  sN(ns);
+  var nb=document.getElementById('nb-no');
+  var cnt=ns.filter(function(n){return!n.read}).length;
+  nb.textContent=cnt;nb.style.display=cnt?'block':'none';
+}
+function renderN(){
+  var ns=gN();var el=document.getElementById('n-list');
+  if(!ns.length){el.innerHTML='<div class="tbl-empty">Bildirishnomalar yo\'q</div>';return}
+  var ico={reg:'🆕',grant:'🏆',staff:'👔',coord:'🎯',app:'📝'};
+  el.innerHTML=ns.map(function(n){
+    return '<div class="nitem '+(n.read?'':n.type||'new')+'" onclick="markRead(\''+n.id+'\',this)">'+
+      '<span style="font-size:1.1rem;flex-shrink:0;padding-top:.05rem">'+(ico[n.type]||'🔔')+'</span>'+
+      '<div class="nbody" style="flex:1"><strong>'+n.title+'</strong><span>'+n.body+'</span></div>'+
+      '<span class="ntime">'+n.time+'</span></div>';
+  }).join('');
+  setTimeout(function(){var ns2=gN();ns2.forEach(function(n){n.read=true});sN(ns2);document.getElementById('nb-no').style.display='none'},2500);
+}
+function markRead(id,el){el.classList.remove('new','reg','grant','staff')}
+function clearNotifs(){sN([]);renderN();document.getElementById('nb-no').style.display='none'}
+
+// ── CUSTOMIZE ──
+function loadCZ(){
+  var cz=gCZ();
+  if(cz.name) document.getElementById('cz-nm').value=cz.name;
+  if(cz.tag)  document.getElementById('cz-tg').value=cz.tag;
+  if(cz.c1)   document.getElementById('cz-c1').value=cz.c1;
+  if(cz.c2)   document.getElementById('cz-c2').value=cz.c2;
+  if(cz.emoji)document.getElementById('cz-em').value=cz.emoji;
+  if(cz.quiz!==undefined) document.getElementById('cz-qz').checked=cz.quiz;
+  if(cz.grant!==undefined)document.getElementById('cz-gr').checked=cz.grant;
+  if(cz.eco!==undefined)  document.getElementById('cz-ec').checked=cz.eco;
+  if(cz.reg!==undefined)  document.getElementById('cz-rg').checked=cz.reg;
+}
+function pvUp(){
+  var nm=document.getElementById('cz-nm').value||'STANFORD';
+  var tg=document.getElementById('cz-tg').value||'SCHOOL';
+  var c1=document.getElementById('cz-c1').value||'#3b82f6';
+  var c2=document.getElementById('cz-c2').value||'#f59e0b';
+  var em=document.getElementById('cz-em').value||'🛡️';
+  document.getElementById('pv-nm').textContent=nm;
+  document.getElementById('pv-tg').textContent=tg;
+  document.getElementById('pv-ic').style.background=c1;
+  document.getElementById('pv-em').textContent=em;
+  document.getElementById('pv-ni').style.background=c1;
+  document.getElementById('pv-ni').textContent=em;
+  document.getElementById('pv-nn').textContent=nm;
+  document.getElementById('pv-qb').style.background=c2;
+}
+function saveCZ(btn){
+  var cz={name:document.getElementById('cz-nm').value,tag:document.getElementById('cz-tg').value,
+    c1:document.getElementById('cz-c1').value,c2:document.getElementById('cz-c2').value,
+    emoji:document.getElementById('cz-em').value,
+    quiz:document.getElementById('cz-qz').checked,grant:document.getElementById('cz-gr').checked,
+    eco:document.getElementById('cz-ec').checked,reg:document.getElementById('cz-rg').checked};
+  sCZ(cz);
+  try{localStorage.setItem('siteUpdated',Date.now().toString());}catch(e){}
+  var orig=btn.innerHTML;
+  btn.innerHTML='✅ Saqlandi!';btn.style.background='linear-gradient(135deg,#10b981,#059669)';
+  setTimeout(function(){btn.innerHTML=orig;btn.style.background=''},2000);
+}
+function dangerOp(type){
+  var msgs={scores:'Barcha test natijalarini o\'chirasizmi?',
+    students:'Barcha o\'quvchilarni o\'chirasizmi?',staff:'Barcha xodimlarni o\'chirasizmi?'};
+  if(!confirm(msgs[type]||'O\'chirasizmi?'))return;
+  if(type==='scores')localStorage.removeItem(KEY.scores);
+  else if(type==='students'){localStorage.removeItem(KEY.users);localStorage.removeItem(KEY.scores);localStorage.removeItem('sCur')}
+  else if(type==='staff'){localStorage.removeItem(KEY.staff);localStorage.removeItem(KEY.notifs);try{localStorage.setItem('teachersUpdated',Date.now().toString());}catch(e){}}
+  loadAll();alert('✅ O\'chirildi!');
+}
+
+// ── ANNOUNCES ──
+function addAnn(){
+  var t=document.getElementById('an-t').value.trim();
+  var m=document.getElementById('an-m').value.trim();
+  var tp=document.getElementById('an-tp').value;
+  if(!t||!m){alert('Sarlavha va matn to\'ldiring!');return}
+  var anns=gAnn();
+  anns.unshift({id:Date.now(),title:t,msg:m,type:tp,date:new Date().toLocaleDateString('uz-UZ')});
+  sAnn(anns);
+  try{localStorage.setItem('siteUpdated',Date.now().toString());}catch(e){}
+  document.getElementById('an-t').value='';document.getElementById('an-m').value='';
+  renderAnn();
+}
+function renderAnn(){
+  var anns=gAnn();var el=document.getElementById('an-list');
+  if(!anns.length){el.innerHTML='<div class="tbl-empty">E\'lonlar yo\'q</div>';return}
+  var ico={info:'ℹ️',warn:'⚠️',ok:'✅'};
+  el.innerHTML=anns.map(function(a){
+    return '<div class="aitem">'+
+      '<span style="font-size:1.05rem;flex-shrink:0;padding-top:.05rem">'+(ico[a.type]||'ℹ️')+'</span>'+
+      '<div class="abody" style="flex:1"><strong>'+a.title+'</strong><span>'+a.msg+'</span></div>'+
+      '<div style="text-align:right;flex-shrink:0">'+
+        '<div style="font-size:.67rem;color:var(--t3);margin-bottom:.35rem">'+a.date+'</div>'+
+        '<button onclick="delAnn('+a.id+')" class="btn btn-red btn-sm">O\'chirish</button>'+
+      '</div></div>';
+  }).join('');
+}
+function delAnn(id){sAnn(gAnn().filter(function(a){return a.id!==id}));try{localStorage.setItem('siteUpdated',Date.now().toString());}catch(e){}renderAnn()}
+
+// ── CSV EXPORT ──
+function exportCSV(){
+  var U=gU();if(!U.length){alert('O\'quvchilar yo\'q!');return}
+  var Sc=gSc();
+  var rows=['\uFEFFIsm,Familiya,Email,Sinf,Testlar,Eng yaxshi,Grantlar'];
+  U.forEach(function(u){
+    var us=Sc.filter(function(s){return s.userId===u.id});
+    var best=us.length?Math.max.apply(null,us.map(function(s){return s.pct})):'—';
+    var gr=us.filter(function(s){return s.gT==='full'||s.gT==='half'}).length;
+    rows.push([u.name,u.surname,u.email,u.grade+'-sinf',us.length,best,gr].join(','));
+  });
+  var b=new Blob([rows.join('\n')],{type:'text/csv;charset=utf-8'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(b);
+  a.download='students_'+new Date().toISOString().slice(0,10)+'.csv';a.click();
+}
+
+// ── HELPERS ──
+var clrs=['#3b82f6','#10b981','#f59e0b','#8b5cf6','#f97316','#06b6d4','#ec4899','#6366f1'];
+function avEl(i){
+  return '<span style="display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:'+clrs[i%clrs.length]+';font-size:.62rem;font-weight:800;margin-right:7px;flex-shrink:0"></span>';
+}
+function getBest(uid,Sc){
+  var arr=Sc.filter(function(s){return s.userId===uid}).map(function(s){return s.pct||0});
+  return arr.length?Math.max.apply(null,arr):null;
+}
+function grantBx(gT){
+  if(gT==='full') return '<span class="bx b-gold">💛 100%</span>';
+  if(gT==='half') return '<span class="bx b-gray" style="color:#94a3b8">🥈 50%</span>';
+  return '<span class="bx b-red">❌</span>';
+}
+// ── TEACHER CARDS (Sayt o'qituvchilar bo'limi) ──
+var TC_KEY = 'siteTeachers';
+var tcEditId = null;
+
+function gTC(){ try{return JSON.parse(localStorage.getItem(TC_KEY)||'[]')}catch(e){return[]} }
+function sTC(a){ try{localStorage.setItem(TC_KEY, JSON.stringify(a)); return true;}catch(e){alert('Saqlashda xatolik (xotira to\'lgan bo\'lishi mumkin): kichikroq rasm tanlang.'); return false;} }
+
+function renderTeacherCards(){
+  var list = gTC();
+  var grid = document.getElementById('tc-grid');
+  cancelTeacherCard();
+  if(!list.length){
+    grid.innerHTML = '<div style="color:var(--t3);font-size:.85rem;padding:.5rem">Hali ustoz qo\'shilmagan. "➕ Ustoz qo\'shish" tugmasini bosing.</div>';
+    return;
+  }
+  grid.innerHTML = list.map(function(t){
+    var avHtml = t.photo
+      ? '<div style="width:72px;height:72px;border-radius:50%;background-image:url(\''+t.photo+'\');background-size:cover;background-position:center;margin:0 auto .75rem;border:2px solid rgba(255,255,255,.12)"></div>'
+      : '<div style="width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#3b82f6,#6d28d9);display:flex;align-items:center;justify-content:center;font-size:2rem;margin:0 auto .75rem">👨‍🏫</div>';
+    return '<div style="background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:1.2rem;text-align:center;position:relative">'+
+      '<div style="position:absolute;top:.6rem;right:.6rem;display:flex;gap:.3rem">'+
+        '<button onclick="editTeacherCard(\''+t.id+'\')" class="btn btn-ghost btn-sm" style="padding:.28rem .6rem">✏️</button>'+
+        '<button onclick="deleteTeacherCard(\''+t.id+'\')" class="btn btn-red btn-sm" style="padding:.28rem .6rem">🗑️</button>'+
+      '</div>'+
+      avHtml+
+      '<div style="font-size:.95rem;font-weight:800;margin-bottom:.2rem">'+t.name+' '+t.surname+'</div>'+
+      '<div style="font-size:.73rem;color:#93c5fd;font-weight:600;margin-bottom:.45rem">'+t.role+'</div>'+
+      '<div style="font-size:.74rem;color:var(--t2);line-height:1.6">'+t.bio+'</div>'+
+    '</div>';
+  }).join('');
+}
+
+function addTeacherCard(){
+  tcEditId = null;
+  document.getElementById('tc-form-title').textContent = '➕ Yangi ustoz';
+  document.getElementById('tc-nm').value = '';
+  document.getElementById('tc-sn').value = '';
+  document.getElementById('tc-role').value = '';
+  document.getElementById('tc-bio').value = '';
+  document.getElementById('tc-err').style.display = 'none';
+  var prev = document.getElementById('tc-img-preview');
+  prev.style.backgroundImage = '';
+  prev.innerHTML = '👨‍🏫';
+  var img = document.getElementById('tc-img');
+  img.value = ''; delete img.dataset.b64;
+  document.getElementById('tc-form').style.display = 'block';
+  document.getElementById('tc-form').scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+function editTeacherCard(id){
+  var list = gTC();
+  var t = list.find(function(x){ return String(x.id)===String(id); });
+  if(!t) return;
+  tcEditId = id;
+  document.getElementById('tc-form-title').textContent = '✏️ Ustozni tahrirlash';
+  document.getElementById('tc-nm').value   = t.name    || '';
+  document.getElementById('tc-sn').value   = t.surname || '';
+  document.getElementById('tc-role').value = t.role    || '';
+  document.getElementById('tc-bio').value  = t.bio     || '';
+  document.getElementById('tc-err').style.display = 'none';
+  var prev = document.getElementById('tc-img-preview');
+  if(t.photo){
+    prev.style.backgroundImage = 'url(\''+t.photo+'\')';
+    prev.style.backgroundSize  = 'cover';
+    prev.style.backgroundPosition = 'center';
+    prev.innerHTML = '';
+  } else {
+    prev.style.backgroundImage = '';
+    prev.innerHTML = '👨‍🏫';
+  }
+  var img = document.getElementById('tc-img');
+  img.value = ''; img.dataset.b64 = t.photo || '';
+  document.getElementById('tc-form').style.display = 'block';
+  document.getElementById('tc-form').scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+function saveTeacherCard(){
+  var nm   = document.getElementById('tc-nm').value.trim();
+  var sn   = document.getElementById('tc-sn').value.trim();
+  var role = document.getElementById('tc-role').value.trim();
+  var bio  = document.getElementById('tc-bio').value.trim();
+  var er   = document.getElementById('tc-err');
+  var imgEl = document.getElementById('tc-img');
+  var photo = imgEl.dataset.b64 || '';
+
+  er.style.display = 'none';
+  if(!nm || !role){ er.textContent='❌ Ism va lavozim majburiy!'; er.style.display='block'; return; }
+
+  var list = gTC();
+  if(tcEditId){
+    list = list.map(function(t){
+      return String(t.id)===String(tcEditId)
+        ? {id:t.id, name:nm, surname:sn, role:role, bio:bio, photo:photo}
+        : t;
+    });
+  } else {
+    list.push({id:Date.now(), name:nm, surname:sn, role:role, bio:bio, photo:photo});
+  }
+  if(!sTC(list)) return;
+  cancelTeacherCard();
+  renderTeacherCards();
+  // index.html ni xabardor qilish uchun flag
+  try{localStorage.setItem('teachersUpdated', Date.now().toString());}catch(e){}
+}
+
+function deleteTeacherCard(id){
+  if(!confirm('Bu ustozni o\'chirasizmi?')) return;
+  sTC(gTC().filter(function(t){ return String(t.id)!==String(id); }));
+  localStorage.setItem('teachersUpdated', Date.now().toString());
+  renderTeacherCards();
+}
+
+function cancelTeacherCard(){
+  tcEditId = null;
+  document.getElementById('tc-form').style.display = 'none';
+}
+
+window.addEventListener('storage', function(e){
+  if(!document.getElementById('lAdmin').classList.contains('on')) return;
+  if(['sUsers','sScores','admStaff','admN','admAnn','siteTeachers'].indexOf(e.key)>=0){
+    loadAll();
+    if(document.getElementById('p-students').classList.contains('on')) renderSt();
+    if(document.getElementById('p-scores').classList.contains('on')) renderSc();
+    if(document.getElementById('p-staff').classList.contains('on')) renderSf();
+    if(document.getElementById('p-notifs').classList.contains('on')) renderN();
+    if(document.getElementById('p-announce').classList.contains('on')) renderAnn();
+    if(document.getElementById('p-teachers').classList.contains('on')) renderTeacherCards();
+  }
+});
+
+</script>
+</body>
+</html>

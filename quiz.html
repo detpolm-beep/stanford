@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Online Quiz | Stanford School</title>
+<script src="app-sync.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',sans-serif;background:#060c18;color:#fff;min-height:100vh;overflow-x:hidden}
+
+/* BG */
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 15% 20%,rgba(0,80,200,.2) 0%,transparent 55%),
+    radial-gradient(ellipse at 85% 80%,rgba(34,197,94,.13) 0%,transparent 55%),
+    linear-gradient(135deg,#04080f 0%,#08101e 100%);
+}
+
+/* PAGES */
+.pg{display:none;position:relative;z-index:1;min-height:100vh;
+    align-items:center;justify-content:center;padding:2rem 1rem}
+.pg.on{display:flex}
+
+/* CARD */
+.card{
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);
+  border-radius:24px;padding:2.5rem 2.2rem;width:100%;max-width:520px;
+  backdrop-filter:blur(16px);box-shadow:0 25px 70px rgba(0,0,0,.55);
+  animation:cardIn .4s cubic-bezier(.34,1.2,.64,1)
+}
+.card-lg{max-width:660px}
+@keyframes cardIn{from{opacity:0;transform:translateY(24px) scale(.95)}to{opacity:1;transform:none}}
+
+/* LOGO */
+.ql{text-align:center;margin-bottom:2rem}
+.ql-em{font-size:3.2rem;display:block;animation:fl 3s ease-in-out infinite}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.ql h1{font-size:1.85rem;font-weight:900;
+  background:linear-gradient(135deg,#FFD700,#22c55e,#60a5fa);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.ql p{font-size:.82rem;color:rgba(255,255,255,.42);margin-top:.3rem}
+
+/* FORM */
+.fg{margin-bottom:1rem}
+.fg label{display:block;font-size:.78rem;font-weight:600;color:rgba(255,255,255,.65);margin-bottom:.38rem}
+.fg input,.fg select{
+  width:100%;padding:.74rem 1rem;
+  background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.14);
+  border-radius:11px;color:#fff;font-size:.88rem;
+  font-family:'Poppins',sans-serif;outline:none;transition:border-color .25s,box-shadow .25s}
+.fg input::placeholder{color:rgba(255,255,255,.28)}
+.fg input:focus,.fg select:focus{border-color:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.14)}
+.fg select option{background:#0d1520;color:#fff}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:.85rem}
+.ert{display:none;color:#f87171;font-size:.73rem;margin-top:.22rem;font-weight:500}
+
+/* BUTTONS */
+.btn{
+  width:100%;padding:.86rem;border-radius:12px;border:none;cursor:pointer;
+  font-size:.91rem;font-weight:700;font-family:'Poppins',sans-serif;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  transition:all .28s;margin-top:.45rem}
+.btn:disabled{opacity:.38;cursor:not-allowed;transform:none!important}
+.btn-blue{background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:#fff;box-shadow:0 5px 18px rgba(59,130,246,.3)}
+.btn-blue:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 9px 26px rgba(59,130,246,.48)}
+.btn-green{background:linear-gradient(135deg,#22c55e,#15803d);color:#fff;box-shadow:0 5px 18px rgba(34,197,94,.3)}
+.btn-green:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 9px 26px rgba(34,197,94,.48)}
+.btn-gold{background:linear-gradient(135deg,#FFD700,#e6c200);color:#1a1200;box-shadow:0 5px 18px rgba(255,215,0,.3)}
+.btn-gold:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 9px 26px rgba(255,215,0,.48)}
+.btn-out{background:transparent;border:2px solid rgba(255,255,255,.18);color:rgba(255,255,255,.78)}
+.btn-out:hover:not(:disabled){border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.05)}
+.btn-sm{width:auto;padding:.42rem .95rem;font-size:.78rem;margin-top:0}
+.btn-back{
+  width:auto;padding:.48rem 1.1rem;font-size:.82rem;margin-top:0;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);
+  color:rgba(255,255,255,.75);border-radius:10px}
+.btn-back:hover{background:rgba(255,255,255,.14);color:#fff}
+.div{text-align:center;color:rgba(255,255,255,.28);font-size:.76rem;margin:1rem 0;position:relative}
+.div::before,.div::after{content:'';position:absolute;top:50%;width:37%;height:1px;background:rgba(255,255,255,.1)}
+.div::before{left:0}.div::after{right:0}
+
+/* CLASS GRID */
+.cg{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.4rem}
+.cb{
+  width:50px;height:50px;border-radius:12px;
+  border:2px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);
+  color:rgba(255,255,255,.72);font-size:.88rem;font-weight:700;cursor:pointer;
+  transition:all .22s;font-family:'Poppins',sans-serif}
+.cb:hover{border-color:rgba(255,255,255,.3);transform:scale(1.06)}
+.cb.sel{background:linear-gradient(135deg,#FFD700,#e6c200);border-color:#FFD700;
+  color:#1a1200;transform:scale(1.1);box-shadow:0 4px 14px rgba(255,215,0,.4)}
+
+/* INFO BANNER */
+.ib{
+  background:rgba(255,215,0,.07);border:1px solid rgba(255,215,0,.2);
+  border-radius:13px;padding:.9rem 1.1rem;margin-bottom:1.3rem;
+  font-size:.8rem;line-height:1.75;color:rgba(255,255,255,.8)}
+
+/* QUIZ HEADER */
+.qhd{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.7rem;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);
+  border-radius:13px;padding:.85rem 1.2rem;margin-bottom:1.1rem}
+.bx{padding:.25rem .7rem;border-radius:20px;font-size:.7rem;font-weight:700}
+.bm{background:rgba(59,130,246,.18);border:1px solid rgba(59,130,246,.35);color:#93c5fd}
+.be{background:rgba(34,197,94,.18);border:1px solid rgba(34,197,94,.35);color:#86efac}
+.bg{background:rgba(255,215,0,.14);border:1px solid rgba(255,215,0,.32);color:#FFD700}
+.bp{background:rgba(168,85,247,.16);border:1px solid rgba(168,85,247,.3);color:#c4b5fd}
+.tmr{font-size:1.5rem;font-weight:800;min-width:55px;text-align:right;transition:color .3s}
+.t-ok{color:#4ade80}
+.t-warn{color:#fbbf24;animation:tp .6s infinite}
+.t-danger{color:#f87171;animation:tp .3s infinite}
+@keyframes tp{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+
+/* PROGRESS */
+.pi{display:flex;justify-content:space-between;font-size:.74rem;color:rgba(255,255,255,.42);margin-bottom:.4rem}
+.pb{height:7px;background:rgba(255,255,255,.07);border-radius:4px;overflow:hidden;margin-bottom:1.2rem}
+.pf{height:100%;border-radius:4px;background:linear-gradient(90deg,#3b82f6,#22c55e);transition:width .45s ease}
+
+/* QUESTION */
+.qn{font-size:.68rem;font-weight:700;color:rgba(255,255,255,.36);text-transform:uppercase;letter-spacing:2px;margin-bottom:.5rem}
+.qt{font-size:1.15rem;font-weight:700;line-height:1.55;color:#fff;margin-bottom:1.7rem}
+
+/* ANSWERS */
+.ag{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.ab{
+  padding:.9rem 1rem;border-radius:12px;
+  border:2px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);
+  color:rgba(255,255,255,.85);font-size:.86rem;font-weight:500;
+  font-family:'Poppins',sans-serif;cursor:pointer;text-align:left;
+  line-height:1.4;transition:all .22s}
+.ab:hover:not(:disabled){border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.09);transform:translateY(-2px)}
+.ab.cor{background:rgba(34,197,94,.2);border-color:#22c55e;color:#4ade80;font-weight:700}
+.ab.wrn{background:rgba(239,68,68,.15);border-color:#ef4444;color:#f87171;font-weight:700}
+.ab:disabled{cursor:default}
+
+/* EXPLAIN */
+.expl{display:none;margin-top:1rem;padding:.8rem 1rem;
+  background:rgba(255,215,0,.07);border:1px solid rgba(255,215,0,.2);
+  border-radius:11px;font-size:.78rem;color:rgba(255,255,255,.65);line-height:1.6}
+.expl b{color:#FFD700}
+
+/* HINT — savol yonida doim ko'rinadigan izoh */
+.hint-box{
+  display:none;
+  margin-bottom:1.2rem;
+  padding:.6rem 1rem .6rem 2.4rem;
+  background:rgba(96,165,250,.08);
+  border-left:3px solid rgba(96,165,250,.5);
+  border-radius:0 10px 10px 0;
+  font-size:.78rem;
+  color:rgba(255,255,255,.55);
+  line-height:1.55;
+  position:relative;
+}
+.hint-box::before{
+  content:'💡';
+  position:absolute;
+  left:.6rem;
+  top:.55rem;
+  font-size:.85rem;
+}
+
+/* RESULT */
+.rc{text-align:center}
+.rem{font-size:5rem;display:block;margin-bottom:.7rem;animation:bi .6s cubic-bezier(.34,1.56,.64,1)}
+@keyframes bi{from{transform:scale(0)}to{transform:scale(1)}}
+.rc h2{font-size:1.8rem;font-weight:900;margin-bottom:.3rem}
+.rsub{font-size:.86rem;color:rgba(255,255,255,.48);margin-bottom:1.5rem}
+
+/* RING */
+.rw{position:relative;width:140px;height:140px;margin:0 auto 1.4rem}
+.rw svg{width:140px;height:140px}
+.rt{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center}
+.rn{font-size:2rem;font-weight:900}
+.ro{font-size:.8rem;color:rgba(255,255,255,.38)}
+
+/* STATS */
+.sr{display:grid;grid-template-columns:repeat(4,1fr);gap:.65rem;margin-bottom:1.3rem}
+.sb{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:.8rem .3rem;text-align:center}
+.sb .si{font-size:1.2rem}.sb .sv{font-size:1.1rem;font-weight:800}.sb .sl{font-size:.64rem;color:rgba(255,255,255,.36);text-transform:uppercase}
+
+/* BREAKDOWN */
+.bd{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-bottom:1.3rem}
+.bdb{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:13px;padding:.9rem 1rem}
+.bdb h4{font-size:.74rem;font-weight:700;opacity:.5;text-transform:uppercase;letter-spacing:1px;margin-bottom:.5rem}
+.bdr{display:flex;justify-content:space-between;font-size:.8rem;margin-bottom:.25rem}
+.bdr span:last-child{font-weight:700}
+.bdr.c span:last-child{color:#4ade80}.bdr.w span:last-child{color:#f87171}
+
+/* GRANT */
+.gc{border-radius:16px;padding:1.5rem;margin-bottom:1.3rem;border:2px solid transparent;text-align:center}
+.gc.full{background:linear-gradient(135deg,rgba(255,215,0,.12),rgba(255,180,0,.06));border-color:rgba(255,215,0,.45)}
+.gc.half{background:linear-gradient(135deg,rgba(148,163,184,.1),rgba(100,116,139,.05));border-color:rgba(148,163,184,.35)}
+.gc.none{background:linear-gradient(135deg,rgba(239,68,68,.08),transparent);border-color:rgba(239,68,68,.25)}
+.gc-i{font-size:2.8rem;display:block;margin-bottom:.5rem}
+.gc h3{font-size:1.35rem;font-weight:900;margin-bottom:.3rem}
+.gc.full h3{color:#FFD700}.gc.half h3{color:#94a3b8}.gc.none h3{color:#f87171}
+.gc p{font-size:.82rem;line-height:1.65;color:rgba(255,255,255,.72)}
+.gbg{display:inline-block;margin-top:.7rem;padding:.3rem 1rem;border-radius:20px;font-size:.78rem;font-weight:700}
+.gbg.full{background:rgba(255,215,0,.18);color:#FFD700;border:1px solid rgba(255,215,0,.35)}
+.gbg.half{background:rgba(148,163,184,.14);color:#94a3b8;border:1px solid rgba(148,163,184,.28)}
+.gbg.none{background:rgba(239,68,68,.13);color:#f87171;border:1px solid rgba(239,68,68,.25)}
+
+/* DETAIL */
+.dl{text-align:left;margin-bottom:1.2rem}
+.di{display:flex;align-items:flex-start;gap:.65rem;padding:.55rem .75rem;border-radius:9px;margin-bottom:.3rem;font-size:.78rem}
+.di.c{background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.16)}
+.di.w{background:rgba(239,68,68,.07);border:1px solid rgba(239,68,68,.14)}
+.di .dn{min-width:20px;color:rgba(255,255,255,.35);font-weight:700;font-size:.72rem;padding-top:.1rem}
+.di .dq{flex:1;color:rgba(255,255,255,.7);line-height:1.4}
+.di .ds{font-size:.95rem;flex-shrink:0}
+
+/* RES BTNS */
+.rbts{display:flex;flex-direction:column;gap:.7rem}
+
+/* LB */
+.lbf{display:flex;gap:.45rem;flex-wrap:wrap;margin-bottom:1rem}
+.lbfb{padding:.35rem .85rem;border-radius:9px;border:1.5px solid rgba(255,255,255,.12);
+  background:rgba(255,255,255,.04);color:rgba(255,255,255,.58);font-size:.76rem;font-weight:700;
+  cursor:pointer;font-family:'Poppins',sans-serif;transition:all .22s}
+.lbfb.on{background:linear-gradient(135deg,#3b82f6,#1d4ed8);border-color:#3b82f6;color:#fff}
+.lbi{display:flex;align-items:center;gap:.85rem;padding:.7rem .95rem;border-radius:11px;
+  margin-bottom:.4rem;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);transition:all .22s}
+.lbi:hover{background:rgba(255,255,255,.07)}
+.lbi.me{background:rgba(255,215,0,.07);border-color:rgba(255,215,0,.2)}
+.lbr{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.8rem;flex-shrink:0}
+.r1{background:linear-gradient(135deg,#FFD700,#f59e0b);color:#1a1200}
+.r2{background:linear-gradient(135deg,#d1d5db,#9ca3af);color:#1a1200}
+.r3{background:linear-gradient(135deg,#cd7c3e,#92400e);color:#fff}
+.rx{background:rgba(255,255,255,.1);color:rgba(255,255,255,.5)}
+.lbn{flex:1;font-weight:600;font-size:.84rem}
+.lbs{font-weight:800;color:#FFD700;font-size:.88rem}
+
+/* MY SCORES */
+.msi{display:flex;justify-content:space-between;padding:.52rem .82rem;border-radius:8px;
+  margin-bottom:.3rem;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);font-size:.78rem}
+
+/* TOP BAR — qaytish tugmasi */
+.topbar{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:none;align-items:center;justify-content:space-between;
+  padding:.7rem 1.5rem;
+  background:rgba(6,12,24,.92);backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(255,255,255,.08)
+}
+.topbar.on{display:flex}
+.topbar-left{display:flex;align-items:center;gap:.8rem}
+.topbar-logo{font-size:1.1rem;font-weight:800;
+  background:linear-gradient(135deg,#FFD700,#22c55e);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.topbar-user{font-size:.8rem;color:rgba(255,255,255,.5)}
+
+@media(max-width:520px){
+  .card{padding:1.8rem 1.2rem}
+  .ag{grid-template-columns:1fr}
+  .sr{grid-template-columns:repeat(2,1fr)}
+  .frow{grid-template-columns:1fr}
+  .bd{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR (kirganidan keyin ko'rinadi) -->
+<div class="topbar" id="topbar">
+  <div class="topbar-left">
+    <span class="topbar-logo">🎓 Stanford Quiz</span>
+    <span class="topbar-user" id="topbarUser"></span>
+  </div>
+  <div style="display:flex;gap:.6rem;align-items:center">
+    <a href="index.html" class="btn btn-back" style="text-decoration:none">← Saytga qaytish</a>
+    <button class="btn btn-sm btn-out" onclick="doLogout()">Chiqish</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+     PAGE 1 — LOGIN / REGISTER
+═══════════════════════════════════ -->
+<div class="pg on" id="pLogin">
+<div class="card">
+
+  <div class="ql">
+    <span class="ql-em">🎓</span>
+    <h1>Online Quiz</h1>
+    <p>Stanford School — Bilimingizni sinab ko'ring!</p>
+  </div>
+
+  <!-- ── LOGIN ── -->
+  <div id="loginBlock">
+    <p style="font-size:.7rem;font-weight:700;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:2px;margin-bottom:.9rem">🔑 Kirish</p>
+
+    <div class="fg">
+      <label>📧 Email</label>
+      <input type="email" id="liEmail" placeholder="email@manzil.com" autocomplete="email">
+      <div class="ert" id="liEmailErr"></div>
+    </div>
+    <div class="fg">
+      <label>🔒 Parol</label>
+      <input type="password" id="liPass" placeholder="Parolingiz" autocomplete="current-password">
+      <div class="ert" id="liPassErr"></div>
+    </div>
+    <div class="ert" id="liGenErr" style="font-size:.8rem;margin-bottom:.7rem"></div>
+
+    <button class="btn btn-blue" id="loginBtn" onclick="doLogin()">🚀 Kirish</button>
+    <div class="div">yoki</div>
+    <button class="btn btn-green" onclick="toReg()">🌱 Yangi hisob yaratish</button>
+
+    <div style="text-align:center;margin-top:1.1rem">
+      <a href="index.html" style="color:rgba(255,255,255,.4);font-size:.78rem;text-decoration:none">
+        ← Stanford School saytiga qaytish
+      </a>
+    </div>
+  </div>
+
+  <!-- ── REGISTER ── -->
+  <div id="regBlock" style="display:none">
+    <p style="font-size:.7rem;font-weight:700;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:2px;margin-bottom:.9rem">🌱 Ro'yxatdan o'tish</p>
+
+    <div class="frow">
+      <div class="fg">
+        <label>👤 Ism</label>
+        <input type="text" id="reName" placeholder="Ismingiz" autocomplete="given-name">
+        <div class="ert" id="reNameErr"></div>
+      </div>
+      <div class="fg">
+        <label>👤 Familiya</label>
+        <input type="text" id="reSurname" placeholder="Familiyangiz" autocomplete="family-name">
+        <div class="ert" id="reSurnameErr"></div>
+      </div>
+    </div>
+    <div class="fg">
+      <label>📧 Email</label>
+      <input type="email" id="reEmail" placeholder="email@manzil.com" autocomplete="email">
+      <div class="ert" id="reEmailErr"></div>
+    </div>
+    <div class="fg">
+      <label>🔒 Parol</label>
+      <input type="password" id="rePass" placeholder="Kamida 6 ta belgi" autocomplete="new-password">
+      <div class="ert" id="rePassErr"></div>
+    </div>
+    <div class="fg">
+      <label>🎓 Sinf</label>
+      <select id="reGrade">
+        <option value="">— Sinfni tanlang —</option>
+        <option value="1">1-sinf</option><option value="2">2-sinf</option>
+        <option value="3">3-sinf</option><option value="4">4-sinf</option>
+        <option value="5">5-sinf</option><option value="6">6-sinf</option>
+        <option value="7">7-sinf</option><option value="8">8-sinf</option>
+        <option value="9">9-sinf</option><option value="10">10-sinf</option>
+        <option value="11">11-sinf</option>
+      </select>
+      <div class="ert" id="reGradeErr"></div>
+    </div>
+    <div class="ert" id="reGenErr" style="font-size:.8rem;margin-bottom:.7rem"></div>
+
+    <button class="btn btn-green" id="regBtn" onclick="doRegister()">✅ Ro'yxatdan o'tish</button>
+    <div class="div">hisobingiz bormi?</div>
+    <button class="btn btn-out" onclick="toLogin()">🔑 Kirish</button>
+
+    <div style="text-align:center;margin-top:1.1rem">
+      <a href="index.html" style="color:rgba(255,255,255,.4);font-size:.78rem;text-decoration:none">
+        ← Stanford School saytiga qaytish
+      </a>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ═══════════════════════════════════
+     PAGE 2 — SETUP (SINF TANLASH)
+═══════════════════════════════════ -->
+<div class="pg" id="pSetup" style="padding-top:5rem">
+<div class="card">
+
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;flex-wrap:wrap;gap:.7rem">
+    <div>
+      <h2 style="font-size:1.4rem;font-weight:800">🎯 Quizni boshlash</h2>
+      <p style="font-size:.8rem;color:rgba(255,255,255,.42);margin-top:.18rem">
+        Salom, <span id="setupName" style="color:#FFD700;font-weight:700"></span>!
+      </p>
+    </div>
+  </div>
+
+  <div class="ib">
+    📝 Test: <strong style="color:#FFD700">10 ta savol</strong> — 5 ta Matematika + 5 ta Ingliz tili<br>
+    💛 <strong style="color:#4ade80">10/10 yoki 10/9</strong> → <strong style="color:#FFD700">100% Grant</strong><br>
+    🥈 <strong style="color:#94a3b8">10/8 yoki 10/7</strong> → <strong style="color:#94a3b8">50% Grant</strong><br>
+    ❌ <strong style="color:#f87171">6 va undan kam</strong> → Grant yo'q
+  </div>
+
+  <p style="font-size:.7rem;font-weight:700;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:2px;margin-bottom:.75rem">
+    🎓 Sinfingizni tanlang
+  </p>
+  <div class="cg">
+    <button class="cb" onclick="pickCls(1,this)">1</button>
+    <button class="cb" onclick="pickCls(2,this)">2</button>
+    <button class="cb" onclick="pickCls(3,this)">3</button>
+    <button class="cb" onclick="pickCls(4,this)">4</button>
+    <button class="cb" onclick="pickCls(5,this)">5</button>
+    <button class="cb" onclick="pickCls(6,this)">6</button>
+    <button class="cb" onclick="pickCls(7,this)">7</button>
+    <button class="cb" onclick="pickCls(8,this)">8</button>
+    <button class="cb" onclick="pickCls(9,this)">9</button>
+    <button class="cb" onclick="pickCls(10,this)">10</button>
+    <button class="cb" onclick="pickCls(11,this)">11</button>
+  </div>
+
+  <div class="ert" id="setupErr" style="font-size:.82rem;margin-bottom:.7rem"></div>
+  <button class="btn btn-gold" onclick="startQuiz()">🚀 Quizni boshlash!</button>
+
+  <div id="myScores" style="display:none;margin-top:1.6rem">
+    <p style="font-size:.7rem;font-weight:700;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:2px;margin-bottom:.6rem">📊 Oxirgi natijalarim</p>
+    <div id="myScoresList"></div>
+  </div>
+
+</div>
+</div>
+
+<!-- ═══════════════════════════════════
+     PAGE 3 — QUIZ
+═══════════════════════════════════ -->
+<div class="pg" id="pQuiz" style="padding-top:5rem">
+<div class="card card-lg">
+
+  <div class="qhd">
+    <div style="display:flex;gap:.45rem;flex-wrap:wrap" id="qBadges"></div>
+    <div class="tmr t-ok" id="qTimer">⏱ 25</div>
+  </div>
+
+  <div class="pi">
+    <span id="qProgLbl">Savol 1 / 10</span>
+    <span id="qScoreLbl" style="color:#4ade80;font-weight:700">✅ 0 &nbsp;❌ 0</span>
+  </div>
+  <div class="pb"><div class="pf" id="pFill" style="width:0%"></div></div>
+
+  <div class="qn" id="qNum">SAVOL 1</div>
+  <div class="qt" id="qTxt">Yuklanmoqda...</div>
+
+  <!-- Izoh — savol ostida doim ko'rinadi -->
+  <div class="hint-box" id="qHint"></div>
+
+  <div class="ag" id="aGrid"></div>
+  <div class="expl" id="qExpl"></div>
+
+  <div style="margin-top:1.2rem">
+    <button class="btn btn-blue" id="nxtBtn" onclick="nextQ()" style="display:none">Keyingisi →</button>
+  </div>
+
+</div>
+</div>
+
+<!-- ═══════════════════════════════════
+     PAGE 4 — NATIJA
+═══════════════════════════════════ -->
+<div class="pg" id="pResult" style="padding-top:5rem">
+<div class="card card-lg">
+<div class="rc">
+
+  <span class="rem" id="resEm">🏆</span>
+  <h2 id="resTitle">Natija</h2>
+  <div class="rsub" id="resSub"></div>
+
+  <div class="rw">
+    <svg viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="11"/>
+      <circle cx="60" cy="60" r="50" fill="none" stroke="url(#rg)" stroke-width="11"
+        stroke-dasharray="314" stroke-dashoffset="314" stroke-linecap="round"
+        transform="rotate(-90 60 60)" id="sRing"/>
+      <defs>
+        <linearGradient id="rg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#22c55e"/>
+          <stop offset="100%" stop-color="#3b82f6"/>
+        </linearGradient>
+      </defs>
+    </svg>
+    <div class="rt">
+      <div class="rn" id="ringN">0</div>
+      <div class="ro" id="ringT">/10</div>
+    </div>
+  </div>
+
+  <div class="sr">
+    <div class="sb"><div class="si">✅</div><div class="sv" id="stC" style="color:#4ade80">0</div><div class="sl">To'g'ri</div></div>
+    <div class="sb"><div class="si">❌</div><div class="sv" id="stW" style="color:#f87171">0</div><div class="sl">Noto'g'ri</div></div>
+    <div class="sb"><div class="si">📊</div><div class="sv" id="stP" style="color:#FFD700">0%</div><div class="sl">Foiz</div></div>
+    <div class="sb"><div class="si">⏱</div><div class="sv" id="stT" style="color:#a78bfa">0s</div><div class="sl">Vaqt</div></div>
+  </div>
+
+  <div class="bd">
+    <div class="bdb">
+      <h4>🔢 Matematika</h4>
+      <div class="bdr c"><span>To'g'ri</span><span id="mC">0</span></div>
+      <div class="bdr w"><span>Noto'g'ri</span><span id="mW">0</span></div>
+      <div class="bdr"><span>Jami</span><span>5</span></div>
+    </div>
+    <div class="bdb">
+      <h4>🗣️ Ingliz tili</h4>
+      <div class="bdr c"><span>To'g'ri</span><span id="eC">0</span></div>
+      <div class="bdr w"><span>Noto'g'ri</span><span id="eW">0</span></div>
+      <div class="bdr"><span>Jami</span><span>5</span></div>
+    </div>
+  </div>
+
+  <div class="gc" id="grantBox">
+    <span class="gc-i" id="grantIco">🏆</span>
+    <h3 id="grantTitle">Grant</h3>
+    <p id="grantDesc"></p>
+    <span class="gbg" id="grantBadge"></span>
+  </div>
+
+  <details style="margin-bottom:1.2rem;text-align:left">
+    <summary style="cursor:pointer;font-size:.8rem;color:rgba(255,255,255,.38);user-select:none;padding:.4rem 0">
+      📋 Batafsil ko'rish (bosing)
+    </summary>
+    <div class="dl" id="detList" style="margin-top:.7rem"></div>
+  </details>
+
+  <div class="rbts">
+    <button class="btn btn-gold" onclick="retryQ()">🔄 Qayta ishlash</button>
+    <button class="btn btn-green" onclick="goSetup()">🎯 Yangi sinf tanlash</button>
+    <button class="btn btn-out" onclick="showLB()">🏆 Reyting jadvali</button>
+    <a href="index.html" class="btn btn-back" style="text-decoration:none;margin-top:.3rem">
+      ← Stanford School saytiga qaytish
+    </a>
+  </div>
+
+</div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════
+     PAGE 5 — LEADERBOARD
+═══════════════════════════════════ -->
+<div class="pg" id="pLB" style="padding-top:5rem">
+<div class="card card-lg">
+
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.2rem;flex-wrap:wrap;gap:.6rem">
+    <h2 style="font-size:1.3rem;font-weight:800">🏆 Reyting jadvali</h2>
+    <button class="btn btn-back btn-sm" onclick="goSetup()">← Orqaga</button>
+  </div>
+  <div class="lbf">
+    <button class="lbfb on" onclick="fLB('all',this)">Hammasi</button>
+    <button class="lbfb" onclick="fLB('full',this)">💛 100% Grant</button>
+    <button class="lbfb" onclick="fLB('half',this)">🥈 50% Grant</button>
+  </div>
+  <div id="lbList"></div>
+  <button class="btn btn-green" style="margin-top:.9rem" onclick="goSetup()">🎯 Yangi quiz</button>
+  <a href="index.html" class="btn btn-back" style="text-decoration:none;margin-top:.5rem">← Saytga qaytish</a>
+
+</div>
+</div>
+
+<!-- ═══════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════ -->
+<script>
+// ──────────── STATE ────────────
+var S = {
+  user:null, grade:null, qs:[], idx:0,
+  cor:0, wrn:0, mc:0, mw:0, ec:0, ew:0,
+  ans:[], tid:null, tl:25, t0:0
+};
+
+// ──────────── STORAGE ────────────
+function gU(){try{return JSON.parse(localStorage.getItem('sUsers')||'[]')}catch(e){return[]}}
+function sU(a){localStorage.setItem('sUsers',JSON.stringify(a))}
+function gC(){try{return JSON.parse(localStorage.getItem('sCur')||'null')}catch(e){return null}}
+function sC(u){localStorage.setItem('sCur',JSON.stringify(u))}
+function clC(){localStorage.removeItem('sCur')}
+function gSc(){try{return JSON.parse(localStorage.getItem('sScores')||'[]')}catch(e){return[]}}
+function aSc(s){var l=gSc();l.unshift(s);if(l.length>500)l=l.slice(0,500);localStorage.setItem('sScores',JSON.stringify(l))}
+
+// ──────────── PAGE SWITCH ────────────
+function goPage(id){
+  var all=document.querySelectorAll('.pg');
+  for(var i=0;i<all.length;i++) all[i].classList.remove('on');
+  document.getElementById(id).classList.add('on');
+  window.scrollTo(0,0);
+}
+
+// ──────────── TOPBAR ────────────
+function showTopbar(){
+  var tb=document.getElementById('topbar');
+  tb.classList.add('on');
+  document.getElementById('topbarUser').textContent=S.user?S.user.name+' '+S.user.surname:'';
+}
+function hideTopbar(){document.getElementById('topbar').classList.remove('on')}
+
+// ──────────── ERROR HELPERS ────────────
+function eShow(id,msg){
+  var el=document.getElementById(id);
+  if(!el)return;
+  el.textContent=msg;
+  el.style.display=msg?'block':'none';
+}
+function eClear(ids){for(var i=0;i<ids.length;i++)eShow(ids[i],'')}
+
+// ──────────── AUTH NAV ────────────
+function toReg(){
+  document.getElementById('loginBlock').style.display='none';
+  document.getElementById('regBlock').style.display='block';
+}
+function toLogin(){
+  document.getElementById('loginBlock').style.display='block';
+  document.getElementById('regBlock').style.display='none';
+}
+
+// ──────────── LOGIN ────────────
+function doLogin(){
+  eClear(['liEmailErr','liPassErr','liGenErr']);
+
+  var em=document.getElementById('liEmail').value.trim();
+  var pw=document.getElementById('liPass').value;
+  var ok=true;
+
+  if(!em||em.indexOf('@')<1){eShow('liEmailErr',"❌ To'g'ri email kiriting");ok=false}
+  if(!pw||pw.length<6){eShow('liPassErr','❌ Parol kamida 6 ta belgi');ok=false}
+  if(!ok)return;
+
+  var users=gU(),found=null;
+  for(var i=0;i<users.length;i++){
+    if(users[i].email===em&&users[i].password===pw){found=users[i];break}
+  }
+  if(!found){eShow('liGenErr',"❌ Email yoki parol noto'g'ri!");return}
+
+  sC(found);S.user=found;afterAuth();
+}
+
+// ──────────── REGISTER ────────────
+function doRegister(){
+  eClear(['reNameErr','reSurnameErr','reEmailErr','rePassErr','reGradeErr','reGenErr']);
+
+  var nm=document.getElementById('reName').value.trim();
+  var sn=document.getElementById('reSurname').value.trim();
+  var em=document.getElementById('reEmail').value.trim();
+  var pw=document.getElementById('rePass').value;
+  var gr=document.getElementById('reGrade').value;
+  var ok=true;
+
+  if(nm.length<2){eShow('reNameErr','❌ Ism kamida 2 harf');ok=false}
+  if(sn.length<2){eShow('reSurnameErr','❌ Familiya kamida 2 harf');ok=false}
+  if(!em||em.indexOf('@')<1){eShow('reEmailErr',"❌ To'g'ri email kiriting");ok=false}
+  if(pw.length<6){eShow('rePassErr',"❌ Kamida 6 ta belgi bo'lsin");ok=false}
+  if(!gr){eShow('reGradeErr','❌ Sinfni tanlang');ok=false}
+  if(!ok)return;
+
+  var users=gU();
+  for(var j=0;j<users.length;j++){
+    if(users[j].email===em){eShow('reGenErr',"❌ Bu email allaqachon ro'yxatdan o'tgan!");return}
+  }
+
+  var nu={id:Date.now(),name:nm,surname:sn,email:em,password:pw,grade:parseInt(gr,10)};
+  users.push(nu);sU(users);sC(nu);S.user=nu;afterAuth();
+}
+
+function afterAuth(){
+  document.getElementById('setupName').textContent=S.user.name+' '+S.user.surname;
+  S.grade=S.user.grade;
+  var cbs=document.querySelectorAll('.cb');
+  for(var i=0;i<cbs.length;i++) cbs[i].classList.toggle('sel',parseInt(cbs[i].textContent,10)===S.user.grade);
+  loadMy();showTopbar();goPage('pSetup');
+}
+
+function doLogout(){
+  clC();S.user=null;clearInterval(S.tid);hideTopbar();
+  toLogin();goPage('pLogin');
+}
+
+// ──────────── SETUP ────────────
+function pickCls(n,btn){
+  S.grade=n;
+  var cbs=document.querySelectorAll('.cb');
+  for(var i=0;i<cbs.length;i++) cbs[i].classList.remove('sel');
+  btn.classList.add('sel');
+}
+
+function shuffle(a){
+  var b=a.slice();
+  for(var i=b.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=b[i];b[i]=b[j];b[j]=t}
+  return b;
+}
+
+function startQuiz(){
+  if(!S.grade){eShow('setupErr','⚠️ Sinfni tanlang!');return}
+  eShow('setupErr','');
+  S.qs=shuffle(getMath(S.grade)).slice(0,5).concat(shuffle(getEng(S.grade)).slice(0,5));
+  S.idx=0;S.cor=0;S.wrn=0;S.mc=0;S.mw=0;S.ec=0;S.ew=0;S.ans=[];S.t0=Date.now();
+  var r=document.getElementById('sRing');r.style.transition='none';r.style.strokeDashoffset='314';
+  // sec-div tozala
+  var old=document.querySelectorAll('.secDiv');
+  for(var k=0;k<old.length;k++){if(old[k].parentNode)old[k].parentNode.removeChild(old[k])}
+
+  // 40 daqiqalik global timer
+  clearInterval(S.tid);
+  S.tl = 40 * 60; // 2400 soniya
+  updTimer();
+  S.tid = setInterval(function(){
+    S.tl--;
+    updTimer();
+    if(S.tl <= 0){
+      clearInterval(S.tid);
+      // Vaqt tugadi — test yakunlanadi
+      finishQ();
+    }
+  }, 1000);
+
+  goPage('pQuiz');renderQ();
+}
+
+// ──────────── QUIZ ENGINE ────────────
+function renderQ(){
+  if(S.idx>=S.qs.length){finishQ();return}
+  var q=S.qs[S.idx],tot=S.qs.length,num=S.idx+1,isM=S.idx<5;
+  document.getElementById('qNum').textContent='SAVOL '+num;
+  document.getElementById('qTxt').textContent=q.q;
+  document.getElementById('qProgLbl').textContent='Savol '+num+' / '+tot;
+  document.getElementById('pFill').style.width=(num/tot*100)+'%';
+  document.getElementById('qScoreLbl').innerHTML='✅ '+S.cor+' &nbsp;❌ '+S.wrn;
+  document.getElementById('qExpl').style.display='none';
+  document.getElementById('nxtBtn').style.display='none';
+
+  // Badges
+  var bd=document.getElementById('qBadges');
+  bd.innerHTML='<span class="bx '+(isM?'bm':'be')+'">'+(isM?'🔢 Matematika':'🗣️ Ingliz tili')+'</span>'+
+    '<span class="bx bg">🎓 '+S.grade+'-sinf</span>'+
+    '<span class="bx bp">'+num+'/'+tot+'</span>';
+
+  // Ingliz tili boshlandi
+  if(S.idx===5){
+    var sd=document.createElement('div');
+    sd.className='secDiv';
+    sd.style.cssText='background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.28);border-radius:11px;padding:.6rem 1rem;font-size:.82rem;color:#86efac;font-weight:700;margin-bottom:.8rem;';
+    sd.textContent='🗣️ Ingliz tili qismi boshlandi (6–10)';
+    document.getElementById('qTxt').parentNode.insertBefore(sd,document.getElementById('qTxt'));
+    setTimeout(function(){if(sd.parentNode)sd.parentNode.removeChild(sd)},3e3);
+  }
+
+  // Answers
+  var ag=document.getElementById('aGrid');ag.innerHTML='';
+  for(var i=0;i<q.a.length;i++){
+    (function(idx){
+      var b=document.createElement('button');b.className='ab';b.textContent=q.a[idx];
+      b.onclick=function(){ansQ(idx,q.c,q.exp,b,ag)};ag.appendChild(b);
+    })(i);
+  }
+
+  // Timer — har savol uchun EMAS, bu yerda faqat vaqtni ko'rsatamiz
+  // (Global 40 daqiqalik timer boshlanadi startQuiz da)
+  document.getElementById('qExpl').style.display='none';
+  document.getElementById('nxtBtn').style.display='none';
+
+  // Izoh yashirilgan — ko'rsatilmaydi
+  var hintEl = document.getElementById('qHint');
+  hintEl.style.display = 'none';
+}
+
+function updTimer(){
+  var t=document.getElementById('qTimer');
+  var mins=Math.floor(S.tl/60);
+  var secs=S.tl%60;
+  var display=mins+':'+(secs<10?'0':'')+secs;
+  t.textContent='⏱ '+display;
+  // Rang: 10 daqiqa qolsa sariq, 5 daqiqa qolsa qizil
+  t.className='tmr '+(S.tl>600?'t-ok':S.tl>300?'t-warn':'t-danger');
+}
+
+function ansQ(sel,cor,exp,btn,ag){
+  // Global timer davom etadi — faqat javob tugmalarini o'chiramiz
+  var bs=ag.querySelectorAll('.ab');
+  for(var i=0;i<bs.length;i++) bs[i].disabled=true;
+  var iM=S.idx<5;
+  if(sel===cor){btn.classList.add('cor');S.cor++;if(iM)S.mc++;else S.ec++;S.ans.push({q:S.qs[S.idx].q,r:'c',s:iM?'m':'e'})}
+  else{btn.classList.add('wrn');bs[cor].classList.add('cor');S.wrn++;if(iM)S.mw++;else S.ew++;S.ans.push({q:S.qs[S.idx].q,r:'w',s:iM?'m':'e'})}
+  // Izoh ko'rsatilmaydi
+  document.getElementById('nxtBtn').style.display='flex';
+}
+
+function tOut(cor,exp,ag){
+  var bs=ag.querySelectorAll('.ab');
+  for(var i=0;i<bs.length;i++) bs[i].disabled=true;
+  bs[cor].classList.add('cor');
+  var iM=S.idx<5;S.wrn++;if(iM)S.mw++;else S.ew++;
+  S.ans.push({q:S.qs[S.idx].q,r:'w',s:iM?'m':'e'});
+  if(exp){var ex=document.getElementById('qExpl');ex.innerHTML='<b>💡 Izoh:</b> '+exp;ex.style.display='block'}
+  document.getElementById('nxtBtn').style.display='flex';
+}
+
+function nextQ(){S.idx++;renderQ()}
+
+// ──────────── FINISH ────────────
+function finishQ(){
+  clearInterval(S.tid);
+  var el=Math.round((Date.now()-S.t0)/1000),tot=S.qs.length,pct=Math.round(S.cor/tot*100);
+  var ems=['😔','😐','🙂','😊','😄','⭐','🌟','🏆'];
+  var tts=['Yana urinib ko\'ring!','Harakat qiling!','Yaxshi urinish!','Normal!','Yaxshi!','Zo\'r!','Ajoyib!','Mukammal!'];
+  var lv=S.cor<=2?0:S.cor<=4?1:S.cor<=5?2:S.cor<=6?3:S.cor<=7?4:S.cor<=8?5:S.cor<=9?6:7;
+  document.getElementById('resEm').textContent=ems[lv];
+  document.getElementById('resTitle').textContent=tts[lv];
+  document.getElementById('resSub').textContent=S.cor+'/10 — '+pct+'%';
+  document.getElementById('ringN').textContent=S.cor;
+  document.getElementById('ringT').textContent='/10';
+  document.getElementById('stC').textContent=S.cor;
+  document.getElementById('stW').textContent=S.wrn;
+  document.getElementById('stP').textContent=pct+'%';
+  document.getElementById('stT').textContent=el+'s';
+  document.getElementById('mC').textContent=S.mc;
+  document.getElementById('mW').textContent=S.mw;
+  document.getElementById('eC').textContent=S.ec;
+  document.getElementById('eW').textContent=S.ew;
+  setTimeout(function(){
+    var r=document.getElementById('sRing');
+    r.style.transition='stroke-dashoffset 1.3s ease';
+    r.style.strokeDashoffset=String(314-(pct/100*314));
+  },300);
+
+  // Grant
+  var gType,gb=document.getElementById('grantBox'),gi=document.getElementById('grantIco'),
+      gt=document.getElementById('grantTitle'),gd=document.getElementById('grantDesc'),
+      gba=document.getElementById('grantBadge');
+  if(S.cor>=9){
+    gType='full';gb.className='gc full';gi.textContent='🏆';gt.textContent='100% GRANT!';
+    gd.innerHTML='Tabriklaymiz! <strong>'+S.cor+'/10</strong> to\'g\'ri javob!<br>Sizga <strong>100% o\'quv granti</strong> beriladi!';
+    gba.className='gbg full';gba.textContent='💛 100% Grant sovrindori';
+  } else if(S.cor>=7){
+    gType='half';gb.className='gc half';gi.textContent='🥈';gt.textContent='50% GRANT';
+    gd.innerHTML='Yaxshi natija! <strong>'+S.cor+'/10</strong> to\'g\'ri javob!<br>Sizga <strong>50% o\'quv granti</strong> beriladi!';
+    gba.className='gbg half';gba.textContent='🥈 50% Grant sovrindori';
+  } else {
+    gType='none';gb.className='gc none';gi.textContent='📚';gt.textContent='Grant berilmadi';
+    gd.innerHTML='Siz <strong>'+S.cor+'/10</strong> to\'g\'ri yechdingiz.<br>Grant uchun kamida <strong>7/10</strong> kerak. Yana harakat qiling!';
+    gba.className='gbg none';gba.textContent='❌ Grant yo\'q (7+ zarur)';
+  }
+
+  // Detail
+  var dl=document.getElementById('detList');dl.innerHTML='';
+  for(var i=0;i<S.ans.length;i++){
+    var a=S.ans[i],d=document.createElement('div');
+    d.className='di '+(a.r==='c'?'c':'w');
+    d.innerHTML='<span class="dn">'+(i+1)+'</span><span class="dq">'+(a.s==='m'?'🔢':'🗣️')+' '+a.q+'</span><span class="ds">'+(a.r==='c'?'✅':'❌')+'</span>';
+    dl.appendChild(d);
+  }
+
+  // Save
+  if(S.user){
+    var sc={userId:S.user.id,userName:S.user.name+' '+S.user.surname,
+      grade:S.grade,cor:S.cor,tot:tot,pct:pct,time:el,mc:S.mc,ec:S.ec,gT:gType,
+      date:new Date().toLocaleDateString('uz-UZ')};
+    aSc(sc);
+    var us=gU();for(var u=0;u<us.length;u++){if(us[u].id===S.user.id){us[u].last=pct;sU(us);sC(us[u]);S.user=us[u];break}}
+  }
+  goPage('pResult');
+}
+
+function retryQ(){
+  S.idx=0;S.cor=0;S.wrn=0;S.mc=0;S.mw=0;S.ec=0;S.ew=0;S.ans=[];S.t0=Date.now();
+  S.qs=shuffle(S.qs.slice(0,5)).concat(shuffle(S.qs.slice(5)));
+  var r=document.getElementById('sRing');r.style.transition='none';r.style.strokeDashoffset='314';
+  var old=document.querySelectorAll('.secDiv');
+  for(var k=0;k<old.length;k++){if(old[k].parentNode)old[k].parentNode.removeChild(old[k])}
+  // 40 daqiqa qayta boshlanadi
+  clearInterval(S.tid);
+  S.tl=40*60;updTimer();
+  S.tid=setInterval(function(){S.tl--;updTimer();if(S.tl<=0){clearInterval(S.tid);finishQ()}},1000);
+  goPage('pQuiz');renderQ();
+}
+
+function goSetup(){
+  var r=document.getElementById('sRing');r.style.transition='none';r.style.strokeDashoffset='314';
+  var old=document.querySelectorAll('.secDiv');
+  for(var k=0;k<old.length;k++){if(old[k].parentNode)old[k].parentNode.removeChild(old[k])}
+  loadMy();goPage('pSetup');
+}
+
+// ──────────── MY SCORES ────────────
+function loadMy(){
+  if(!S.user)return;
+  var sc=gSc(),mine=[];
+  for(var i=0;i<sc.length;i++){if(sc[i].userId===S.user.id){mine.push(sc[i]);if(mine.length>=5)break}}
+  var w=document.getElementById('myScores'),l=document.getElementById('myScoresList');
+  if(!mine.length){w.style.display='none';return}
+  w.style.display='block';l.innerHTML='';
+  for(var j=0;j<mine.length;j++){
+    var s=mine[j],g=s.gT==='full'?'💛':s.gT==='half'?'🥈':'❌';
+    var d=document.createElement('div');d.className='msi';
+    d.innerHTML='<span>'+s.grade+'-sinf · '+s.date+'</span><span><strong style="color:#FFD700">'+s.cor+'/'+(s.tot||10)+'</strong> ('+s.pct+'%) '+g+'</span>';
+    l.appendChild(d);
+  }
+}
+
+// ──────────── LEADERBOARD ────────────
+var lbF='all';
+function showLB(){renderLB();goPage('pLB')}
+function fLB(f,btn){
+  lbF=f;
+  var bs=document.querySelectorAll('.lbfb');for(var i=0;i<bs.length;i++)bs[i].classList.remove('on');
+  btn.classList.add('on');renderLB();
+}
+function renderLB(){
+  var sc=gSc();
+  if(lbF!=='all'){var f=[];for(var i=0;i<sc.length;i++){if(sc[i].gT===lbF)f.push(sc[i])}sc=f}
+  sc.sort(function(a,b){return (b.pct||0)-(a.pct||0)||a.time-b.time});sc=sc.slice(0,25);
+  var list=document.getElementById('lbList');list.innerHTML='';
+  if(!sc.length){list.innerHTML='<p style="text-align:center;color:rgba(255,255,255,.32);padding:2rem">Hali natijalar yo\'q</p>';return}
+  for(var j=0;j<sc.length;j++){
+    var s=sc[j],isMe=S.user&&s.userId===S.user.id;
+    var rc=['r1','r2','r3','rx'][Math.min(j,3)];
+    var gi=s.gT==='full'?'💛':s.gT==='half'?'🥈':'';
+    var d=document.createElement('div');d.className='lbi'+(isMe?' me':'');
+    d.innerHTML='<div class="lbr '+rc+'">'+(j+1)+'</div>'+
+      '<div class="lbn">'+(isMe?'👤 ':'')+s.userName+' '+gi+'<br>'+
+        '<span style="font-size:.68rem;color:rgba(255,255,255,.35)">'+s.grade+'-sinf · '+s.date+'</span></div>'+
+      '<div style="text-align:right"><div class="lbs">'+s.cor+'/'+(s.tot||10)+'</div>'+
+        '<div style="font-size:.68rem;color:rgba(255,255,255,.35)">'+s.pct+'% · '+s.time+'s</div></div>';
+    list.appendChild(d);
+  }
+}
+
+// ──────────── AUTO LOGIN ────────────
+(function(){
+  var u=gC();
+  if(u){S.user=u;afterAuth()}
+})();
+
+// ──────────── ENTER KEY ────────────
+document.addEventListener('keydown',function(e){
+  if(e.key!=='Enter')return;
+  var lb=document.getElementById('loginBlock');
+  var rb=document.getElementById('regBlock');
+  if(lb&&lb.style.display!=='none'&&document.getElementById('pLogin').classList.contains('on'))doLogin();
+  else if(rb&&rb.style.display!=='none'&&document.getElementById('pLogin').classList.contains('on'))doRegister();
+});
+
+// ──────────── MATH QUESTIONS ────────────
+function getMath(g){
+  var b={
+    1:[
+      {q:'2 + 3 = ?',        a:['4','5','6','7'],      c:1, exp:'2 + 3 = 5'},
+      {q:'5 + 4 = ?',        a:['8','9','10','7'],     c:1, exp:'5 + 4 = 9'},
+      {q:'7 - 2 = ?',        a:['4','5','6','3'],      c:1, exp:'7 - 2 = 5'},
+      {q:'10 - 3 = ?',       a:['6','7','8','5'],      c:1, exp:'10 - 3 = 7'},
+      {q:'3 + 3 = ?',        a:['5','6','7','8'],      c:1, exp:'3 + 3 = 6'},
+      {q:'8 - 4 = ?',        a:['3','4','5','6'],      c:1, exp:'8 - 4 = 4'},
+      {q:'1 + 6 = ?',        a:['6','7','8','9'],      c:1, exp:'1 + 6 = 7'},
+      {q:'9 - 5 = ?',        a:['3','4','5','6'],      c:1, exp:'9 - 5 = 4'},
+      {q:'4 + 4 = ?',        a:['7','8','9','6'],      c:1, exp:'4 + 4 = 8'},
+      {q:'6 - 3 = ?',        a:['2','3','4','5'],      c:1, exp:'6 - 3 = 3'},
+      {q:'2 + 7 = ?',        a:['8','9','10','7'],     c:1, exp:'2 + 7 = 9'},
+      {q:'5 - 2 = ?',        a:['2','3','4','5'],      c:1, exp:'5 - 2 = 3'},
+      {q:'0 + 5 = ?',        a:['4','5','6','7'],      c:1, exp:'0 qo\'shilsa o\'zi qoladi: 5'},
+      {q:'10 - 10 = ?',      a:['0','1','2','3'],      c:0, exp:'10 - 10 = 0'},
+      {q:'3 + 6 = ?',        a:['8','9','10','7'],     c:1, exp:'3 + 6 = 9'},
+      {q:'Juft son qaysi?',   a:['1','3','5','4'],      c:3, exp:'4 juft son'},
+      {q:'Toq son qaysi?',    a:['2','4','6','7'],      c:3, exp:'7 toq son'},
+      {q:'1 + 8 = ?',        a:['8','9','10','7'],     c:1, exp:'1 + 8 = 9'},
+      {q:'10 - 1 = ?',       a:['8','9','10','7'],     c:1, exp:'10 - 1 = 9'},
+      {q:'5 + 2 = ?',        a:['6','7','8','9'],      c:1, exp:'5 + 2 = 7'}
+    ],
+    2:[
+      {q:'12 + 5 = ?',       a:['16','17','18','15'],  c:1, exp:'12 + 5 = 17'},
+      {q:'20 - 8 = ?',       a:['11','12','13','14'],  c:1, exp:'20 - 8 = 12'},
+      {q:'3 × 4 = ?',        a:['10','11','12','13'],  c:2, exp:'3 × 4 = 12'},
+      {q:'10 ÷ 2 = ?',       a:['4','5','6','7'],      c:1, exp:'10 ÷ 2 = 5'},
+      {q:'2 × 6 = ?',        a:['10','11','12','13'],  c:2, exp:'2 × 6 = 12'},
+      {q:'15 ÷ 3 = ?',       a:['4','5','6','7'],      c:1, exp:'15 ÷ 3 = 5'},
+      {q:'25 + 10 = ?',      a:['33','34','35','36'],  c:2, exp:'25 + 10 = 35'},
+      {q:'40 - 15 = ?',      a:['23','24','25','26'],  c:2, exp:'40 - 15 = 25'},
+      {q:'4 × 5 = ?',        a:['18','19','20','21'],  c:2, exp:'4 × 5 = 20'},
+      {q:'20 ÷ 4 = ?',       a:['4','5','6','7'],      c:1, exp:'20 ÷ 4 = 5'},
+      {q:'5 × 5 = ?',        a:['23','24','25','26'],  c:2, exp:'5 × 5 = 25'},
+      {q:'30 ÷ 6 = ?',       a:['4','5','6','7'],      c:1, exp:'30 ÷ 6 = 5'},
+      {q:'11 + 11 = ?',      a:['20','21','22','23'],  c:2, exp:'11 + 11 = 22'},
+      {q:'50 - 20 = ?',      a:['28','29','30','31'],  c:2, exp:'50 - 20 = 30'},
+      {q:'2 × 9 = ?',        a:['16','17','18','19'],  c:2, exp:'2 × 9 = 18'},
+      {q:'16 ÷ 2 = ?',       a:['6','7','8','9'],      c:2, exp:'16 ÷ 2 = 8'},
+      {q:'7 × 2 = ?',        a:['12','13','14','15'],  c:2, exp:'7 × 2 = 14'},
+      {q:'100 - 50 = ?',     a:['40','45','50','55'],  c:2, exp:'100 - 50 = 50'},
+      {q:'3 × 3 = ?',        a:['6','7','8','9'],      c:3, exp:'3 × 3 = 9'},
+      {q:'24 ÷ 4 = ?',       a:['5','6','7','8'],      c:1, exp:'24 ÷ 4 = 6'}
+    ],
+    3:[
+      {q:'25 + 14 = ?',      a:['37','38','39','40'],  c:2, exp:'25 + 14 = 39'},
+      {q:'52 - 11 = ?',      a:['39','40','41','42'],  c:2, exp:'52 - 11 = 41'},
+      {q:'6 × 7 = ?',        a:['40','41','42','43'],  c:2, exp:'6 × 7 = 42'},
+      {q:'56 ÷ 8 = ?',       a:['6','7','8','9'],      c:1, exp:'56 ÷ 8 = 7'},
+      {q:'100 ÷ 10 = ?',     a:['8','9','10','11'],    c:2, exp:'100 ÷ 10 = 10'},
+      {q:'15 + 25 = ?',      a:['38','39','40','41'],  c:2, exp:'15 + 25 = 40'},
+      {q:'80 - 35 = ?',      a:['43','44','45','46'],  c:2, exp:'80 - 35 = 45'},
+      {q:'9 × 4 = ?',        a:['34','35','36','37'],  c:2, exp:'9 × 4 = 36'},
+      {q:'63 ÷ 9 = ?',       a:['6','7','8','9'],      c:1, exp:'63 ÷ 9 = 7'},
+      {q:'50 + 50 = ?',      a:['90','95','100','105'],c:2, exp:'100'},
+      {q:'1/2 + 1/2 = ?',    a:['1/2','1','2','1/4'],  c:1, exp:'1/2 + 1/2 = 1'},
+      {q:'0.5 + 0.5 = ?',    a:['0.5','1','1.5','2'],  c:1, exp:'0.5 + 0.5 = 1'},
+      {q:'Kvadrat tomoni 4. Perimetri?', a:['12','14','16','18'], c:2, exp:'4 × 4 = 16'},
+      {q:'10% of 50 = ?',    a:['4','5','6','7'],      c:1, exp:'50 × 0.10 = 5'},
+      {q:'x + 3 = 10',       a:['6','7','8','9'],      c:1, exp:'x = 10 - 3 = 7'},
+      {q:'2x = 12',          a:['4','5','6','7'],      c:2, exp:'x = 12 ÷ 2 = 6'},
+      {q:'√9 = ?',           a:['2','3','4','5'],      c:1, exp:'3 × 3 = 9'},
+      {q:'√16 = ?',          a:['3','4','5','6'],      c:1, exp:'4 × 4 = 16'},
+      {q:'4² = ?',           a:['8','12','16','20'],   c:2, exp:'4 × 4 = 16'},
+      {q:'3² = ?',           a:['6','7','8','9'],      c:3, exp:'3 × 3 = 9'}
+    ],
+    4:[
+      {q:'5x = 25',          a:['3','4','5','6'],      c:2, exp:'x = 25 ÷ 5 = 5'},
+      {q:'x - 4 = 10',       a:['12','13','14','15'],  c:2, exp:'x = 14'},
+      {q:'2x + 2 = 10',      a:['3','4','5','6'],      c:1, exp:'2x = 8, x = 4'},
+      {q:'Uchburchak burchaklari yig\'indisi?', a:['90°','180°','270°','360°'], c:1, exp:'180°'},
+      {q:'To\'g\'ri burchak necha daraja?', a:['45°','60°','90°','180°'], c:2, exp:'90°'},
+      {q:'Kvadrat tomoni 6. Yuzi?', a:['24','30','36','42'], c:2, exp:'6 × 6 = 36'},
+      {q:'Turtburchak 5×4. Yuzi?', a:['16','18','20','22'], c:2, exp:'5 × 4 = 20'},
+      {q:'√49 = ?',          a:['5','6','7','8'],      c:2, exp:'7 × 7 = 49'},
+      {q:'3² + 4² = ?',      a:['20','23','25','27'],  c:2, exp:'9 + 16 = 25'},
+      {q:'50% of 80 = ?',    a:['30','35','40','45'],  c:2, exp:'80 × 0.5 = 40'},
+      {q:'25% of 40 = ?',    a:['8','9','10','11'],    c:2, exp:'40 × 0.25 = 10'},
+      {q:'Pifagor: a=3, b=4, c=?', a:['4','5','6','7'], c:1, exp:'3²+4²=25, c=5'},
+      {q:'2³ = ?',           a:['6','7','8','9'],      c:2, exp:'2×2×2 = 8'},
+      {q:'√100 = ?',         a:['8','9','10','11'],    c:2, exp:'10 × 10 = 100'},
+      {q:'x + y = 7, x = 3. y = ?', a:['3','4','5','6'], c:1, exp:'7 - 3 = 4'},
+      {q:'3x - 3 = 9',       a:['3','4','5','6'],      c:1, exp:'3x = 12, x = 4'},
+      {q:'LCM(2, 3) = ?',    a:['4','5','6','7'],      c:2, exp:'LCM = 6'},
+      {q:'GCD(8, 12) = ?',   a:['2','3','4','5'],      c:2, exp:'GCD = 4'},
+      {q:'1/2 + 1/4 = ?',    a:['2/6','3/4','1/3','2/4'], c:1, exp:'2/4+1/4=3/4'},
+      {q:'0.5 × 2 = ?',      a:['0.5','1','1.5','2'], c:1, exp:'0.5 × 2 = 1'}
+    ],
+    5:[
+      {q:'4x = 20',          a:['4','5','6','7'],      c:1, exp:'x = 5'},
+      {q:'x/2 = 6',          a:['10','11','12','13'],  c:2, exp:'x = 12'},
+      {q:'2x + 4 = 14',      a:['4','5','6','7'],      c:1, exp:'2x=10, x=5'},
+      {q:'Kvadrat tomoni 8. Perimetri?', a:['24','28','32','36'], c:2, exp:'4×8=32'},
+      {q:'Turtburchak 7×3. Yuzi?', a:['19','20','21','22'], c:2, exp:'7×3=21'},
+      {q:'√64 = ?',          a:['6','7','8','9'],      c:2, exp:'8×8=64'},
+      {q:'5² = ?',           a:['20','23','25','27'],  c:2, exp:'5×5=25'},
+      {q:'10% of 200 = ?',   a:['18','19','20','21'],  c:2, exp:'200×0.1=20'},
+      {q:'50% of 60 = ?',    a:['25','28','30','35'],  c:2, exp:'60×0.5=30'},
+      {q:'1/3 + 1/3 = ?',    a:['1/3','2/3','1','3/3'],c:1, exp:'2/3'},
+      {q:'0.4 + 0.6 = ?',    a:['0.9','1','1.1','1.2'],c:1, exp:'1.0'},
+      {q:'(-2) + 5 = ?',     a:['2','3','4','5'],      c:1, exp:'-2+5=3'},
+      {q:'(-4) + 4 = ?',     a:['0','1','2','8'],      c:0, exp:'0'},
+      {q:'3x = 18',          a:['5','6','7','8'],      c:1, exp:'x=6'},
+      {q:'GCD(6, 9) = ?',    a:['2','3','4','5'],      c:1, exp:'3'},
+      {q:'LCM(4, 6) = ?',    a:['8','10','12','14'],   c:2, exp:'12'},
+      {q:'Uchburchak h=4, b=6. Yuzi?', a:['10','11','12','13'], c:2, exp:'6×4/2=12'},
+      {q:'Pifagor: a=6, b=8, c=?', a:['9','10','11','12'], c:1, exp:'36+64=100, c=10'},
+      {q:'25% of 100 = ?',   a:['20','23','25','27'],  c:2, exp:'25'},
+      {q:'2.5 + 2.5 = ?',    a:['4','5','6','7'],      c:1, exp:'5.0'}
+    ],
+    6:[
+      {q:'3x + 3 = 12',      a:['2','3','4','5'],      c:1, exp:'3x=9, x=3'},
+      {q:'2x - 2 = 8',       a:['4','5','6','7'],      c:1, exp:'2x=10, x=5'},
+      {q:'Slope: y = 2x + 1. Slope = ?', a:['1','2','3','4'], c:1, exp:'m=2'},
+      {q:'(-3) × 2 = ?',     a:['-4','-5','-6','-7'], c:2, exp:'-6'},
+      {q:'(-6) ÷ 2 = ?',     a:['-2','-3','-4','-5'], c:1, exp:'-3'},
+      {q:'√36 = ?',          a:['5','6','7','8'],      c:1, exp:'6×6=36'},
+      {q:'4² = ?',           a:['12','14','16','18'],  c:2, exp:'4×4=16'},
+      {q:'Pifagor: a=5, b=12, c=?', a:['12','13','14','15'], c:1, exp:'25+144=169, c=13'},
+      {q:'Turtburchak yuzi 24, eni 4. Bo\'yi?', a:['5','6','7','8'], c:1, exp:'24÷4=6'},
+      {q:'30% of 100 = ?',   a:['20','25','30','35'],  c:2, exp:'30'},
+      {q:'1/2 × 4 = ?',      a:['1','2','3','4'],      c:1, exp:'4/2=2'},
+      {q:'x/4 = 3',          a:['8','10','12','14'],   c:2, exp:'x=12'},
+      {q:'Nisbat: 1:2 = 4:?',a:['6','7','8','9'],      c:2, exp:'8'},
+      {q:'(-5) + 8 = ?',     a:['2','3','4','5'],      c:1, exp:'3'},
+      {q:'3.5 + 1.5 = ?',    a:['4','5','6','7'],      c:1, exp:'5'},
+      {q:'2/3 × 3 = ?',      a:['1','2','3','4'],      c:1, exp:'6/3=2'},
+      {q:'Doira r=3. Diametri=?', a:['3','6','9','12'], c:1, exp:'d=2r=6'},
+      {q:'20% of 50 = ?',    a:['8','9','10','11'],    c:2, exp:'10'},
+      {q:'5x - 5 = 20',      a:['4','5','6','7'],      c:1, exp:'5x=25, x=5'},
+      {q:'Uchburchak tomonlari 3, 4, 5. Perimetri?', a:['10','11','12','13'], c:2, exp:'3+4+5=12'}
+    ],
+    7:[
+      {q:'3x = 24',          a:['7','8','9','10'],     c:1, exp:'x=8'},
+      {q:'x + 9 = 16',       a:['6','7','8','9'],      c:1, exp:'x=7'},
+      {q:'2x + 5 = 15',      a:['4','5','6','7'],      c:1, exp:'2x=10, x=5'},
+      {q:'Uchburchak burchaklari: 50°, 60°, ?°', a:['60','65','70','75'], c:2, exp:'180-50-60=70'},
+      {q:'Kvadrat tomoni 9. Yuzi?', a:['72','79','81','83'], c:2, exp:'9×9=81'},
+      {q:'√25 = ?',          a:['4','5','6','7'],      c:1, exp:'5×5=25'},
+      {q:'4² = ?',           a:['14','15','16','17'],  c:2, exp:'4×4=16'},
+      {q:'(-3) + (-4) = ?',  a:['-6','-7','-8','-9'], c:1, exp:'-7'},
+      {q:'(-10) - (-4) = ?', a:['-8','-6','-4','-2'], c:1, exp:'-10+4=-6'},
+      {q:'5/10 = ?',         a:['1/4','1/3','1/2','2/3'], c:2, exp:'1/2'},
+      {q:'0.3 × 10 = ?',     a:['2','3','4','5'],      c:1, exp:'3'},
+      {q:'Doira d=10. Radiusi=?', a:['4','5','6','7'], c:1, exp:'r=d/2=5'},
+      {q:'Slope: y = 3x - 2. Slope=?', a:['1','2','3','4'], c:2, exp:'m=3'},
+      {q:'Nisbat: 2:5 = 4:?', a:['8','9','10','11'],  c:2, exp:'10'},
+      {q:'Turtburchak yuzi 36, eni 6. Bo\'yi?', a:['5','6','7','8'], c:1, exp:'36÷6=6'},
+      {q:'25% of 40 = ?',    a:['8','9','10','11'],    c:2, exp:'10'},
+      {q:'3x - 6 = 9',       a:['4','5','6','7'],      c:1, exp:'3x=15, x=5'},
+      {q:'LCM(3, 5) = ?',    a:['10','12','15','20'],  c:2, exp:'15'},
+      {q:'GCD(10, 15) = ?',  a:['3','4','5','6'],      c:2, exp:'5'},
+      {q:'2.5 × 4 = ?',      a:['8','9','10','11'],    c:2, exp:'10'}
+    ],
+    8:[
+      {q:'4x - 4 = 16',      a:['4','5','6','7'],      c:1, exp:'4x=20, x=5'},
+      {q:'3x + 7 = 22',      a:['4','5','6','7'],      c:1, exp:'3x=15, x=5'},
+      {q:'x² = 49',          a:['6','7','8','9'],      c:1, exp:'x=7'},
+      {q:'sin 30° = ?',      a:['0.25','0.5','0.75','1'], c:1, exp:'0.5'},
+      {q:'cos 60° = ?',      a:['0.25','0.5','0.75','1'], c:1, exp:'0.5'},
+      {q:'Pifagor: a=8, b=6, c=?', a:['9','10','11','12'], c:1, exp:'64+36=100, c=10'},
+      {q:'x² = 25',          a:['4','5','6','7'],      c:1, exp:'x=5'},
+      {q:'Arifmetik progressiya: 2, 4, 6, 8, 10-chi had?', a:['18','19','20','21'], c:2, exp:'2+9×2=20'},
+      {q:'log₁₀(10) = ?',    a:['0','1','2','3'],      c:1, exp:'10¹=10'},
+      {q:'Uchburchak tomonlari 5, 5, 5. Perimetri?', a:['13','14','15','16'], c:2, exp:'3×5=15'},
+      {q:'50% of 120 = ?',   a:['55','58','60','65'],  c:2, exp:'60'},
+      {q:'0.1 × 100 = ?',    a:['1','10','100','1000'],c:1, exp:'10'},
+      {q:'√81 = ?',          a:['7','8','9','10'],     c:2, exp:'9×9=81'},
+      {q:'2⁴ = ?',           a:['8','12','16','20'],   c:2, exp:'2×2×2×2=16'},
+      {q:'3x = 21',          a:['6','7','8','9'],      c:1, exp:'x=7'},
+      {q:'(-3)² = ?',        a:['6','7','8','9'],      c:3, exp:'(-3)×(-3)=9'},
+      {q:'GCD(12, 16) = ?',  a:['2','3','4','5'],      c:2, exp:'4'},
+      {q:'LCM(6, 8) = ?',    a:['18','22','24','28'],  c:2, exp:'24'},
+      {q:'Doira r=5. Diametri=?', a:['8','9','10','11'], c:2, exp:'d=2×5=10'},
+      {q:'Kvadrat tomoni 7. Perimetri?', a:['24','26','28','30'], c:2, exp:'4×7=28'}
+    ],
+    9:[
+      {q:'x² - 4 = 0, x = ?', a:['±1','±2','±3','±4'], c:1, exp:'x²=4, x=±2'},
+      {q:'2x + 3 = 11',      a:['3','4','5','6'],      c:1, exp:'2x=8, x=4'},
+      {q:'Pifagor: a=9, b=12, c=?', a:['13','14','15','16'], c:2, exp:'81+144=225, c=15'},
+      {q:'sin 90° = ?',      a:['0','0.5','1','2'],    c:2, exp:'1'},
+      {q:'cos 0° = ?',       a:['0','0.5','1','2'],    c:2, exp:'1'},
+      {q:'tan 0° = ?',       a:['0','0.5','1','2'],    c:0, exp:'0'},
+      {q:'log₁₀(100) = ?',   a:['1','2','3','4'],      c:1, exp:'10²=100'},
+      {q:'Arifmetik: a₁=1, d=2, a₅=?', a:['7','8','9','10'], c:2, exp:'1+4×2=9'},
+      {q:'3x - 9 = 0',       a:['2','3','4','5'],      c:1, exp:'x=3'},
+      {q:'√169 = ?',         a:['11','12','13','14'],  c:2, exp:'13×13=169'},
+      {q:'(-4) × (-5) = ?',  a:['18','19','20','21'],  c:2, exp:'20'},
+      {q:'50% of 80 = ?',    a:['35','38','40','42'],  c:2, exp:'40'},
+      {q:'Doira r=4. Yuzi (π≈3)?', a:['42','46','48','50'], c:2, exp:'3×16=48'},
+      {q:'2⁵ = ?',           a:['28','30','32','34'],  c:2, exp:'32'},
+      {q:'x + 2x = 15',      a:['4','5','6','7'],      c:1, exp:'3x=15, x=5'},
+      {q:'Kvadrat yuzi 64. Tomoni=?', a:['6','7','8','9'], c:2, exp:'8×8=64'},
+      {q:'GCD(15, 25) = ?',  a:['3','4','5','6'],      c:2, exp:'5'},
+      {q:'LCM(5, 10) = ?',   a:['10','15','20','25'],  c:0, exp:'10'},
+      {q:'0.25 × 8 = ?',     a:['1','2','3','4'],      c:1, exp:'2'},
+      {q:'3/6 = ?',          a:['1/4','1/3','1/2','2/3'], c:2, exp:'1/2'}
+    ],
+    10:[
+      {q:'d/dx(x²) = ?',     a:['x','2x','x²','3x'],  c:1, exp:'Hosila: 2x'},
+      {q:'d/dx(3x) = ?',     a:['x','2','3','4'],      c:2, exp:'3'},
+      {q:'∫1 dx = ?',        a:['0','x+C','1+C','x'],  c:1, exp:'x + C'},
+      {q:'log₂(8) = ?',      a:['2','3','4','5'],      c:1, exp:'2³=8'},
+      {q:'sin²x + cos²x = ?',a:['0','0.5','1','2'],    c:2, exp:'=1 (asosiy tenglik)'},
+      {q:'e⁰ = ?',           a:['0','1','e','2'],      c:1, exp:'har songa 0 daraja = 1'},
+      {q:'2⁰ = ?',           a:['0','1','2','4'],      c:1, exp:'1'},
+      {q:'Pifagor: a=5, b=12, c=?', a:['12','13','14','15'], c:1, exp:'25+144=169, c=13'},
+      {q:'log₁₀(1000) = ?',  a:['2','3','4','5'],      c:1, exp:'10³=1000'},
+      {q:'x² = 81',          a:['±7','±8','±9','±10'], c:2, exp:'x=±9'},
+      {q:'C(4,2) = ?',       a:['4','5','6','7'],      c:2, exp:'4!/(2!2!)=6'},
+      {q:'(a+b)² = ?',       a:['a²+b²','a²+2ab+b²','a²-2ab+b²','2a+2b'], c:1, exp:'a²+2ab+b²'},
+      {q:'sin 0° = ?',       a:['0','0.5','1','2'],    c:0, exp:'0'},
+      {q:'√225 = ?',         a:['13','14','15','16'],  c:2, exp:'15×15=225'},
+      {q:'3x² = 27, x = ?',  a:['2','3','4','5'],      c:1, exp:'x²=9, x=3'},
+      {q:'Arifmetik: a₁=3, d=4, a₅=?', a:['17','18','19','20'], c:2, exp:'3+4×4=19'},
+      {q:'log₁₀(10000) = ?', a:['3','4','5','6'],      c:1, exp:'10⁴=10000'},
+      {q:'(-a)² = ?',        a:['a','a²','-a²','-a'], c:1, exp:'(-a)²=a²'},
+      {q:'2x + 2y = 10, x=2. y=?', a:['2','3','4','5'], c:1, exp:'4+2y=10, y=3'},
+      {q:'d/dx(5) = ?',      a:['5','1','0','x'],      c:2, exp:'Konstantaning hosilasi = 0'}
+    ],
+    11:[
+      {q:'d/dx(x³) = ?',     a:['x²','2x²','3x²','4x²'], c:2, exp:'3x²'},
+      {q:'d/dx(sin x) = ?',  a:['sin x','cos x','-cos x','-sin x'], c:1, exp:'cos x'},
+      {q:'∫x dx = ?',        a:['x+C','x²+C','x²/2+C','2x+C'], c:2, exp:'x²/2 + C'},
+      {q:'log₂(16) = ?',     a:['2','3','4','5'],      c:2, exp:'2⁴=16'},
+      {q:'sin 30° = ?',      a:['0.25','0.5','0.75','1'], c:1, exp:'0.5'},
+      {q:'cos 30° ≈ ?',      a:['0.5','0.75','0.87','1'], c:2, exp:'√3/2 ≈ 0.87'},
+      {q:'lim(x→0) sin(x)/x = ?', a:['0','0.5','1','2'], c:2, exp:'= 1'},
+      {q:'e¹ = ?',           a:['1','e','2','3'],      c:1, exp:'e¹ = e ≈ 2.71'},
+      {q:'C(5,2) = ?',       a:['8','9','10','11'],    c:2, exp:'5!/(2!3!)=10'},
+      {q:'(a-b)² = ?',       a:['a²-b²','a²+b²','a²-2ab+b²','a²+2ab-b²'], c:2, exp:'a²-2ab+b²'},
+      {q:'√(a²) = ?',        a:['a/2','a','2a','a²'],  c:1, exp:'|a| = a'},
+      {q:'log₁₀(1) = ?',     a:['0','1','2','3'],      c:0, exp:'10⁰=1'},
+      {q:'P(5,2) = ?',       a:['10','18','20','25'],  c:2, exp:'5!/(5-2)!=20'},
+      {q:'2⁸ = ?',           a:['128','256','512','1024'], c:1, exp:'256'},
+      {q:'d/dx(eˣ) = ?',     a:['e','xeˣ','eˣ','2eˣ'], c:2, exp:'eˣ'},
+      {q:'∫2x dx = ?',       a:['x+C','x²+C','2x²+C','2+C'], c:1, exp:'x²+C'},
+      {q:'sin²x = ?',        a:['cos x','1-cos²x','1+cos²x','cos²x'], c:1, exp:'1-cos²x'},
+      {q:'log_a(a) = ?',     a:['0','1','a','2'],      c:1, exp:'1'},
+      {q:'Arifmetik: a₁=5, d=3, a₁₀=?', a:['30','32','35','33'], c:1, exp:'5+9×3=32'},
+      {q:'d/dx(cos x) = ?',  a:['sin x','-sin x','cos x','-cos x'], c:1, exp:'-sin x'}
+    ]
+  };
+  var k = g > 11 ? 11 : g;
+  return b[k] || b[7];
+}
+
+// ──────────── ENGLISH QUESTIONS ────────────
+function getEng(g){
+  var b={
+    1:[
+      {q:'"A, B, C, ___" keyingi harf?',  a:['D','E','F','G'],         c:0, exp:'D'},
+      {q:'Cat = ?',                        a:['It','Mushuk','Ot','Baliq'],c:1, exp:'Mushuk'},
+      {q:'Dog = ?',                        a:['Mushuk','Qush','It','Sichqon'], c:2, exp:'It'},
+      {q:'"Hello" = ?',                    a:['Xayr','Rahmat','Salom','Iltimos'], c:2, exp:'Salom'},
+      {q:'Apple = ?',                      a:['Nok','Olma','Uzum','Shaftoli'], c:1, exp:'Olma'},
+      {q:'"Red" = ?',                      a:['Ko\'k','Yashil','Qizil','Sariq'], c:2, exp:'Qizil'},
+      {q:'"Blue" = ?',                     a:['Qizil','Ko\'k','Yashil','Oq'],   c:1, exp:'Ko\'k'},
+      {q:'"Big" = ?',                      a:['Kichik','Baland','Katta','Past'], c:2, exp:'Katta'},
+      {q:'"Small" = ?',                    a:['Katta','Kichik','Uzun','Qisqa'],  c:1, exp:'Kichik'},
+      {q:'"Mother" = ?',                   a:['Ota','Aka','Ona','Singil'],       c:2, exp:'Ona'},
+      {q:'"Father" = ?',                   a:['Ota','Ona','Bola','Buvi'],        c:0, exp:'Ota'},
+      {q:'"Water" = ?',                    a:['Non','Suv','Tuz','Shakar'],       c:1, exp:'Suv'},
+      {q:'"Book" = ?',                     a:['Stol','Qalam','Kitob','Daftar'],  c:2, exp:'Kitob'},
+      {q:'"Good morning" = ?',             a:['Xayrli tun','Xayrli kun','Hayr','Rahmat'], c:1, exp:'Ertalab salom'},
+      {q:'"Thank you" = ?',                a:['Kechirasiz','Iltimos','Rahmat','Salom'],    c:2, exp:'Rahmat'},
+      {q:'"Happy" = ?',                    a:['G\'amgin','Xursand','Charchagan','Uyquchan'],c:1, exp:'Xursand'},
+      {q:'"I ___ a student."',             a:['am','is','are','be'],            c:0, exp:'I + am'},
+      {q:'"She ___ happy."',               a:['am','is','are','be'],            c:1, exp:'She + is'},
+      {q:'Sun = ?',                        a:['Oy','Yulduz','Quyosh','Bulut'],  c:2, exp:'Quyosh'},
+      {q:'"Hot" teskarisi?',               a:['Issiq','Sovuq','Iliq','Nam'],    c:1, exp:'Cold = Sovuq'}
+    ],
+    2:[
+      {q:'"She ___ to school every day."', a:['go','goes','going','gone'],    c:1, exp:'goes (3-shaxs)'},
+      {q:'Plural of "cat"?',               a:['cat','cats','cates','caties'],  c:1, exp:'cats'},
+      {q:'"This is ___ orange."',          a:['a','an','the','—'],            c:1, exp:'an (unli o- bilan boshlanadi)'},
+      {q:'Past tense of "go"?',            a:['goed','goes','went','going'],   c:2, exp:'went'},
+      {q:'"They ___ students."',           a:['is','am','are','be'],           c:2, exp:'are'},
+      {q:'Opposite of "big"?',             a:['huge','large','small','tall'],  c:2, exp:'small'},
+      {q:'Opposite of "hot"?',             a:['warm','cool','cold','nice'],    c:2, exp:'cold'},
+      {q:'"I ___ TV yesterday."',          a:['watch','watches','watched','watching'], c:2, exp:'watched'},
+      {q:'Plural of "book"?',              a:['book','books','bookes','booky'], c:1, exp:'books'},
+      {q:'"There ___ a cat."',             a:['are','am','is','be'],           c:2, exp:'is'},
+      {q:'Past tense of "eat"?',           a:['eated','eats','eaten','ate'],   c:3, exp:'ate'},
+      {q:'"He ___ a teacher."',            a:['am','is','are','be'],           c:1, exp:'is'},
+      {q:'Plural of "box"?',               a:['boxs','boxes','boxies','box'],  c:1, exp:'boxes'},
+      {q:'Past tense of "have"?',          a:['haved','has','have','had'],     c:3, exp:'had'},
+      {q:'Opposite of "open"?',            a:['wide','big','closed','new'],    c:2, exp:'closed'},
+      {q:'"He ___ homework now."',         a:['do','does','is doing','did'],   c:2, exp:'is doing'},
+      {q:'"I like ___ football."',         a:['play','plays','played','playing'],c:3,exp:'playing (like + -ing)'},
+      {q:'Plural of "fish"?',              a:['fishs','fishes','fish','fishies'],c:2,exp:'fish (o\'zgarmaydi)'},
+      {q:'Opposite of "long"?',            a:['tall','wide','short','big'],    c:2, exp:'short'},
+      {q:'"She ___ every day."',           a:['run','runs','running','ran'],   c:1, exp:'runs'}
+    ],
+    3:[
+      {q:'"___ you speak English?"',       a:['Do','Does','Are','Is'],         c:0, exp:'Do you...?'},
+      {q:'"He ___ to school yesterday."',  a:['go','goes','went','going'],     c:2, exp:'went (past simple)'},
+      {q:'Opposite of "tall"?',            a:['big','long','short','wide'],    c:2, exp:'short'},
+      {q:'"I am ___ a book now."',         a:['read','reads','reading','to read'],c:2,exp:'reading (present continuous)'},
+      {q:'"There ___ many students."',     a:['is','am','are','be'],           c:2, exp:'are (ko\'plik)'},
+      {q:'Past tense of "write"?',         a:['writed','wrote','written','writes'],c:1,exp:'wrote'},
+      {q:'"She ___ English well."',        a:['speak','speaks','speaking','spoke'],c:1,exp:'speaks'},
+      {q:'Plural of "child"?',             a:['childs','children','childes','child'],c:1,exp:'children'},
+      {q:'"I have ___ apple."',            a:['a','an','the','—'],            c:1, exp:'an apple'},
+      {q:'"They ___ football yesterday."', a:['play','plays','played','playing'],c:2,exp:'played'},
+      {q:'"She is ___ than me."',          a:['tall','taller','tallest','most tall'],c:1,exp:'taller (comparative)'},
+      {q:'Past tense of "see"?',           a:['seed','seen','saw','sees'],     c:2, exp:'saw'},
+      {q:'"___ he have a car?"',           a:['Do','Does','Is','Are'],         c:1, exp:'Does'},
+      {q:'Opposite of "young"?',           a:['new','fresh','old','big'],      c:2, exp:'old'},
+      {q:'"I ___ English for 2 years."',   a:['study','studied','am studying','have studied'],c:3,exp:'have studied (present perfect)'},
+      {q:'Past tense of "buy"?',           a:['buyed','buyes','bought','buying'],c:2,exp:'bought'},
+      {q:'"It is ___ book."',              a:['a','an','—','the'],            c:0, exp:'a book'},
+      {q:'Plural of "man"?',               a:['mans','manes','men','mans'],    c:2, exp:'men'},
+      {q:'"She ___ to music every day."',  a:['listen','listens','listened','listening'],c:1,exp:'listens'},
+      {q:'Opposite of "fast"?',            a:['quick','speedy','slow','late'], c:2, exp:'slow'}
+    ],
+    4:[
+      {q:'"___ you ever been to London?"', a:['Did','Have','Are','Do'],        c:1, exp:'Have you ever...? (Present Perfect)'},
+      {q:'"The book ___ by students."',    a:['read','reads','is read','reading'],c:2,exp:'is read (passive)'},
+      {q:'"If it rains, I ___ stay home."',a:['will','would','can','shall'],   c:0, exp:'will (1-tur shart)'},
+      {q:'"She ___ happy."',               a:['seem','seems','seeming','seemed'],c:1,exp:'seems'},
+      {q:'Past tense of "come"?',          a:['comed','comes','came','coming'],c:2,exp:'came'},
+      {q:'"I enjoy ___ music."',           a:['listen','listens','to listen','listening'],c:3,exp:'listening (-ing gerund)'},
+      {q:'"You ___ study hard."',          a:['can','should','might','would'], c:1, exp:'should (tavsiya)'},
+      {q:'"He ___ here since 2020."',      a:['is','was','has been','have been'],c:2,exp:'has been'},
+      {q:'Comparative of "good"?',         a:['gooder','more good','better','best'],c:2,exp:'better'},
+      {q:'Superlative of "bad"?',          a:['worse','baddest','most bad','worst'],c:3,exp:'worst'},
+      {q:'"By the time I arrived, he ___ left."',a:['has','have','had','was'],c:2,exp:'had (past perfect)'},
+      {q:'Past tense of "know"?',          a:['knowed','knows','knew','known'],c:2,exp:'knew'},
+      {q:'"She told me that she ___ tired."',a:['is','was','were','be'],       c:1, exp:'was (reported speech)'},
+      {q:'"___ she speak French?"',        a:['Do','Does','Is','Has'],         c:1, exp:'Does'},
+      {q:'Opposite of "beautiful"?',       a:['nice','lovely','ugly','pretty'],c:2,exp:'ugly'},
+      {q:'"I ___ been to Japan."',         a:['have','has','had','am'],        c:0, exp:'have been (Present Perfect)'},
+      {q:'Past tense of "drive"?',         a:['drived','driven','drove','drives'],c:2,exp:'drove'},
+      {q:'"The ___ book on the shelf."',   a:['is','are','was','were'],        c:0, exp:'is'},
+      {q:'"She ___ a letter when I called."',a:['writes','wrote','was writing','written'],c:2,exp:'was writing (past continuous)'},
+      {q:'Plural of "woman"?',             a:['womans','womens','women','womanies'],c:2,exp:'women'}
+    ],
+    5:[
+      {q:'"I wish I ___ taller."',         a:['am','is','was','were'],         c:3, exp:'were (subjunctive)'},
+      {q:'"If I had money, I ___ buy it."',a:['will','would','can','shall'],   c:1, exp:'would (2-tur shart)'},
+      {q:'Past perfect: "She ___ before I arrived."',a:['leaves','left','had left','has left'],c:2,exp:'had left'},
+      {q:'"She ___ English for 5 years."', a:['study','studies','has studied','studied'],c:2,exp:'has studied'},
+      {q:'Passive: "The car ___ yesterday."',a:['fix','fixed','was fixed','is fixed'],c:2,exp:'was fixed'},
+      {q:'"I enjoy ___ to music."',        a:['listen','listens','to listen','listening'],c:3,exp:'listening'},
+      {q:'"He ___ if he studied."',        a:['pass','will pass','would pass','passes'],c:2,exp:'would pass'},
+      {q:'Comparative of "bad"?',          a:['badder','more bad','worse','worst'],c:2,exp:'worse'},
+      {q:'Past tense of "take"?',          a:['taked','takes','took','taken'],  c:2, exp:'took'},
+      {q:'"She spoke as if she ___ everything."',a:['knows','knew','known','know'],c:1,exp:'knew (subjunctive)'},
+      {q:'"___ he been to Italy?"',        a:['Has','Have','Did','Is'],         c:0, exp:'Has he been...?'},
+      {q:'Opposite of "ancient"?',         a:['old','aged','modern','historical'],c:2,exp:'modern'},
+      {q:'"I ___ do it by tomorrow."',     a:['will','would','can','shall'],    c:0, exp:'will (future)'},
+      {q:'Past tense of "choose"?',        a:['choosed','chooses','chose','chosen'],c:2,exp:'chose'},
+      {q:'"The door ___ painted red."',    a:['is','are','was','were'],         c:0, exp:'was painted (passive past)'},
+      {q:'Phrasal: "give up" = ?',         a:['boshlash','davom ettirish','to\'xtatish','qo\'shish'],c:2,exp:'to\'xtatish/taslim bo\'lish'},
+      {q:'"She ___ when I called."',       a:['sleeps','slept','was sleeping','is sleeping'],c:2,exp:'was sleeping'},
+      {q:'Superlative of "good"?',         a:['gooder','better','best','most good'],c:2,exp:'best'},
+      {q:'Past tense of "fall"?',          a:['falled','falls','fell','fallen'],c:2,exp:'fell'},
+      {q:'"I ___ English since school."',  a:['learn','learns','learned','have learned'],c:3,exp:'have learned'}
+    ],
+    6:[
+      {q:'"If it had rained, I ___ stayed."',a:['will have','would have','could','should'],c:1,exp:'would have (3-tur shart)'},
+      {q:'Passive: "The work ___ done."',  a:['is','was','has been','have been'],c:2,exp:'has been done'},
+      {q:'Past tense of "rise"?',          a:['rised','rises','rose','risen'],  c:2, exp:'rose'},
+      {q:'"She told me ___ wait."',        a:['to','for','that','—'],           c:0, exp:'to wait (infinitive reported)'},
+      {q:'"I wish I ___ there now."',      a:['am','was','were','be'],          c:2, exp:'were (subjunctive present)'},
+      {q:'Comparative of "far"?',          a:['farer','more far','farther','farest'],c:2,exp:'farther'},
+      {q:'Past perfect: "They ___ before she arrived."',a:['go','went','had gone','have gone'],c:2,exp:'had gone'},
+      {q:'"She ___ if she had tried."',    a:['succeed','succeeded','would succeed','would have succeeded'],c:3,exp:'would have succeeded'},
+      {q:'Passive: "The letter ___ by him."',a:['writes','wrote','was written','is writing'],c:2,exp:'was written'},
+      {q:'"The more you read, ___ you learn."',a:['more','the more','most','the most'],c:1,exp:'the more'},
+      {q:'Past tense of "shrink"?',        a:['shrinked','shrinks','shrank','shrunk'],c:2,exp:'shrank'},
+      {q:'"She asked ___ I was okay."',    a:['if','that','what','whether or not'],c:0,exp:'if/whether'},
+      {q:'Synonym of "happy"?',            a:['sad','joyful','angry','tired'],  c:1, exp:'joyful'},
+      {q:'"Despite ___ hard, she failed."',a:['study','studies','studying','studied'],c:2,exp:'studying'},
+      {q:'Past tense of "lie" (yotmoq)?',  a:['lied','lies','lay','lain'],      c:2, exp:'lay'},
+      {q:'Phrasal: "look after" = ?',      a:['izlash','g\'amini olish','qarash','ko\'rish'],c:1,exp:'g\'amini olish'},
+      {q:'"I have been ___ here for 2 hours."',a:['sit','sat','sitting','sitted'],c:2,exp:'sitting'},
+      {q:'Opposite of "generous"?',        a:['kind','selfish','caring','giving'],c:1,exp:'selfish'},
+      {q:'"She ___ since morning."',       a:['works','worked','has been working','is working'],c:2,exp:'has been working'},
+      {q:'Past tense of "forbid"?',        a:['forbided','forbids','forbade','forbidden'],c:2,exp:'forbade'}
+    ],
+    7:[
+      {q:'"She ___ to work by bus."',      a:['go','goes','is going','went'],   c:1, exp:'goes (oddiy haqiqat)'},
+      {q:'"___ you like coffee?"',         a:['Do','Does','Are','Is'],           c:0, exp:'Do you...?'},
+      {q:'Past tense of "make"?',          a:['maked','makes','made','making'],  c:2, exp:'made'},
+      {q:'"He ___ TV when I came."',       a:['watches','watched','was watching','is watching'],c:2,exp:'was watching'},
+      {q:'Comparative of "hot"?',          a:['hoter','hotter','more hot','hottest'],c:1,exp:'hotter'},
+      {q:'"___ she ever been to Paris?"',  a:['Has','Have','Did','Was'],         c:0, exp:'Has she ever...?'},
+      {q:'"If I study, I ___ pass."',      a:['will','would','can','should'],    c:0, exp:'will (1-tur shart)'},
+      {q:'Passive: "The cake ___ by her."',a:['bakes','baked','was baked','is baking'],c:2,exp:'was baked'},
+      {q:'"I enjoy ___ movies."',          a:['watch','watches','watched','watching'],c:3,exp:'watching'},
+      {q:'Opposite of "noisy"?',           a:['loud','busy','quiet','active'],   c:2, exp:'quiet'},
+      {q:'"She ___ tired."',               a:['seem','seems','seeming','seemed'],c:1,exp:'seems'},
+      {q:'Past tense of "think"?',         a:['thinked','thinks','thought','thinking'],c:2,exp:'thought'},
+      {q:'"There ___ some milk left."',    a:['are','am','is','be'],             c:2, exp:'is'},
+      {q:'Synonym of "big"?',              a:['tiny','small','large','little'],  c:2, exp:'large'},
+      {q:'"She ___ her homework yet."',    a:['not finish','hasn\'t finished','didn\'t finish','don\'t finish'],c:1,exp:'hasn\'t finished (Present Perfect negative)'},
+      {q:'Past tense of "break"?',         a:['breaked','breaks','broke','broken'],c:2,exp:'broke'},
+      {q:'"___ he speak French?"',         a:['Do','Does','Is','Has'],           c:1, exp:'Does'},
+      {q:'"I ___ here since Monday."',     a:['am','was','have been','had been'],c:2,exp:'have been (Present Perfect)'},
+      {q:'Opposite of "early"?',           a:['quick','soon','late','fast'],     c:2, exp:'late'},
+      {q:'"She ___ a book now."',          a:['reads','read','is reading','was reading'],c:2,exp:'is reading'}
+    ],
+    8:[
+      {q:'"He ___ English for 3 years."',  a:['study','studies','has studied','had studied'],c:2,exp:'has studied'},
+      {q:'Passive: "The car ___ last week."',a:['fix','fixed','was fixed','has fixed'],c:2,exp:'was fixed'},
+      {q:'"If it rains, she ___ stay home."',a:['will','would','can','shall'],   c:0, exp:'will (1-tur)'},
+      {q:'"I wish I ___ more time."',      a:['have','has','had','would have'],  c:2, exp:'had'},
+      {q:'Past perfect: "She ___ before he called."',a:['leave','left','had left','has left'],c:2,exp:'had left'},
+      {q:'Comparative of "bad"?',          a:['badder','worst','worse','more bad'],c:2,exp:'worse'},
+      {q:'"She told me that she ___ tired."',a:['is','was','were','be'],         c:1, exp:'was'},
+      {q:'Phrasal: "turn off" = ?',        a:['yoqish','o\'chirish','ko\'tarish','tushirish'],c:1,exp:'o\'chirish'},
+      {q:'Superlative of "far"?',          a:['farer','farther','farthest','most far'],c:2,exp:'farthest'},
+      {q:'"She ___ when I arrived."',      a:['sleeps','slept','was sleeping','has slept'],c:2,exp:'was sleeping'},
+      {q:'Opposite of "polite"?',          a:['kind','rude','nice','gentle'],    c:1, exp:'rude'},
+      {q:'Past tense of "choose"?',        a:['choosed','chooses','chose','chosen'],c:2,exp:'chose'},
+      {q:'"The ___ you eat, the ___ you feel."',a:['more/better','less/worse','healthier/better','more/more'],c:0,exp:'more you eat, the better'},
+      {q:'Passive: "The letter ___ by him."',a:['write','wrote','was written','has written'],c:2,exp:'was written'},
+      {q:'Synonym of "tired"?',            a:['energetic','fresh','exhausted','active'],c:2,exp:'exhausted'},
+      {q:'"___ you finish, call me."',     a:['When','While','Until','During'], c:0, exp:'When'},
+      {q:'Past tense of "fall"?',          a:['falled','falls','fell','fallen'],c:2,exp:'fell'},
+      {q:'"She has ___ her keys."',        a:['lose','lost','losing','loosed'],  c:1, exp:'lost'},
+      {q:'Opposite of "accept"?',          a:['agree','receive','reject','keep'],c:2,exp:'reject'},
+      {q:'Past tense of "steal"?',         a:['stealed','steals','stole','stolen'],c:2,exp:'stole'}
+    ],
+    9:[
+      {q:'"If he had studied, he ___ passed."',a:['will have','would have','could','should'],c:1,exp:'would have (3-tur shart)'},
+      {q:'Passive: "The project ___ completed."',a:['is','was','has been','have been'],c:2,exp:'has been completed'},
+      {q:'"She asked ___ I could help."',  a:['if','that','what','which'],       c:0, exp:'if/whether'},
+      {q:'"Despite ___ hard, she failed."',a:['study','studies','studying','studied'],c:2,exp:'studying'},
+      {q:'Past tense of "rise"?',          a:['rised','rises','rose','risen'],   c:2, exp:'rose'},
+      {q:'"The more you practice, ___ you get."',a:['better','the better','good','best'],c:1,exp:'the better'},
+      {q:'Synonym of "important"?',        a:['minor','trivial','significant','small'],c:2,exp:'significant'},
+      {q:'"She ___ since 8 am."',          a:['works','worked','has been working','will work'],c:2,exp:'has been working'},
+      {q:'Past perfect: "By 10, she ___ finished."',a:['has','had','have','was'],c:1,exp:'had'},
+      {q:'Phrasal: "look after" = ?',      a:['izlash','g\'amini olish','qarash','ko\'rish'],c:1,exp:'g\'amini olish'},
+      {q:'Opposite of "generous"?',        a:['kind','selfish','caring','giving'],c:1,exp:'selfish'},
+      {q:'"She ___ him to study."',        a:['tell','told','telling','tells'],  c:1, exp:'told'},
+      {q:'Passive (future): "It ___ done."',a:['is','was','will be','has been'],c:2,exp:'will be done'},
+      {q:'Past tense of "forbid"?',        a:['forbided','forbids','forbade','forbidden'],c:2,exp:'forbade'},
+      {q:'Synonym of "happy"?',            a:['sad','joyful','angry','tired'],   c:1, exp:'joyful'},
+      {q:'"She ___ tired, so she went to bed."',a:['feel','felt','feeling','feels'],c:1,exp:'felt'},
+      {q:'Comparative: "This is ___ than that."',a:['good','better','best','well'],c:1,exp:'better'},
+      {q:'Past tense of "shrink"?',        a:['shrinked','shrinks','shrank','shrunk'],c:2,exp:'shrank'},
+      {q:'"I ___ the movie before."',      a:['see','saw','have seen','had seen'],c:2,exp:'have seen'},
+      {q:'Phrasal: "break down" = ?',      a:['tuzatish','ishlamay qolish','ishga tushirish','buzish'],c:1,exp:'ishlamay qolish'}
+    ],
+    10:[
+      {q:'Reported: He said, "I am tired." →', a:['He said he is tired.','He said he was tired.','He told he tired.','He said I am tired.'],c:1,exp:'was tired (backshift)'},
+      {q:'"She asked ___ I had finished."', a:['if','that','what','which'],      c:0, exp:'if'},
+      {q:'"The project ___ by next week."', a:['finish','finished','will be finished','is finishing'],c:2,exp:'will be finished (passive future)'},
+      {q:'Inversion: "Rarely ___ he smile."',a:['do','does','did','has'],        c:1, exp:'does he'},
+      {q:'"Despite ___ tired, she worked."',a:['be','being','to be','been'],     c:1, exp:'being'},
+      {q:'Synonym of "difficult"?',        a:['easy','simple','challenging','basic'],c:2,exp:'challenging'},
+      {q:'"She ___ her degree by 2025."',  a:['finish','will finish','will have finished','has finished'],c:2,exp:'will have finished (future perfect)'},
+      {q:'Past perfect passive: "___ done."',a:['is','was','had been','have been'],c:2,exp:'had been'},
+      {q:'Cleft: "___ was she who solved it."',a:['It','That','What','This'],    c:0, exp:'It was she who...'},
+      {q:'"The more you sleep, ___ rested you feel."',a:['more','the more','most','the most'],c:1,exp:'the more'},
+      {q:'Past tense of "arise"?',         a:['arised','arises','arose','arisen'],c:2,exp:'arose'},
+      {q:'Opposite of "abstract"?',        a:['vague','unclear','concrete','theoretical'],c:2,exp:'concrete'},
+      {q:'"She told me ___ she was leaving."',a:['if','that','what','which'],    c:1, exp:'that'},
+      {q:'Synonym of "obtain"?',           a:['lose','give','acquire','drop'],   c:2, exp:'acquire'},
+      {q:'"If she ___ harder, she would succeed."',a:['works','worked','will work','has worked'],c:1,exp:'worked (2-tur shart)'},
+      {q:'Phrasal: "come across" = ?',     a:['o\'tib ketish','tasodifan topish','kelish','qochish'],c:1,exp:'tasodifan topish/uchratish'},
+      {q:'Passive: "Research ___ by scientists."',a:['conduct','conducted','is conducted','are conducted'],c:2,exp:'is conducted'},
+      {q:'Superlative of "little"?',       a:['less','lesser','least','littlest'],c:2,exp:'least'},
+      {q:'"By the time she arrived, they ___ left."',a:['have','had','were','would'],c:1,exp:'had left (past perfect)'},
+      {q:'Opposite of "expand"?',          a:['grow','increase','contract','widen'],c:2,exp:'contract'}
+    ],
+    11:[
+      {q:'Reported: "I will come." →',     a:['He said he will come.','He said he would come.','He told he comes.','He said he came.'],c:1,exp:'would come (backshift)'},
+      {q:'Mixed conditional: "If he ___ harder, he would be rich now."',a:['works','worked','had worked','will work'],c:1,exp:'had worked (3→2 aralash)'},
+      {q:'Passive infinitive: "It is said ___ true."',a:['to be','being','be','to being'],c:0,exp:'to be'},
+      {q:'Cleft: "___ was the book that she loved."',a:['It','That','What','This'],c:0,exp:'It was...that'},
+      {q:'Inversion: "Not only ___ she smart, but also kind."',a:['is','are','was','were'],c:0,exp:'is she'},
+      {q:'Discourse marker (ziddiyat)?',   a:['Furthermore','Moreover','However','Therefore'],c:2,exp:'However = Biroq'},
+      {q:'Nominalization of "achieve"?',   a:['achiever','achievable','achievement','achieving'],c:2,exp:'achievement'},
+      {q:'Past tense of "forbid"?',        a:['forbided','forbids','forbade','forbidden'],c:2,exp:'forbade'},
+      {q:'Synonym of "essential"?',        a:['optional','unnecessary','vital','minor'],c:2,exp:'vital'},
+      {q:'"The more you try, ___ you improve."',a:['more','the more','most','better'],c:1,exp:'the more'},
+      {q:'Passive (perfect): "It ___ completed."',a:['is','was','has been','will'],c:2,exp:'has been completed'},
+      {q:'"Despite ___ hard, he failed."', a:['work','works','working','worked'],c:2,exp:'working'},
+      {q:'Opposite of "transparent"?',    a:['clear','visible','opaque','bright'],c:2,exp:'opaque'},
+      {q:'Synonym of "demonstrate"?',     a:['hide','show','ask','ignore'],     c:1, exp:'show'},
+      {q:'"She ___ for 3 hours by noon."', a:['works','worked','had been working','has worked'],c:2,exp:'had been working (past perfect continuous)'},
+      {q:'Past tense of "undergo"?',       a:['undergoed','undergoing','underwent','undergone'],c:2,exp:'underwent'},
+      {q:'Conditional 3: "If she ___ harder, she would have passed."',a:['studies','studied','had studied','will study'],c:2,exp:'had studied'},
+      {q:'Phrasal: "come up with" = ?',    a:['rad etish','g\'oyani topish','kelish','taslim bo\'lish'],c:1,exp:'g\'oya topish / ixtiro qilish'},
+      {q:'Opposite of "conceal"?',         a:['hide','cover','reveal','block'], c:2, exp:'reveal'},
+      {q:'Reported: "Don\'t go." →',       a:['She said don\'t go.','She told him not to go.','She said he not go.','She said to no go.'],c:1,exp:'told him not to go'}
+    ]
+  };
+  var k = g > 11 ? 11 : g;
+  return b[k] || b[7];
+}
+</script>
+</body>
+</html>

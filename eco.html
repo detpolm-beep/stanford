@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eco School</title>
+    <script src="app-sync.js"></script>
+    <link rel="stylesheet" href="eco.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<canvas id="ecoParticles"></canvas>
+<div class="cursor-eco" id="cursorEco"></div>
+
+<!-- NAVBAR -->
+<nav class="eco-nav" id="ecoNav">
+    <div class="eco-nav-inner">
+        <div class="eco-logo">
+            <div class="eco-logo-icon">
+                <svg viewBox="0 0 44 44" fill="none">
+                    <circle cx="22" cy="22" r="20" fill="url(#ecoLG)" stroke="#22c55e" stroke-width="1.5"/>
+                    <path d="M22 8c-7.7 0-14 6.3-14 14 0 4.2 1.9 8 4.8 10.6C14 28.4 17.7 26 22 26s8 2.4 9.2 6.6C34.1 30 36 26.2 36 22c0-7.7-6.3-14-14-14z" fill="rgba(34,197,94,0.25)"/>
+                    <path d="M22 14v8l5 3" stroke="#4ade80" stroke-width="2" stroke-linecap="round"/>
+                    <circle cx="22" cy="22" r="3" fill="#4ade80"/>
+                    <defs><linearGradient id="ecoLG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#052e16"/><stop offset="100%" stop-color="#14532d"/></linearGradient></defs>
+                </svg>
+            </div>
+            <div class="eco-logo-text">
+                <span class="eco-logo-main">ECO</span>
+                <span class="eco-logo-sub">SCHOOL</span>
+            </div>
+        </div>
+
+        <ul class="eco-nav-links">
+            <li><a href="#eco-home">🏠 Bosh sahifa</a></li>
+            <li><a href="#eco-about">🌿 Haqimizda</a></li>
+            <li><a href="#eco-programs">📚 Dasturlar</a></li>
+            <li><a href="#quiz-section">🧩 Quiz</a></li>
+            <li><a href="quiz.html" style="color:#a78bfa;font-weight:700">🎯 Online Quiz</a></li>
+            <li><a href="#eco-contact">📬 Aloqa</a></li>
+        </ul>
+
+        <div class="eco-nav-auth">
+            <a href="#" class="eco-btn-login" id="ecoOpenLogin">Kirish</a>
+            <a href="#" class="eco-btn-register" id="ecoOpenRegister">Ro'yxatdan o'tish</a>
+        </div>
+
+        <div class="eco-user-info" id="ecoUserInfo" style="display:none">
+            <div class="eco-user-avatar" id="ecoUserAvatar">A</div>
+            <span id="ecoUserName">Foydalanuvchi</span>
+            <button class="eco-logout-btn" id="ecoLogout">Chiqish</button>
+        </div>
+    </div>
+</nav>
+
+<!-- LOGIN MODAL -->
+<div class="eco-modal-overlay" id="ecoLoginModal">
+    <div class="eco-modal">
+        <button class="eco-modal-close" id="ecoCloseLogin">✕</button>
+        <div class="eco-modal-header">
+            <div class="eco-modal-icon">🌿</div>
+            <h2>Xush kelibsiz!</h2>
+            <p>Eco School hisobingizga kiring</p>
+        </div>
+        <form class="eco-form" id="ecoLoginForm">
+            <div class="eco-form-group">
+                <label>📧 Email</label>
+                <input type="email" id="loginEmail" placeholder="sizning@email.com" required/>
+            </div>
+            <div class="eco-form-group">
+                <label>🔒 Parol</label>
+                <div class="eco-input-wrap">
+                    <input type="password" id="loginPass" placeholder="Parolingiz" required/>
+                    <button type="button" onclick="toggleEcoPass('loginPass')">👁</button>
+                </div>
+            </div>
+            <div class="eco-form-error" id="loginError"></div>
+            <button type="submit" class="eco-submit-btn">Kirish →</button>
+            <p class="eco-switch">Hisob yo'qmi? <a href="#" onclick="switchEcoModal('login','register')">Ro'yxatdan o'ting</a></p>
+        </form>
+    </div>
+</div>
+
+<!-- REGISTER MODAL -->
+<div class="eco-modal-overlay" id="ecoRegisterModal">
+    <div class="eco-modal">
+        <button class="eco-modal-close" id="ecoCloseRegister">✕</button>
+        <div class="eco-modal-header">
+            <div class="eco-modal-icon">🌱</div>
+            <h2>Hisob yarating</h2>
+            <p>Eco School oilasiga qo'shiling</p>
+        </div>
+        <form class="eco-form" id="ecoRegisterForm">
+            <div class="eco-form-row">
+                <div class="eco-form-group">
+                    <label>👤 Ism</label>
+                    <input type="text" id="regName" placeholder="Ismingiz" required/>
+                </div>
+                <div class="eco-form-group">
+                    <label>👤 Familiya</label>
+                    <input type="text" id="regSurname" placeholder="Familiyangiz" required/>
+                </div>
+            </div>
+            <div class="eco-form-group">
+                <label>📧 Email</label>
+                <input type="email" id="regEmail" placeholder="sizning@email.com" required/>
+            </div>
+            <div class="eco-form-group">
+                <label>🔒 Parol</label>
+                <div class="eco-input-wrap">
+                    <input type="password" id="regPass" placeholder="Kamida 6 ta belgi" required/>
+                    <button type="button" onclick="toggleEcoPass('regPass')">👁</button>
+                </div>
+            </div>
+            <div class="eco-form-group">
+                <label>🎓 Sinf</label>
+                <select id="regClass" required>
+                    <option value="">Sinfingizni tanlang</option>
+                    <option value="1">1-sinf</option><option value="2">2-sinf</option>
+                    <option value="3">3-sinf</option><option value="4">4-sinf</option>
+                    <option value="5">5-sinf</option><option value="6">6-sinf</option>
+                    <option value="7">7-sinf</option><option value="8">8-sinf</option>
+                    <option value="9">9-sinf</option><option value="10">10-sinf</option>
+                    <option value="11">11-sinf</option>
+                </select>
+            </div>
+            <div class="eco-form-error" id="registerError"></div>
+            <button type="submit" class="eco-submit-btn eco-green">Ro'yxatdan o'tish →</button>
+            <p class="eco-switch">Hisobingiz bormi? <a href="#" onclick="switchEcoModal('register','login')">Kiring</a></p>
+        </form>
+    </div>
+</div>
+
+<!-- HERO -->
+<section class="eco-hero" id="eco-home">
+    <div class="eco-hero-bg">
+        <div class="eco-circle ec1"></div>
+        <div class="eco-circle ec2"></div>
+        <div class="eco-circle ec3"></div>
+        <div class="eco-leaves">
+            <span class="leaf l1">🍃</span><span class="leaf l2">🌿</span>
+            <span class="leaf l3">🍀</span><span class="leaf l4">🌱</span>
+            <span class="leaf l5">🍃</span><span class="leaf l6">🌿</span>
+            <span class="leaf l7">🍀</span><span class="leaf l8">🌾</span>
+            <span class="leaf l9">🌻</span><span class="leaf l10">🌺</span>
+            <span class="leaf l11">🍃</span><span class="leaf l12">🌿</span>
+        </div>
+    </div>
+    <div class="eco-hero-content" data-aos="fade-up">
+        <div class="eco-badge">🌍 Tabiat bilan uyg'un ta'lim</div>
+        <h1>Yashil <span class="eco-highlight">Kelajak</span><br>Eco School bilan</h1>
+        <p>Ekologik ta'lim va barqaror rivojlanish tamoyillari asosida qurilgan zamonaviy maktab. Tabiatni sevish va saqlashni o'rganing!</p>
+        <div class="eco-hero-btns">
+            <a href="#quiz-section" class="eco-btn-primary">🧩 Quizni boshlash</a>
+            <a href="#eco-about" class="eco-btn-outline">🌿 Ko'proq bilish</a>
+        </div>
+        <div class="eco-hero-stats">
+            <div class="eco-stat">
+                <span class="eco-stat-num">850+</span>
+                <span class="eco-stat-label">Talaba</span>
+            </div>
+            <div class="eco-stat-div"></div>
+            <div class="eco-stat">
+                <span class="eco-stat-num">11</span>
+                <span class="eco-stat-label">Sinf darajasi</span>
+            </div>
+            <div class="eco-stat-div"></div>
+            <div class="eco-stat">
+                <span class="eco-stat-num">2</span>
+                <span class="eco-stat-label">Fan (Quiz)</span>
+            </div>
+            <div class="eco-stat-div"></div>
+            <div class="eco-stat">
+                <span class="eco-stat-num">100%</span>
+                <span class="eco-stat-label">Bepul</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="eco-about" id="eco-about">
+    <div class="eco-container">
+        <div class="eco-section-label">Biz haqimizda</div>
+        <h2 class="eco-section-title">Nima uchun <span class="eco-highlight-dark">Eco School?</span></h2>
+        <div class="eco-about-grid">
+            <div class="eco-card" data-aos="fade-up" data-aos-delay="0">
+                <div class="eco-card-icon">🌱</div>
+                <h3>Ekologik ta'lim</h3>
+                <p>Tabiat bilan uyg'un o'qish muhiti. Har bir dars tabiatni muhofaza qilish ruhida o'tiladi.</p>
+            </div>
+            <div class="eco-card featured" data-aos="fade-up" data-aos-delay="100">
+                <div class="eco-card-icon">♻️</div>
+                <h3>Barqaror rivojlanish</h3>
+                <p>Kelajak avlod uchun sog'lom muhit yaratish maqsadida zamonaviy texnologiyalar qo'llaniladi.</p>
+            </div>
+            <div class="eco-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="eco-card-icon">🧩</div>
+                <h3>Online Quiz</h3>
+                <p>Matematika va Ingliz tilidan 1-11 sinf uchun quizlar. Har sinf uchun alohida savol darajasi.</p>
+            </div>
+            <div class="eco-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="eco-card-icon">🏆</div>
+                <h3>Reyting tizimi</h3>
+                <p>Har bir quiz natijasi saqlanadi. O'z natijalaringizni kuzatib boring va yaxshilang.</p>
+            </div>
+            <div class="eco-card" data-aos="fade-up" data-aos-delay="400">
+                <div class="eco-card-icon">🌍</div>
+                <h3>Global hamjamiyat</h3>
+                <p>Dunyo bo'yicha ekologiya sohasidagi maktablar bilan hamkorlik va tajriba almashish.</p>
+            </div>
+            <div class="eco-card" data-aos="fade-up" data-aos-delay="500">
+                <div class="eco-card-icon">📊</div>
+                <h3>Progress kuzatuv</h3>
+                <p>O'quvchining har bir natijasi hisoblanadi va tahlil qilinadi. O'sishni kuzating!</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PROGRAMS -->
+<section class="eco-programs" id="eco-programs">
+    <div class="eco-container">
+        <div class="eco-section-label">Dasturlar</div>
+        <h2 class="eco-section-title">Bizning <span class="eco-highlight">Fanlarimiz</span></h2>
+        <div class="eco-programs-grid">
+            <div class="eco-prog-card" data-aos="zoom-in" data-aos-delay="0">
+                <div class="eco-prog-num">01</div>
+                <div class="eco-prog-icon">🔢</div>
+                <h3>Matematika</h3>
+                <p>1-sinf: qo'shish/ayirish · 11-sinf: integral va differensial</p>
+                <div class="eco-prog-tags"><span>1-11 sinf</span><span>Quiz mavjud</span></div>
+                <a href="#quiz-section" class="eco-prog-link">Quizni boshlash →</a>
+            </div>
+            <div class="eco-prog-card" data-aos="zoom-in" data-aos-delay="100">
+                <div class="eco-prog-num">02</div>
+                <div class="eco-prog-icon">🗣️</div>
+                <h3>Ingliz tili</h3>
+                <p>1-sinf: alfavit/ranglar · 11-sinf: murakkab grammatika</p>
+                <div class="eco-prog-tags"><span>1-11 sinf</span><span>Quiz mavjud</span></div>
+                <a href="#quiz-section" class="eco-prog-link">Quizni boshlash →</a>
+            </div>
+            <div class="eco-prog-card" data-aos="zoom-in" data-aos-delay="200">
+                <div class="eco-prog-num">03</div>
+                <div class="eco-prog-icon">🌿</div>
+                <h3>Ekologiya</h3>
+                <p>Tabiat muhofazasi, iqlim o'zgarishi va barqaror rivojlanish</p>
+                <div class="eco-prog-tags"><span>5-11 sinf</span><span>Tez kunda</span></div>
+                <a href="#quiz-section" class="eco-prog-link" onclick="event.preventDefault();alert('🌿 Ekologiya fani bo\'yicha quiz tez kunda qo\'shiladi! Hozir Matematika va Ingliz tilidan quiz topshirishingiz mumkin.');">Tez kunda →</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== QUIZ → STANFORD GA YO'NALTIRISH ===== -->
+<section class="eco-quiz-redirect" id="quiz-section">
+    <div class="eco-container">
+        <div class="eco-section-label">Online Test</div>
+        <h2 class="eco-section-title">🧩 Online <span class="eco-highlight">Quiz</span></h2>
+        <div class="eco-quiz-redirect-box">
+            <div class="eqr-icon">🎓</div>
+            <h3>Quiz Stanford School saytida!</h3>
+            <p>10 ta savoldan iborat test (5 ta Matematika + 5 ta Ingliz tili) Stanford School platformasida joylashgan. Sinfingizni tanlab, bilimingizni sinab ko'ring!</p>
+            <div class="eqr-grants">
+                <div class="eqr-grant gold">💛 9–10 to'g'ri → <strong>100% Grant</strong></div>
+                <div class="eqr-grant silver">🥈 7–8 to'g'ri → <strong>50% Grant</strong></div>
+                <div class="eqr-grant red">❌ 6 va kam → Grant yo'q</div>
+            </div>
+            <a href="quiz.html" class="eqr-btn">
+                🚀 Quizni boshlash
+                <svg width="18" height="18" viewBox="0 0 20 20"><path d="M7 5l5 5-5 5" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<footer class="eco-footer" id="eco-contact">
+    <div class="eco-container">
+        <div class="eco-footer-grid">
+            <div>
+                <div class="eco-logo" style="margin-bottom:1rem">
+                    <div class="eco-logo-icon" style="width:40px;height:40px">
+                        <svg viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="20" fill="#052e16" stroke="#22c55e" stroke-width="1.5"/><path d="M15 28c2-4 4-6 7-6s5 2 7 6" stroke="#4ade80" stroke-width="2" fill="none"/><circle cx="22" cy="18" r="4" fill="rgba(74,222,128,0.3)" stroke="#4ade80" stroke-width="1.5"/></svg>
+                    </div>
+                    <div class="eco-logo-text"><span class="eco-logo-main">ECO</span><span class="eco-logo-sub">SCHOOL</span></div>
+                </div>
+                <p style="color:rgba(255,255,255,0.5);font-size:0.88rem;line-height:1.7;margin-bottom:1rem">Barqaror kelajak uchun ekologik ta'lim. Tabiatni sevib, bilim oling!</p>
+                <div class="eco-socials">
+                    <a href="https://facebook.com" target="_blank" rel="noopener" title="Facebook">📘</a><a href="https://x.com" target="_blank" rel="noopener" title="X / Twitter">🐦</a><a href="https://instagram.com" target="_blank" rel="noopener" title="Instagram">📸</a>
+                </div>
+            </div>
+            <div>
+                <h4 class="eco-footer-title">Tez havolalar</h4>
+                <ul class="eco-footer-links">
+                    <li><a href="#eco-home">🏠 Bosh sahifa</a></li>
+                    <li><a href="#eco-about">🌿 Haqimizda</a></li>
+                    <li><a href="#eco-programs">📚 Dasturlar</a></li>
+                    <li><a href="#quiz-section">🧩 Quiz</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="eco-footer-title">Fanlar</h4>
+                <ul class="eco-footer-links">
+                    <li><a href="#quiz-section">🔢 Matematika (1-11)</a></li>
+                    <li><a href="#quiz-section">🗣️ Ingliz tili (1-11)</a></li>
+                    <li><a href="#quiz-section" onclick="event.preventDefault();alert('🌿 Ekologiya bo\'limi tez kunda ishga tushadi!');">🌿 Ekologiya (tez kunda)</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="eco-footer-title">Aloqa</h4>
+                <ul class="eco-footer-links">
+                    <li>📍 Toshkent, O'zbekiston</li>
+                    <li>📞 +998 90 123 45 67</li>
+                    <li>✉️ info@ecoschool.uz</li>
+                </ul>
+            </div>
+        </div>
+        <div class="eco-footer-bottom">
+            <p>© 2024 Eco School. Barcha huquqlar himoyalangan. 🌿</p>
+        </div>
+    </div>
+</footer>
+
+<button class="eco-top-btn" id="ecoTopBtn">↑</button>
+
+<script src="eco.js"></script>
+</body>
+</html>

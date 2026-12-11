@@ -1,0 +1,1710 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stanford School</title>
+    <script src="app-sync.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- Canvaslar -->
+<canvas id="particles"></canvas>
+<canvas id="smokeCanvas"></canvas>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <div class="logo-icon">
+                <img src="logo.jpg" alt="Stanford Logo" style="width:40px;height:40px;border-radius:10px;object-fit:cover;display:block;">
+            </div>
+            <div class="logo-text">
+                <span class="logo-main">STANFORD</span>
+                <span class="logo-sub">SCHOOL</span>
+            </div>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="#home" class="nav-link-item">
+                <svg class="nav-icon" viewBox="0 0 20 20"><path d="M10 2L2 9h2v9h5v-5h2v5h5V9h2L10 2z" fill="currentColor"/></svg>
+                Bosh sahifa
+            </a></li>
+            <li><a href="#about" class="nav-link-item">
+                <svg class="nav-icon" viewBox="0 0 20 20"><circle cx="10" cy="7" r="3" fill="currentColor"/><path d="M4 17c0-3.3 2.7-6 6-6s6 2.7 6 6" fill="currentColor"/></svg>
+                Biz haqimizda
+            </a></li>
+            <li><a href="#programs" class="nav-link-item">
+                <svg class="nav-icon" viewBox="0 0 20 20"><path d="M3 4h14v2H3V4zm0 5h14v2H3V9zm0 5h9v2H3v-2z" fill="currentColor"/></svg>
+                Dasturlar
+            </a></li>
+            <li><a href="#faculty" class="nav-link-item">
+                <svg class="nav-icon" viewBox="0 0 20 20"><path d="M10 2a4 4 0 100 8 4 4 0 000-8zm-6 9a6 6 0 1112 0v1H4v-1z" fill="currentColor"/></svg>
+                O'qituvchilar
+            </a></li>
+            <li><a href="#contact" class="nav-link-item">
+                <svg class="nav-icon" viewBox="0 0 20 20"><path d="M2 4h16v2l-8 5-8-5V4zm0 4l8 5 8-5V16H2V8z" fill="currentColor"/></svg>
+                Aloqa
+            </a></li>
+            <li><a href="quiz.html" class="nav-link-item" id="navQuizLink" style="color:#a78bfa;font-weight:700">
+                <span class="nav-icon">🧩</span>
+                Online Quiz
+            </a></li>
+            <li><a href="#" class="nav-link-item nav-eco-link" id="navEcoLink">
+                <span class="nav-icon">🌿</span>
+                Eco School
+            </a></li>
+        </ul>
+
+        <div class="nav-auth" id="navAuth">
+            <!-- Guest buttons (default) -->
+            <div id="guestBtns">
+                <a href="#" class="nav-signin" id="openSignin">
+                    <svg width="14" height="14" viewBox="0 0 20 20"><path d="M10 2a4 4 0 100 8 4 4 0 000-8zm-6 9a6 6 0 1112 0v1H4v-1z" fill="currentColor"/></svg>
+                    Kirish
+                </a>
+                <a href="#" class="nav-signup" id="openSignup">
+                    <svg width="14" height="14" viewBox="0 0 20 20"><path d="M8 9a3 3 0 100-6 3 3 0 000 6zm-5 6a5 5 0 0110 0H3zm13-6v6m3-3h-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>
+                    Ro'yxatdan o'tish
+                </a>
+            </div>
+            <!-- Logged-in user profile -->
+            <div id="userProfile" style="display:none;align-items:center;gap:10px">
+                <div class="nav-user-avatar" id="navUserAvatar" style="
+                    width:36px;height:36px;border-radius:50%;
+                    background:linear-gradient(135deg,#FFD700,#e6c200);
+                    display:flex;align-items:center;justify-content:center;
+                    font-weight:800;font-size:.9rem;color:#1a1200;cursor:pointer;
+                    border:2px solid rgba(255,215,0,.5);flex-shrink:0;
+                    position:relative;">A</div>
+                <div style="display:flex;flex-direction:column;line-height:1.2">
+                    <span id="navUserName" style="font-size:.8rem;font-weight:700;color:#fff"></span>
+                    <span style="font-size:.68rem;color:rgba(255,215,0,.8)">✓ Kirdingiz</span>
+                </div>
+                <a href="admin.html" id="adminPanelLink" style="display:none;background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:#fff;padding:.35rem .8rem;border-radius:8px;font-size:.74rem;font-weight:700;text-decoration:none;white-space:nowrap;align-items:center;gap:5px">
+                    ⚙️ Admin Panel
+                </a>
+
+                <button onclick="logoutUser()" style="background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.3);color:#f87171;padding:.35rem .7rem;border-radius:8px;cursor:pointer;font-size:.74rem;font-weight:600;font-family:inherit;white-space:nowrap">
+                    Chiqish
+                </button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- ===== SIGN IN MODAL ===== -->
+<div class="modal-overlay" id="signinModal">
+    <div class="modal-box">
+        <button class="modal-close" id="closeSignin">
+            <svg width="18" height="18" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+        </button>
+        <div class="modal-logo">
+            <svg viewBox="0 0 40 40" fill="none" width="36" height="36">
+                <path d="M20 4L36 14V26L20 36L4 26V14L20 4Z" fill="url(#mG1)" stroke="#e6c200" stroke-width="1"/>
+                <text x="20" y="26" text-anchor="middle" fill="#003366" font-size="16" font-weight="900" font-family="serif">S</text>
+                <defs><linearGradient id="mG1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFD700"/><stop offset="100%" stop-color="#e6c200"/></linearGradient></defs>
+            </svg>
+        </div>
+        <h2 class="modal-title">Xush kelibsiz!</h2>
+        <p class="modal-subtitle">Stanford School hisobingizga kiring</p>
+        <form class="modal-form" id="signinForm" onsubmit="handleSignin(event)">
+            <!-- Username -->
+            <div class="form-group">
+                <label>
+                    <svg width="14" height="14" viewBox="0 0 20 20"><circle cx="10" cy="7" r="3" fill="currentColor"/><path d="M4 17c0-3.3 2.7-6 6-6s6 2.7 6 6" fill="currentColor"/></svg>
+                    Foydalanuvchi nomi
+                </label>
+                <div class="input-wrap">
+                    <input type="text" id="siUsername" placeholder="foydalanuvchi_nomi" required autocomplete="username"/>
+                    <span class="input-icon">
+                        <svg width="14" height="14" viewBox="0 0 20 20"><circle cx="10" cy="7" r="3" fill="currentColor" opacity="0.4"/><path d="M4 17c0-3.3 2.7-6 6-6s6 2.7 6 6" fill="currentColor" opacity="0.4"/></svg>
+                    </span>
+                </div>
+                <span class="field-error" id="siUsernameErr"></span>
+            </div>
+            <!-- Password -->
+            <div class="form-group">
+                <label>
+                    <svg width="14" height="14" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" fill="currentColor"/></svg>
+                    Parol
+                </label>
+                <div class="input-wrap">
+                    <input type="password" id="siPass" placeholder="Parolingiz" required autocomplete="current-password"/>
+                    <button type="button" class="eye-btn" onclick="togglePass('siPass',this)">
+                        <svg width="15" height="15" viewBox="0 0 20 20"><path d="M10 4C6 4 2.7 6.6 1 10c1.7 3.4 5 6 9 6s7.3-2.6 9-6c-1.7-3.4-5-6-9-6zm0 10a4 4 0 110-8 4 4 0 010 8zm0-6a2 2 0 100 4 2 2 0 000-4z" fill="currentColor"/></svg>
+                    </button>
+                </div>
+                <span class="field-error" id="siPassErr"></span>
+            </div>
+            <!-- Remember / Forgot -->
+            <div class="form-row">
+                <label class="checkbox-label"><input type="checkbox" id="siRemember"/> Eslab qol</label>
+                <a href="#" class="form-link" onclick="openInfoModal('forgot',event)">Parolni unutdingizmi?</a>
+            </div>
+            <!-- Submit -->
+            <button type="submit" class="modal-btn" id="signinBtn">
+                <svg width="16" height="16" viewBox="0 0 20 20"><path d="M3 10h12m-4-4l4 4-4 4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+                <span class="btn-text">Kirish</span>
+                <span class="btn-loader" style="display:none">
+                    <svg width="16" height="16" viewBox="0 0 24 24" class="spin"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" fill="none" stroke-dasharray="30 60"/></svg>
+                </span>
+            </button>
+            <!-- Success message -->
+            <div class="form-success" id="signinSuccess" style="display:none">
+                <svg width="18" height="18" viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293l-4 4a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L9 10.586l3.293-3.293a1 1 0 011.414 1.414z" fill="#22c55e"/></svg>
+                Muvaffaqiyatli kirdingiz!
+            </div>
+            <div class="modal-divider"><span>yoki</span></div>
+            <div class="social-auth">
+                <button type="button" class="social-auth-btn">
+                    <svg width="16" height="16" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+                    Google orqali kirish
+                </button>
+                <button type="button" class="social-auth-btn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844a9.59 9.59 0 012.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12c0-5.523-4.477-10-10-10z"/></svg>
+                    GitHub orqali kirish
+                </button>
+            </div>
+            <p class="modal-switch">Hisob yo'qmi? <a href="#" onclick="switchModal('signin','signup')">Ro'yxatdan o'ting</a></p>
+        </form>
+    </div>
+</div>
+
+<!-- ===== SIGN UP MODAL ===== -->
+<div class="modal-overlay" id="signupModal">
+    <div class="modal-box signup-box">
+        <button class="modal-close" id="closeSignup">
+            <svg width="18" height="18" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+        </button>
+        <div class="modal-logo">
+            <svg viewBox="0 0 40 40" fill="none" width="36" height="36">
+                <path d="M20 4L36 14V26L20 36L4 26V14L20 4Z" fill="url(#mG2)" stroke="#e6c200" stroke-width="1"/>
+                <text x="20" y="26" text-anchor="middle" fill="#003366" font-size="16" font-weight="900" font-family="serif">S</text>
+                <defs><linearGradient id="mG2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFD700"/><stop offset="100%" stop-color="#e6c200"/></linearGradient></defs>
+            </svg>
+        </div>
+        <h2 class="modal-title">Hisob yarating</h2>
+        <p class="modal-subtitle">Stanford School oilasiga qo'shiling</p>
+
+        <!-- Step indicator -->
+        <div class="reg-steps">
+            <div class="reg-step active" id="step1-ind">
+                <div class="step-circle">1</div>
+                <span>Shaxsiy ma'lumot</span>
+            </div>
+            <div class="step-line"></div>
+            <div class="reg-step" id="step2-ind">
+                <div class="step-circle">2</div>
+                <span>Hisob ma'lumoti</span>
+            </div>
+            <div class="step-line"></div>
+            <div class="reg-step" id="step3-ind">
+                <div class="step-circle">3</div>
+                <span>Tasdiqlash</span>
+            </div>
+        </div>
+
+        <form class="modal-form" id="signupForm" onsubmit="handleSignup(event)">
+
+            <!-- ===== STEP 1: Personal Info ===== -->
+            <div class="reg-page" id="regPage1">
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label>
+                            <svg width="13" height="13" viewBox="0 0 20 20"><circle cx="10" cy="7" r="3" fill="currentColor"/><path d="M4 17c0-3.3 2.7-6 6-6s6 2.7 6 6" fill="currentColor"/></svg>
+                            Ism <span class="req">*</span>
+                        </label>
+                        <input type="text" id="suFirstName" placeholder="Ismingiz" required autocomplete="given-name"/>
+                        <span class="field-error" id="suFirstNameErr"></span>
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <svg width="13" height="13" viewBox="0 0 20 20"><circle cx="10" cy="7" r="3" fill="currentColor"/><path d="M4 17c0-3.3 2.7-6 6-6s6 2.7 6 6" fill="currentColor"/></svg>
+                            Familiya <span class="req">*</span>
+                        </label>
+                        <input type="text" id="suLastName" placeholder="Familiyangiz" required autocomplete="family-name"/>
+                        <span class="field-error" id="suLastNameErr"></span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <svg width="13" height="13" viewBox="0 0 20 20"><path d="M2 5a2 2 0 012-2h12a2 2 0 012 2v2l-8 5-8-5V5zm0 4l8 5 8-5v6a2 2 0 01-2 2H4a2 2 0 01-2-2V9z" fill="currentColor"/></svg>
+                        Email manzil <span class="req">*</span>
+                    </label>
+                    <input type="email" id="suEmail" placeholder="sizning@email.com" required autocomplete="email"/>
+                    <span class="field-error" id="suEmailErr"></span>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <svg width="13" height="13" viewBox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" fill="currentColor"/></svg>
+                        Telefon raqam
+                    </label>
+                    <input type="tel" id="suPhone" placeholder="+998 90 123 45 67" autocomplete="tel"/>
+                    <span class="field-hint">Ixtiyoriy — SMS orqali tasdiqlash uchun</span>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <svg width="13" height="13" viewBox="0 0 20 20"><path d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5h8v2H6V7z" fill="currentColor"/></svg>
+                        Tug'ilgan sana
+                    </label>
+                    <input type="date" id="suBirthdate" max="2010-12-31" autocomplete="bday"/>
+                    <span class="field-hint">16 yoshdan katta bo'lishi kerak</span>
+                </div>
+                <button type="button" class="modal-btn" onclick="goToStep(2)">
+                    Keyingisi
+                    <svg width="16" height="16" viewBox="0 0 20 20"><path d="M7 5l5 5-5 5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+                </button>
+            </div>
+
+            <!-- ===== STEP 2: Account Info ===== -->
+            <div class="reg-page" id="regPage2" style="display:none">
+                <div class="form-group">
+                    <label>
+                        <svg width="13" height="13" viewBox="0 0 20 20"><path d="M10 2a4 4 0 100 8 4 4 0 000-8zM4 11a6 6 0 0112 0" fill="currentColor"/></svg>
+                        Foydalanuvchi nomi <span class="req">*</span>
+                    </label>
+                    <div class="input-wrap">
+                        <input type="text" id="suUsername" placeholder="foydalanuvchi_nomi" required autocomplete="username" oninput="checkUsername(this)"/>
+                        <span class="input-status" id="usernameStatus"></span>
+                    </div>
+                    <span class="field-hint">Faqat lotin harflari, raqam va _ belgisi (3–20 ta belgi)</span>
+                    <span class="field-error" id="suUsernameErr"></span>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <svg width="13" height="13" viewBox="0 0 20 20"><path d="M3 4h14v2H3V4zm0 5h14v2H3V9zm0 5h9v2H3v-2z" fill="currentColor"/></svg>
+                        Yo'nalish <span class="req">*</span>
+                    </label>
+                    <select id="suDirection" required>
+                        <option value="">Tanlang...</option>
+                        <option value="cs">Kompyuter fanlari</option>
+                        <option value="eng">Muhandislik</option>
+                        <option value="biz">Biznes va Iqtisodiyot</option>
+                        <option value="med">Tibbiyot</option>
+                        <option value="art">San'at va Dizayn</option>
+                        <option value="law">Huquq va Siyosatlar</option>
+                    </select>
+                    <span class="field-error" id="suDirectionErr"></span>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <svg width="13" height="13" viewBox="0 0 20 20"><path d="M4 4h12a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V6a2 2 0 012-2z" fill="currentColor"/></svg>
+                        Sinf <span class="req">*</span>
+                    </label>
+                    <select id="suGrade" required>
+                        <option value="">Tanlang...</option>
+                        <option value="1">1-sinf</option>
+                        <option value="2">2-sinf</option>
+                        <option value="3">3-sinf</option>
+                        <option value="4">4-sinf</option>
+                        <option value="5">5-sinf</option>
+                        <option value="6">6-sinf</option>
+                        <option value="7">7-sinf</option>
+                        <option value="8">8-sinf</option>
+                        <option value="9">9-sinf</option>
+                        <option value="10">10-sinf</option>
+                        <option value="11">11-sinf</option>
+                    </select>
+                    <span class="field-error" id="suGradeErr"></span>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <svg width="13" height="13" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" fill="currentColor"/></svg>
+                        Parol <span class="req">*</span>
+                    </label>
+                    <div class="input-wrap">
+                        <input type="password" id="suPass" placeholder="Kamida 8 ta belgi" required autocomplete="new-password" oninput="checkPassStrength(this.value)"/>
+                        <button type="button" class="eye-btn" onclick="togglePass('suPass',this)">
+                            <svg width="15" height="15" viewBox="0 0 20 20"><path d="M10 4C6 4 2.7 6.6 1 10c1.7 3.4 5 6 9 6s7.3-2.6 9-6c-1.7-3.4-5-6-9-6zm0 10a4 4 0 110-8 4 4 0 010 8zm0-6a2 2 0 100 4 2 2 0 000-4z" fill="currentColor"/></svg>
+                        </button>
+                    </div>
+                    <div class="password-strength">
+                        <div class="strength-bar"><div class="strength-fill" id="strengthFill"></div></div>
+                        <span id="strengthText">Parol kuchliligi</span>
+                    </div>
+                    <div class="pass-rules" id="passRules">
+                        <div class="pass-rule" id="rule-len">
+                            <svg width="11" height="11" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="currentColor" opacity="0.3"/></svg>
+                            Kamida 8 ta belgi
+                        </div>
+                        <div class="pass-rule" id="rule-upper">
+                            <svg width="11" height="11" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="currentColor" opacity="0.3"/></svg>
+                            Kamida 1 ta BOSH harf
+                        </div>
+                        <div class="pass-rule" id="rule-num">
+                            <svg width="11" height="11" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="currentColor" opacity="0.3"/></svg>
+                            Kamida 1 ta raqam
+                        </div>
+                        <div class="pass-rule" id="rule-sym">
+                            <svg width="11" height="11" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="currentColor" opacity="0.3"/></svg>
+                            Kamida 1 ta maxsus belgi (!@#$)
+                        </div>
+                    </div>
+                    <span class="field-error" id="suPassErr"></span>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <svg width="13" height="13" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" fill="currentColor"/></svg>
+                        Parolni tasdiqlang <span class="req">*</span>
+                    </label>
+                    <div class="input-wrap">
+                        <input type="password" id="suPassConfirm" placeholder="Parolni qayta kiriting" required autocomplete="new-password"/>
+                        <button type="button" class="eye-btn" onclick="togglePass('suPassConfirm',this)">
+                            <svg width="15" height="15" viewBox="0 0 20 20"><path d="M10 4C6 4 2.7 6.6 1 10c1.7 3.4 5 6 9 6s7.3-2.6 9-6c-1.7-3.4-5-6-9-6zm0 10a4 4 0 110-8 4 4 0 010 8zm0-6a2 2 0 100 4 2 2 0 000-4z" fill="currentColor"/></svg>
+                        </button>
+                    </div>
+                    <span class="field-error" id="suPassConfirmErr"></span>
+                </div>
+                <div class="step-btns">
+                    <button type="button" class="modal-btn-outline" onclick="goToStep(1)">
+                        <svg width="16" height="16" viewBox="0 0 20 20"><path d="M13 5l-5 5 5 5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+                        Orqaga
+                    </button>
+                    <button type="button" class="modal-btn" onclick="goToStep(3)">
+                        Keyingisi
+                        <svg width="16" height="16" viewBox="0 0 20 20"><path d="M7 5l5 5-5 5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ===== STEP 3: Confirm ===== -->
+            <div class="reg-page" id="regPage3" style="display:none">
+                <!-- Summary card -->
+                <div class="reg-summary">
+                    <div class="summary-avatar">👤</div>
+                    <div class="summary-info">
+                        <strong id="sumName">—</strong>
+                        <span id="sumUsername">@—</span>
+                        <span id="sumEmail">—</span>
+                        <span id="sumDirection">—</span>
+                    </div>
+                </div>
+
+                <label class="checkbox-label full">
+                    <input type="checkbox" id="suTerms" required/>
+                    <a href="#" class="form-link" onclick="openInfoModal('terms',event)">Foydalanish shartlari</a> va <a href="#" class="form-link" onclick="openInfoModal('privacy',event)">Maxfiylik siyosati</a>ga roziman
+                </label>
+                <span class="field-error" id="suTermsErr"></span>
+
+                <label class="checkbox-label full">
+                    <input type="checkbox" id="suNewsletter"/>
+                    Yangiliklar va takliflar haqida xabar olishni istayman
+                </label>
+
+                <!-- Submit -->
+                <button type="submit" class="modal-btn green" id="signupBtn">
+                    <svg width="16" height="16" viewBox="0 0 20 20"><path d="M10 2a4 4 0 100 8 4 4 0 000-8zM4 11a6 6 0 0112 0v1H4v-1z" fill="currentColor"/></svg>
+                    <span class="btn-text">Ro'yxatdan o'tish</span>
+                    <span class="btn-loader" style="display:none">
+                        <svg width="16" height="16" viewBox="0 0 24 24" class="spin"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" fill="none" stroke-dasharray="30 60"/></svg>
+                    </span>
+                </button>
+
+                <!-- Success -->
+                <div class="form-success" id="signupSuccess" style="display:none">
+                    <svg width="18" height="18" viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293l-4 4a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L9 10.586l3.293-3.293a1 1 0 011.414 1.414z" fill="#22c55e"/></svg>
+                    Hisob muvaffaqiyatli yaratildi! Emailingizni tekshiring.
+                </div>
+
+                <div class="step-btns">
+                    <button type="button" class="modal-btn-outline" onclick="goToStep(2)">
+                        <svg width="16" height="16" viewBox="0 0 20 20"><path d="M13 5l-5 5 5 5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+                        Orqaga
+                    </button>
+                </div>
+            </div>
+
+        </form>
+        <p class="modal-switch">Hisobingiz bormi? <a href="#" onclick="switchModal('signup','signin')">Kiring</a></p>
+    </div>
+</div>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="home">
+
+    <!-- Fon elementlari -->
+    <div class="hero-bg">
+        <div class="bg-circle circle-1"></div>
+        <div class="bg-circle circle-2"></div>
+        <div class="bg-circle circle-3"></div>
+        <div class="hero-grid-lines"></div>
+    </div>
+
+    <!-- Uchib turadigan iconlar — fon -->
+    <div class="fly-icon fi-1"><svg viewBox="0 0 56 56" fill="none"><defs><radialGradient id="g1" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFF176"/><stop offset="100%" stop-color="#FF8F00"/></radialGradient></defs><circle cx="28" cy="28" r="26" fill="url(#g1)" fill-opacity="0.2" stroke="#FFD700" stroke-width="2"/><path d="M28 12l3.1 6.3 6.9 1-5 4.9 1.2 6.8L28 27.9l-6.2 3.1 1.2-6.8-5-4.9 6.9-1L28 12z" fill="#FFD700"/></svg></div>
+    <div class="fly-icon fi-2"><svg viewBox="0 0 56 56" fill="none"><defs><radialGradient id="g2" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#82CFFF"/><stop offset="100%" stop-color="#0050a0"/></radialGradient></defs><circle cx="28" cy="28" r="26" fill="url(#g2)" fill-opacity="0.2" stroke="#38BDF8" stroke-width="2"/><path d="M16 20l12-6 12 6v8l-12 6-12-6v-8z" stroke="#38BDF8" stroke-width="2" fill="rgba(56,189,248,0.15)"/><path d="M28 14v10m-12 10l12-6 12 6" stroke="#82CFFF" stroke-width="1.5" fill="none"/></svg></div>
+    <div class="fly-icon fi-3"><svg viewBox="0 0 56 56" fill="none"><defs><radialGradient id="g3" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFF176"/><stop offset="100%" stop-color="#FFD700"/></radialGradient></defs><circle cx="28" cy="28" r="26" fill="url(#g3)" fill-opacity="0.18" stroke="#FFD700" stroke-width="2"/><circle cx="28" cy="22" r="6" stroke="#FFD700" stroke-width="2" fill="rgba(255,215,0,0.2)"/><path d="M18 38c0-5.5 4.5-10 10-10s10 4.5 10 10" stroke="#FFD700" stroke-width="2" fill="none"/><path d="M34 14l2.5 2.5m0-2.5l-2.5 2.5" stroke="#FFD700" stroke-width="2" stroke-linecap="round"/></svg></div>
+    <div class="fly-icon fi-4"><svg viewBox="0 0 56 56" fill="none"><defs><radialGradient id="g4" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#93C5FD"/><stop offset="100%" stop-color="#1D4ED8"/></radialGradient></defs><circle cx="28" cy="28" r="26" fill="url(#g4)" fill-opacity="0.18" stroke="#60A5FA" stroke-width="2"/><rect x="14" y="17" width="28" height="22" rx="3" stroke="#60A5FA" stroke-width="2" fill="rgba(96,165,250,0.12)"/><path d="M14 22l14 8 14-8" stroke="#93C5FD" stroke-width="2" fill="none"/></svg></div>
+    <div class="fly-icon fi-5"><svg viewBox="0 0 56 56" fill="none"><defs><radialGradient id="g5" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FDE68A"/><stop offset="100%" stop-color="#F59E0B"/></radialGradient></defs><circle cx="28" cy="28" r="26" fill="url(#g5)" fill-opacity="0.2" stroke="#FCD34D" stroke-width="2"/><circle cx="28" cy="28" r="10" stroke="#FCD34D" stroke-width="2" fill="rgba(252,211,77,0.12)"/><path d="M16 28h24M28 16a18 18 0 016 12 18 18 0 01-6 12 18 18 0 01-6-12 18 18 0 016-12z" stroke="#FDE68A" stroke-width="1.8"/></svg></div>
+    <div class="fly-icon fi-6"><svg viewBox="0 0 56 56" fill="none"><defs><radialGradient id="g6" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#BAE6FD"/><stop offset="100%" stop-color="#0284C7"/></radialGradient></defs><circle cx="28" cy="28" r="26" fill="url(#g6)" fill-opacity="0.18" stroke="#38BDF8" stroke-width="2"/><path d="M14 36l5-5h5l3-8 6 14 3-6h5" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="fly-icon fi-7"><svg viewBox="0 0 56 56" fill="none"><defs><radialGradient id="g7" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FBBF24"/><stop offset="100%" stop-color="#D97706"/></radialGradient></defs><circle cx="28" cy="28" r="26" fill="url(#g7)" fill-opacity="0.18" stroke="#FBBF24" stroke-width="2"/><path d="M28 12v6m0 20v6m-16-16h6m20 0h6" stroke="#FBBF24" stroke-width="2" stroke-linecap="round"/><circle cx="28" cy="28" r="8" stroke="#FBBF24" stroke-width="2" fill="rgba(251,191,36,0.18)"/></svg></div>
+    <div class="fly-icon fi-8"><svg viewBox="0 0 56 56" fill="none"><defs><radialGradient id="g8" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#7DD3FC"/><stop offset="100%" stop-color="#0369A1"/></radialGradient></defs><circle cx="28" cy="28" r="26" fill="url(#g8)" fill-opacity="0.18" stroke="#7DD3FC" stroke-width="2"/><path d="M19 28l6 6 12-12" stroke="#7DD3FC" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="28" cy="28" r="12" stroke="#7DD3FC" stroke-width="1.8"/></svg></div>
+    <div class="fly-icon fi-9"><svg viewBox="0 0 56 56" fill="none"><defs><radialGradient id="g9" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFF9C4"/><stop offset="100%" stop-color="#FFD700"/></radialGradient></defs><circle cx="28" cy="28" r="26" fill="url(#g9)" fill-opacity="0.2" stroke="#FFD700" stroke-width="2"/><path d="M19 15h18v4l-4 4v4l4 4v4H19v-4l4-4v-4l-4-4v-4z" stroke="#FFD700" stroke-width="1.8" fill="rgba(255,215,0,0.08)"/></svg></div>
+    <div class="fly-icon fi-10"><svg viewBox="0 0 56 56" fill="none"><defs><radialGradient id="g10" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#BAE6FD"/><stop offset="100%" stop-color="#0050a0"/></radialGradient></defs><circle cx="28" cy="28" r="26" fill="url(#g10)" fill-opacity="0.2" stroke="#38BDF8" stroke-width="2"/><path d="M20 14h16a2 2 0 012 2v24a2 2 0 01-2 2H20a2 2 0 01-2-2V16a2 2 0 012-2z" stroke="#38BDF8" stroke-width="1.8" fill="rgba(56,189,248,0.08)"/><path d="M22 22h12m-12 5h12m-12 5h8" stroke="#82CFFF" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+    <div class="fly-icon fi-11"><svg viewBox="0 0 56 56" fill="none"><defs><radialGradient id="g11" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FEF08A"/><stop offset="100%" stop-color="#EAB308"/></radialGradient></defs><circle cx="28" cy="28" r="26" fill="url(#g11)" fill-opacity="0.2" stroke="#FACC15" stroke-width="2"/><path d="M28 14l3.8 7.7 8.5 1.2-6.2 6 1.5 8.5L28 33.7l-7.6 4-1.5-8.5-6.2-6 8.5-1.2L28 14z" stroke="#FACC15" stroke-width="1.8" fill="rgba(250,204,21,0.12)"/></svg></div>
+    <div class="fly-icon fi-12"><svg viewBox="0 0 56 56" fill="none"><defs><radialGradient id="g12" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#93C5FD"/><stop offset="100%" stop-color="#1E40AF"/></radialGradient></defs><circle cx="28" cy="28" r="26" fill="url(#g12)" fill-opacity="0.18" stroke="#60A5FA" stroke-width="2"/><circle cx="28" cy="28" r="11" stroke="#60A5FA" stroke-width="1.8"/><path d="M20 21l4 3-4 3m8 0h4" stroke="#93C5FD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="fly-icon fi-13"><svg viewBox="0 0 56 56" fill="none"><defs><radialGradient id="g13" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFF9C4"/><stop offset="100%" stop-color="#F59E0B"/></radialGradient></defs><circle cx="28" cy="28" r="26" fill="url(#g13)" fill-opacity="0.2" stroke="#FCD34D" stroke-width="2"/><path d="M22 14h12v6h6l-20 20V28h-6L22 14z" stroke="#FCD34D" stroke-width="2" stroke-linejoin="round" fill="rgba(252,211,77,0.15)"/></svg></div>
+    <div class="fly-icon fi-14"><svg viewBox="0 0 56 56" fill="none"><defs><radialGradient id="g14" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#BAE6FD"/><stop offset="100%" stop-color="#075985"/></radialGradient></defs><circle cx="28" cy="28" r="26" fill="url(#g14)" fill-opacity="0.18" stroke="#38BDF8" stroke-width="2"/><path d="M14 34a14 14 0 1128 0" stroke="#38BDF8" stroke-width="2" fill="none"/><path d="M18 34h20m-10-10v10" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/><circle cx="28" cy="24" r="3" fill="#38BDF8"/></svg></div>
+    <div class="fly-icon fi-15"><svg viewBox="0 0 56 56" fill="none"><defs><radialGradient id="g15" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFCA28"/><stop offset="100%" stop-color="#CA8A04"/></radialGradient></defs><circle cx="28" cy="28" r="26" fill="url(#g15)" fill-opacity="0.2" stroke="#EAB308" stroke-width="2"/><path d="M28 14c-7.7 0-14 6.3-14 14s6.3 14 14 14 14-6.3 14-14" stroke="#EAB308" stroke-width="2"/><circle cx="28" cy="28" r="5" fill="rgba(234,179,8,0.25)" stroke="#EAB308" stroke-width="1.5"/></svg></div>
+    <div class="fly-icon fi-16"><svg viewBox="0 0 56 56" fill="none"><defs><radialGradient id="g16" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#7DD3FC"/><stop offset="100%" stop-color="#1E3A8A"/></radialGradient></defs><circle cx="28" cy="28" r="26" fill="url(#g16)" fill-opacity="0.2" stroke="#7DD3FC" stroke-width="2"/><path d="M22 18l6-4 6 4v4l-6 4-6-4v-4z" stroke="#7DD3FC" stroke-width="1.8" fill="rgba(125,211,252,0.12)"/><path d="M16 32l6-4h12l6 4v4H16v-4z" stroke="#7DD3FC" stroke-width="1.8" fill="rgba(125,211,252,0.08)"/></svg></div>
+    <div class="fly-icon fi-17"><svg viewBox="0 0 56 56" fill="none"><defs><radialGradient id="g17" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFF59D"/><stop offset="100%" stop-color="#FF8F00"/></radialGradient></defs><circle cx="28" cy="28" r="26" fill="url(#g17)" fill-opacity="0.18" stroke="#FFCA28" stroke-width="2"/><path d="M28 15v4m0 18v4M15 28h4m18 0h4" stroke="#FFCA28" stroke-width="2" stroke-linecap="round"/><circle cx="28" cy="28" r="5" fill="rgba(255,202,40,0.3)" stroke="#FFCA28" stroke-width="2"/></svg></div>
+    <div class="fly-icon fi-18"><svg viewBox="0 0 56 56" fill="none"><defs><radialGradient id="g18" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#BFDBFE"/><stop offset="100%" stop-color="#1D4ED8"/></radialGradient></defs><circle cx="28" cy="28" r="26" fill="url(#g18)" fill-opacity="0.18" stroke="#93C5FD" stroke-width="2"/><path d="M20 36V28a8 8 0 1116 0v8" stroke="#93C5FD" stroke-width="2" fill="none"/><rect x="15" y="36" width="26" height="6" rx="2" stroke="#93C5FD" stroke-width="2" fill="rgba(147,197,253,0.12)"/></svg></div>
+    <div class="fly-icon fi-19"><svg viewBox="0 0 56 56" fill="none"><defs><radialGradient id="g19" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FEF9C3"/><stop offset="100%" stop-color="#D97706"/></radialGradient></defs><circle cx="28" cy="28" r="26" fill="url(#g19)" fill-opacity="0.2" stroke="#FCD34D" stroke-width="2"/><path d="M16 22h24v16H16z" stroke="#FCD34D" stroke-width="1.8" fill="rgba(252,211,77,0.08)"/><path d="M16 22l12 9 12-9" stroke="#FEF9C3" stroke-width="1.8" fill="none"/></svg></div>
+    <div class="fly-icon fi-20"><svg viewBox="0 0 56 56" fill="none"><defs><radialGradient id="g20" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#E0F2FE"/><stop offset="100%" stop-color="#0284C7"/></radialGradient></defs><circle cx="28" cy="28" r="26" fill="url(#g20)" fill-opacity="0.2" stroke="#38BDF8" stroke-width="2"/><path d="M28 14l5 10h10l-8 6 3 10-10-7-10 7 3-10-8-6h10z" stroke="#38BDF8" stroke-width="1.8" fill="rgba(56,189,248,0.1)"/></svg></div>
+
+    <!-- Asosiy kontent — MARKAZDA -->
+    <div class="hero-main">
+        <div class="hero-content" data-aos="fade-up">
+            <div class="hero-badge">
+                <svg width="14" height="14" viewBox="0 0 20 20"><path d="M10 2l2.4 4.9 5.4.8-3.9 3.8.9 5.3L10 14.2l-4.8 2.6.9-5.3L2.2 7.7l5.4-.8L10 2z" fill="#FFD700"/></svg>
+                Dunyoning eng yaxshi ta'lim muassasasi
+            </div>
+            <h1 class="hero-title">
+                Kelajakni <span class="highlight">Stanford</span> bilan
+                <br><span class="typed-text"></span><span class="cursor-blink">|</span>
+            </h1>
+            <p class="hero-desc">
+                10 yillik tajriba va ilm-fan sohasidagi yutuqlari bilan Stanford School
+                dunyoning barcha burchaklaridan iqtidorli talabalarga eshiklarini ochiq tutadi.
+            </p>
+            <div class="hero-buttons">
+                <a href="#apply" class="btn-primary" onclick="openApplyModal(event)">
+                    <svg width="16" height="16" viewBox="0 0 20 20"><path d="M10 2l2.4 4.9 5.4.8-3.9 3.8.9 5.3L10 14.2l-4.8 2.6.9-5.3L2.2 7.7l5.4-.8L10 2z" fill="currentColor"/></svg>
+                    Ariza topshiring
+                </a>
+                <a href="#about" class="btn-secondary">
+                    <svg width="16" height="16" viewBox="0 0 20 20"><path d="M10 3a7 7 0 100 14A7 7 0 0010 3zm1 7.4V6h-2v5.4l2.6 2.6 1.4-1.4L11 10.4z" fill="currentColor"/></svg>
+                    Ko'proq bilib oling
+                </a>
+            </div>
+        </div>
+
+        <!-- Statistika -->
+        <div class="hero-stats-bar" data-aos="fade-up" data-aos-delay="200">
+            <div class="stat-item" data-count="1200">
+                <div class="stat-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFD700" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87m-4-12a4 4 0 010 7.75"/></svg>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-num"><span class="counter">0</span>+</span>
+                    <span class="stat-label">Talabalar</span>
+                </div>
+            </div>
+            <div class="stat-sep"></div>
+            <div class="stat-item" data-count="83">
+                <div class="stat-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-num"><span class="counter">0</span></span>
+                    <span class="stat-label">Nobel laureatlari</span>
+                </div>
+            </div>
+            <div class="stat-sep"></div>
+            <div class="stat-item" data-count="10">
+                <div class="stat-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFD700" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-num"><span class="counter">0</span> yil</span>
+                    <span class="stat-label">Tajriba</span>
+                </div>
+            </div>
+            <div class="stat-sep"></div>
+            <div class="stat-item" data-count="6">
+                <div class="stat-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-num"><span class="counter">0</span></span>
+                    <span class="stat-label">Yo'nalishlar</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<!-- Scroll indicator -->
+<div class="scroll-indicator"><div class="scroll-dot"></div></div>
+
+<!-- ===== ABOUT ===== -->
+<section class="about" id="about">
+    <div class="container">
+        <div id="siteAnnouncements" style="display:none;margin-bottom:2rem"></div>
+        <div class="section-label" data-aos="fade-up">Biz haqimizda</div>
+        <h2 class="section-title" data-aos="fade-up" data-aos-delay="100">Nima uchun <span class="highlight-dark">Stanford?</span></h2>
+        <div class="about-grid">
+            <div class="about-card" data-aos="fade-up" data-aos-delay="0">
+                <div class="about-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v11m0 0H5a2 2 0 00-2 2v4a2 2 0 002 2h4m0-6h6m0 0h4a2 2 0 002-2v-4a2 2 0 00-2-2h-4m0 6v6a2 2 0 01-2 2H9"/></svg></div>
+                <h3>Ilmiy tadqiqotlar</h3>
+                <p>Har yili 1,5 milliard dollardan ortiq tadqiqot grantlari bilan Stanford ilm-fan sohasida yetakchi o'rinni egallaydi.</p>
+                <div class="card-arrow">→</div>
+            </div>
+            <div class="about-card featured" data-aos="fade-up" data-aos-delay="100">
+                <div class="about-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg></div>
+                <h3>Global hamjamiyat</h3>
+                <p>75 dan ortiq mamlakatdan kelgan talabalar va o'qituvchilar bilan haqiqiy xalqaro ta'lim muhiti.</p>
+                <div class="card-arrow">→</div>
+            </div>
+            <div class="about-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="about-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg></div>
+                <h3>Innovatsiya markazi</h3>
+                <p>Silicon Valley yuragida joylashgan Stanford texnologiya va startap ekotizimining asosiy qismidir.</p>
+                <div class="card-arrow">→</div>
+            </div>
+            <div class="about-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="about-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg></div>
+                <h3>Karyera imkoniyatlari</h3>
+                <p>Bitiruvchilarning 94% ishi yo'nalishi bo'yicha ish topadi. Google, Apple, Tesla — barchasi Stanford mezunlari.</p>
+                <div class="card-arrow">→</div>
+            </div>
+            <div class="about-card" data-aos="fade-up" data-aos-delay="400">
+                <div class="about-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243 4.243 3 3 0 004.243-4.243zm0-5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z"/></svg></div>
+                <h3>Sport va madaniyat</h3>
+                <p>36 ta sport turi va 600 dan ortiq talabalar klublari bilan to'laqonli universitet hayoti.</p>
+                <div class="card-arrow">→</div>
+            </div>
+            <div class="about-card" data-aos="fade-up" data-aos-delay="500">
+                <div class="about-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+                <h3>Moliyaviy yordam</h3>
+                <p>Ehtiyojmand talabalar uchun keng ko'lamli stipendiya va grantlar dasturlari mavjud.</p>
+                <div class="card-arrow">→</div>
+            </div>
+        </div>
+
+        <!-- GRANT BANNER -->
+        <div class="grant-banner" data-aos="fade-up" data-aos-delay="200">
+            <div class="grant-banner-inner">
+                <div class="grant-banner-left">
+                    <div class="grant-banner-icon">🏆</div>
+                    <div>
+                        <h3>Online Quiz orqali Grant yuting!</h3>
+                        <p>10 ta savoldan iborat test (5 Matematika + 5 Ingliz tili). Natijangizga qarab grant beriladi.</p>
+                    </div>
+                </div>
+                <div class="grant-banner-right">
+                    <div class="grant-item gold">
+                        <span class="gi-icon">💛</span>
+                        <div>
+                            <strong>100% Grant</strong>
+                            <span>10 dan 9–10 ta to'g'ri</span>
+                        </div>
+                    </div>
+                    <div class="grant-item silver">
+                        <span class="gi-icon">🥈</span>
+                        <div>
+                            <strong>50% Grant</strong>
+                            <span>10 dan 7–8 ta to'g'ri</span>
+                        </div>
+                    </div>
+                    <div class="grant-item red">
+                        <span class="gi-icon">📚</span>
+                        <div>
+                            <strong>Grant yo'q</strong>
+                            <span>6 va undan kam</span>
+                        </div>
+                    </div>
+                    <a href="quiz.html" class="grant-start-btn">
+                        <svg width="16" height="16" viewBox="0 0 20 20"><path d="M10 2l2.4 4.9 5.4.8-3.9 3.8.9 5.3L10 14.2l-4.8 2.6.9-5.3L2.2 7.7l5.4-.8L10 2z" fill="currentColor"/></svg>
+                        Quizni boshlash
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ===== PROGRAMS ===== -->
+<section class="programs" id="programs">
+    <div class="container">
+        <div class="section-label" data-aos="fade-up">Ta'lim dasturlari</div>
+        <h2 class="section-title" data-aos="fade-up" data-aos-delay="100">Bizning <span class="highlight">Dasturlarimiz</span></h2>
+        <div class="programs-grid">
+            <div class="program-card" data-aos="zoom-in" data-aos-delay="0">
+                <div class="program-num">01</div>
+                <div class="program-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/><path d="M7 8l2 2-2 2m4 0h2"/></svg></div>
+                <h3>Kompyuter fanlari</h3>
+                <p>Sun'iy intellekt, dasturlash va kiberxavfsizlik yo'nalishlari.</p>
+                <div class="program-tags"><span>4 yil</span><span>Bakalavriat</span></div>
+                <a href="#" class="program-link" onclick="openProgramModal(this,event)">Batafsil <svg width="12" height="12" viewBox="0 0 20 20"><path d="M7 5l5 5-5 5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></a>
+            </div>
+            <div class="program-card" data-aos="zoom-in" data-aos-delay="100">
+                <div class="program-num">02</div>
+                <div class="program-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/></svg></div>
+                <h3>Muhandislik</h3>
+                <p>Mexanik, elektr va kimyo muhandisligi yo'nalishlari.</p>
+                <div class="program-tags"><span>4 yil</span><span>Bakalavriat</span></div>
+                <a href="#" class="program-link" onclick="openProgramModal(this,event)">Batafsil <svg width="12" height="12" viewBox="0 0 20 20"><path d="M7 5l5 5-5 5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></a>
+            </div>
+            <div class="program-card" data-aos="zoom-in" data-aos-delay="200">
+                <div class="program-num">03</div>
+                <div class="program-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg></div>
+                <h3>Biznes va Iqtisodiyot</h3>
+                <p>MBA va moliya yo'nalishlari. Global biznes liderlarini tayyorlash.</p>
+                <div class="program-tags"><span>2 yil</span><span>Magistratura</span></div>
+                <a href="#" class="program-link" onclick="openProgramModal(this,event)">Batafsil <svg width="12" height="12" viewBox="0 0 20 20"><path d="M7 5l5 5-5 5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></a>
+            </div>
+            <div class="program-card" data-aos="zoom-in" data-aos-delay="300">
+                <div class="program-num">04</div>
+                <div class="program-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v11m0 0H5a2 2 0 00-2 2v4a2 2 0 002 2h4m0-6h6m0 0h4a2 2 0 002-2v-4a2 2 0 00-2-2h-4m0 6v6a2 2 0 01-2 2H9"/></svg></div>
+                <h3>Tibbiyot</h3>
+                <p>Klinik tibbiyot va tibbiy tadqiqotlar sohasida ilg'or ta'lim.</p>
+                <div class="program-tags"><span>6 yil</span><span>Doktorlik</span></div>
+                <a href="#" class="program-link" onclick="openProgramModal(this,event)">Batafsil <svg width="12" height="12" viewBox="0 0 20 20"><path d="M7 5l5 5-5 5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></a>
+            </div>
+            <div class="program-card" data-aos="zoom-in" data-aos-delay="400">
+                <div class="program-num">05</div>
+                <div class="program-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg></div>
+                <h3>San'at va Dizayn</h3>
+                <p>Raqamli san'at, arxitektura va grafik dizayn yo'nalishlari.</p>
+                <div class="program-tags"><span>4 yil</span><span>Bakalavriat</span></div>
+                <a href="#" class="program-link" onclick="openProgramModal(this,event)">Batafsil <svg width="12" height="12" viewBox="0 0 20 20"><path d="M7 5l5 5-5 5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></a>
+            </div>
+            <div class="program-card" data-aos="zoom-in" data-aos-delay="500">
+                <div class="program-num">06</div>
+                <div class="program-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6l9-4 9 4v6c0 5.25-3.75 10.15-9 11.25C6.75 22.15 3 17.25 3 12V6z"/></svg></div>
+                <h3>Huquq va Siyosatlar</h3>
+                <p>Xalqaro huquq, fuqarolik huquqi va siyosatshunoslik.</p>
+                <div class="program-tags"><span>3 yil</span><span>Magistratura</span></div>
+                <a href="#" class="program-link" onclick="openProgramModal(this,event)">Batafsil <svg width="12" height="12" viewBox="0 0 20 20"><path d="M7 5l5 5-5 5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FACULTY ===== -->
+<section class="faculty" id="faculty">
+    <div class="container">
+        <div class="section-label" data-aos="fade-up">Jamoamiz</div>
+        <h2 class="section-title" data-aos="fade-up" data-aos-delay="100">Bizning <span class="highlight-dark">O'qituvchilarimiz</span></h2>
+        <div class="faculty-grid" id="facultyGrid">
+            <!-- Admin qo'shgan ustozlar bu yerda ko'rsatiladi -->
+            <div class="faculty-card" data-aos="flip-left" data-aos-delay="0">
+                <div class="faculty-avatar">👨‍🏫</div>
+                <h3>Prof. James Anderson</h3>
+                <span class="faculty-role"><svg width="11" height="11" viewBox="0 0 20 20"><rect x="2" y="3" width="16" height="11" rx="2" fill="currentColor"/></svg> Kompyuter fanlari</span>
+                <p>MIT va Harvard da 20 yillik tajriba. AI sohasida 50+ ilmiy maqola.</p>
+                <div class="faculty-social">
+                    <a href="mailto:info@stanford.edu" title="Email"><svg width="13" height="13" viewBox="0 0 20 20"><path d="M2 4h16v2l-8 5-8-5V4zm0 4l8 5 8-5V16H2V8z" fill="currentColor"/></svg></a>
+                    <a href="https://linkedin.com" target="_blank" rel="noopener" title="LinkedIn"><svg width="13" height="13" viewBox="0 0 20 20"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z" fill="currentColor"/><circle cx="4" cy="4" r="2" fill="currentColor"/></svg></a>
+                </div>
+            </div>
+            <div class="faculty-card" data-aos="flip-left" data-aos-delay="100">
+                <div class="faculty-avatar">👩‍🔬</div>
+                <h3>Dr. Sarah Mitchell</h3>
+                <span class="faculty-role"><svg width="11" height="11" viewBox="0 0 20 20"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v11m0 0H5a2 2 0 00-2 2v4a2 2 0 002 2h4m0-6h6" stroke="currentColor" stroke-width="2" fill="none"/></svg> Biotexnologiya</span>
+                <p>Nobel mukofoti nomzodi. 30 yillik tadqiqot tajribasi.</p>
+                <div class="faculty-social">
+                    <a href="mailto:info@stanford.edu" title="Email"><svg width="13" height="13" viewBox="0 0 20 20"><path d="M2 4h16v2l-8 5-8-5V4zm0 4l8 5 8-5V16H2V8z" fill="currentColor"/></svg></a>
+                    <a href="https://linkedin.com" target="_blank" rel="noopener" title="LinkedIn"><svg width="13" height="13" viewBox="0 0 20 20"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z" fill="currentColor"/><circle cx="4" cy="4" r="2" fill="currentColor"/></svg></a>
+                </div>
+            </div>
+            <div class="faculty-card" data-aos="flip-left" data-aos-delay="200">
+                <div class="faculty-avatar">👨‍💼</div>
+                <h3>Prof. Michael Chen</h3>
+                <span class="faculty-role"><svg width="11" height="11" viewBox="0 0 20 20"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2z" fill="currentColor"/></svg> Biznes va Moliya</span>
+                <p>Fortune 500 kompaniyalarida 15 yillik amaliy tajriba.</p>
+                <div class="faculty-social">
+                    <a href="mailto:info@stanford.edu" title="Email"><svg width="13" height="13" viewBox="0 0 20 20"><path d="M2 4h16v2l-8 5-8-5V4zm0 4l8 5 8-5V16H2V8z" fill="currentColor"/></svg></a>
+                    <a href="https://linkedin.com" target="_blank" rel="noopener" title="LinkedIn"><svg width="13" height="13" viewBox="0 0 20 20"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z" fill="currentColor"/><circle cx="4" cy="4" r="2" fill="currentColor"/></svg></a>
+                </div>
+            </div>
+            <div class="faculty-card" data-aos="flip-left" data-aos-delay="300">
+                <div class="faculty-avatar">👩‍🎨</div>
+                <h3>Dr. Emily Rodriguez</h3>
+                <span class="faculty-role"><svg width="11" height="11" viewBox="0 0 20 20"><path d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16" stroke="currentColor" stroke-width="2" fill="none"/></svg> Dizayn va San'at</span>
+                <p>Grammye mukofoti sovrindori. Xalqaro ko'rgazmalar ishtirokchisi.</p>
+                <div class="faculty-social">
+                    <a href="mailto:info@stanford.edu" title="Email"><svg width="13" height="13" viewBox="0 0 20 20"><path d="M2 4h16v2l-8 5-8-5V4zm0 4l8 5 8-5V16H2V8z" fill="currentColor"/></svg></a>
+                    <a href="https://linkedin.com" target="_blank" rel="noopener" title="LinkedIn"><svg width="13" height="13" viewBox="0 0 20 20"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z" fill="currentColor"/><circle cx="4" cy="4" r="2" fill="currentColor"/></svg></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== ECO SCHOOL MODAL ===== -->
+<div class="eco-preview-overlay" id="ecoPreviewOverlay">
+    <div class="eco-preview-modal">
+        <button class="eco-preview-close" id="closeEcoPreview">
+            <svg width="20" height="20" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+        </button>
+        <div class="eco-preview-header">
+            <div class="eco-preview-icon">🌿</div>
+            <h2>Eco School</h2>
+            <p>Yashil kelajak uchun ekologik ta'lim platformasi</p>
+        </div>
+        <div class="eco-preview-features">
+            <div class="eco-preview-feat">
+                <span>🧩</span>
+                <div>
+                    <strong>Online Quiz</strong>
+                    <p>Matematika va Ingliz tili — 1-sinf dan 11-sinfgacha</p>
+                </div>
+            </div>
+            <div class="eco-preview-feat">
+                <span>🎓</span>
+                <div>
+                    <strong>Sinf darajasi</strong>
+                    <p>Har sinf uchun o'ziga mos qiyinlik darajasi</p>
+                </div>
+            </div>
+            <div class="eco-preview-feat">
+                <span>🏆</span>
+                <div>
+                    <strong>Natijalarni saqlash</strong>
+                    <p>Har bir quiz natijasi hisobingizda saqlanadi</p>
+                </div>
+            </div>
+            <div class="eco-preview-feat">
+                <span>🌍</span>
+                <div>
+                    <strong>Ekologik ta'lim</strong>
+                    <p>Tabiat bilan uyg'un zamonaviy o'qish muhiti</p>
+                </div>
+            </div>
+        </div>
+        <div class="eco-preview-btns">
+            <a href="eco.html" target="_blank" class="eco-open-btn">
+                <svg width="18" height="18" viewBox="0 0 20 20"><path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z" fill="currentColor"/><path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z" fill="currentColor"/></svg>
+                Eco School ni ochish
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- ===== CTA ===== -->
+<section class="cta">
+    <div class="cta-bg"><div class="cta-circle c1"></div><div class="cta-circle c2"></div></div>
+    <div class="container">
+        <div class="cta-content" data-aos="zoom-in">
+            <div class="cta-icon">
+                <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#FFD700" stroke-width="1.5"><path d="M12 14l9-5-9-5-9 5 9 5z"/><path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/><path d="M12 14v7"/></svg>
+            </div>
+            <h2>Kelajagingizni Bugun Boshlang</h2>
+            <p>Stanford School yoki Eco School — o'zingizga mos yo'lni tanlang!</p>
+            <div class="cta-buttons">
+                <a href="#apply" class="btn-primary" onclick="openApplyModal(event)">
+                    <svg width="16" height="16" viewBox="0 0 20 20"><path d="M10 2l2.4 4.9 5.4.8-3.9 3.8.9 5.3L10 14.2l-4.8 2.6.9-5.3L2.2 7.7l5.4-.8L10 2z" fill="currentColor"/></svg>
+                    Ariza topshiring
+                </a>
+                <a href="#" class="btn-eco" id="openEcoSchool">
+                    🌿 Eco School
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer" id="contact">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand" data-aos="fade-right">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <svg viewBox="0 0 40 40" fill="none">
+                            <path d="M20 4L36 14V26L20 36L4 26V14L20 4Z" fill="url(#fLG)" stroke="#e6c200" stroke-width="1"/>
+                            <text x="20" y="26" text-anchor="middle" fill="#003366" font-size="16" font-weight="900" font-family="serif">S</text>
+                            <defs><linearGradient id="fLG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFD700"/><stop offset="100%" stop-color="#e6c200"/></linearGradient></defs>
+                        </svg>
+                    </div>
+                    <div class="logo-text"><span class="logo-main">STANFORD</span><span class="logo-sub">SCHOOL</span></div>
+                </div>
+                <p>Dunyo miqyosida tan olingan ta'lim muassasasi. 2014 yildan buyon ilm-fan va innovatsiyalar markazi.</p>
+                <div class="social-links">
+                    <a href="https://facebook.com" target="_blank" rel="noopener" class="social-btn" title="Facebook"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+                    <a href="https://x.com" target="_blank" rel="noopener" class="social-btn" title="X / Twitter"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/></svg></a>
+                    <a href="https://instagram.com" target="_blank" rel="noopener" class="social-btn" title="Instagram"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+                    <a href="https://linkedin.com" target="_blank" rel="noopener" class="social-btn" title="LinkedIn"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+                </div>
+            </div>
+            <div class="footer-col" data-aos="fade-up" data-aos-delay="100">
+                <h4><svg width="13" height="13" viewBox="0 0 20 20"><path d="M10 2L3 7v11h5v-4h4v4h5V7L10 2z" fill="currentColor"/></svg> Tezkor havolalar</h4>
+                <ul>
+                    <li><a href="#home">→ Bosh sahifa</a></li>
+                    <li><a href="#about">→ Biz haqimizda</a></li>
+                    <li><a href="#programs">→ Dasturlar</a></li>
+                    <li><a href="#apply" onclick="openApplyModal(event)">→ Ariza topshirish</a></li>
+                </ul>
+            </div>
+            <div class="footer-col" data-aos="fade-up" data-aos-delay="200">
+                <h4><svg width="13" height="13" viewBox="0 0 20 20"><path d="M2 4h16v2l-8 5-8-5V4zm0 4l8 5 8-5V16H2V8z" fill="currentColor"/></svg> Aloqa</h4>
+                <ul>
+                    <li><svg width="11" height="11" viewBox="0 0 20 20"><path d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9z" fill="currentColor"/></svg> Stanford, California, USA</li>
+                    <li><svg width="11" height="11" viewBox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" fill="currentColor"/></svg> +1 (650) 723-2300</li>
+                    <li><svg width="11" height="11" viewBox="0 0 20 20"><path d="M2 4h16v2l-8 5-8-5V4zm0 4l8 5 8-5V16H2V8z" fill="currentColor"/></svg> info@stanford.edu</li>
+                    <li><svg width="11" height="11" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="2" fill="none"/></svg> www.stanford.edu</li>
+                </ul>
+            </div>
+            <div class="footer-col" data-aos="fade-up" data-aos-delay="300">
+                <h4><svg width="13" height="13" viewBox="0 0 20 20"><path d="M10 2a6 6 0 00-6 6v3.586l-.707.707A1 1 0 004 14h12a1 1 0 00.707-1.707L16 11.586V8a6 6 0 00-6-6zm0 16a2 2 0 002-2H8a2 2 0 002 2z" fill="currentColor"/></svg> Yangiliklar</h4>
+                <p>Yangiliklarimizan xabardor bo'ling</p>
+                <div class="newsletter">
+                    <input type="email" id="newsletterEmail" placeholder="Email manzilingiz">
+                    <button type="button" id="newsletterBtn" onclick="subscribeNewsletter()"><svg width="15" height="15" viewBox="0 0 20 20"><path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z" fill="currentColor"/></svg></button>
+                </div>
+                <div id="newsletterMsg" style="font-size:.75rem;margin-top:.45rem;min-height:1rem"></div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 Stanford School. Barcha huquqlar himoyalangan.</p>
+            <div class="footer-bottom-links">
+                <a href="#" onclick="openInfoModal('privacy',event)">Maxfiylik siyosati</a>
+                <a href="#" onclick="openInfoModal('terms',event)">Foydalanish shartlari</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- ===== ARIZA TOPSHIRISH MODAL ===== -->
+<div class="modal-overlay" id="applyModal">
+    <div class="modal-box">
+        <button class="modal-close" onclick="closeModal('applyModal')">
+            <svg width="18" height="18" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+        </button>
+        <div class="modal-logo" style="font-size:1.6rem">📝</div>
+        <h2 class="modal-title">Ariza topshirish</h2>
+        <p class="modal-subtitle">Ma'lumotlaringizni qoldiring — tez orada bog'lanamiz</p>
+        <form class="modal-form" id="applyForm" onsubmit="handleApplySubmit(event)">
+            <div class="form-group">
+                <label>Ism va familiya</label>
+                <div class="input-wrap">
+                    <input type="text" id="apName" placeholder="Masalan: Ali Valiyev" required/>
+                </div>
+            </div>
+            <div class="form-row-2">
+                <div class="form-group">
+                    <label>Telefon yoki Email</label>
+                    <div class="input-wrap">
+                        <input type="text" id="apContact" placeholder="+998 90 123 45 67" required/>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Sinf</label>
+                    <div class="input-wrap">
+                        <select id="apGrade" required style="width:100%;padding:0.8rem 1rem;border-radius:10px;border:1.5px solid #e2e8f0;font-family:inherit;font-size:.9rem;background:#fff;color:#1e293b">
+                            <option value="">Tanlang</option>
+                            <option value="1">1-sinf</option><option value="2">2-sinf</option><option value="3">3-sinf</option>
+                            <option value="4">4-sinf</option><option value="5">5-sinf</option><option value="6">6-sinf</option>
+                            <option value="7">7-sinf</option><option value="8">8-sinf</option><option value="9">9-sinf</option>
+                            <option value="10">10-sinf</option><option value="11">11-sinf</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Maktab yo'nalishi</label>
+                <div class="input-wrap">
+                    <select id="apTrack" style="width:100%;padding:0.8rem 1rem;border-radius:10px;border:1.5px solid #e2e8f0;font-family:inherit;font-size:.9rem;background:#fff;color:#1e293b">
+                        <option value="Stanford School">Stanford School</option>
+                        <option value="Eco School">Eco School</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Qo'shimcha izoh (ixtiyoriy)</label>
+                <div class="input-wrap">
+                    <input type="text" id="apNote" placeholder="Savollaringiz bo'lsa yozing..."/>
+                </div>
+            </div>
+            <span class="field-error" id="apErr"></span>
+            <button type="submit" class="modal-btn" id="applyBtn">
+                <span class="btn-text">Arizani yuborish →</span>
+            </button>
+            <div class="modal-success" id="applySuccess" style="display:none">
+                ✅ Arizangiz qabul qilindi! Admin paneliga yuborildi.
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- ===== MA'LUMOT MODALI ===== -->
+<div class="modal-overlay" id="infoModal">
+    <div class="modal-box" style="max-width:460px">
+        <button class="modal-close" onclick="closeModal('infoModal')">
+            <svg width="18" height="18" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+        </button>
+        <div class="modal-logo" id="infoModalIcon" style="font-size:1.7rem">ℹ️</div>
+        <h2 class="modal-title" id="infoModalTitle">Ma'lumot</h2>
+        <p class="modal-subtitle" id="infoModalBody" style="line-height:1.7;margin-top:.6rem"></p>
+        <button type="button" class="modal-btn" style="margin-top:1.2rem" onclick="closeModal('infoModal')">Yopish</button>
+    </div>
+</div>
+
+<button class="back-to-top" id="backToTop">
+    <svg width="18" height="18" viewBox="0 0 20 20"><path d="M10 3l7 7h-4v7H7v-7H3l7-7z" fill="currentColor"/></svg>
+</button>
+
+<script src="main.js"></script>
+<script>
+// ===== MODAL UTILS =====
+function openModal(id){
+    document.getElementById(id).classList.add('active');
+    document.body.style.overflow='hidden';
+}
+function closeModal(id){
+    document.getElementById(id).classList.remove('active');
+    document.body.style.overflow='';
+}
+function switchModal(from,to){
+    closeModal(from+'Modal');
+    setTimeout(function(){ openModal(to+'Modal'); },300);
+}
+function togglePass(id, btn){
+    var i = document.getElementById(id);
+    i.type = i.type === 'password' ? 'text' : 'password';
+    btn.style.opacity = i.type === 'text' ? '1' : '0.6';
+}
+
+// Modal triggers
+document.getElementById('openSignin').addEventListener('click',function(e){ e.preventDefault(); openModal('signinModal'); });
+document.getElementById('openSignup').addEventListener('click',function(e){ e.preventDefault(); openModal('signupModal'); });
+document.getElementById('closeSignin').addEventListener('click',function(){ closeModal('signinModal'); });
+document.getElementById('closeSignup').addEventListener('click',function(){ closeModal('signupModal'); });
+document.querySelectorAll('.modal-overlay').forEach(function(el){
+    el.addEventListener('click',function(e){ if(e.target===el) closeModal(el.id); });
+});
+
+// ===== FIELD ERROR HELPERS =====
+function showErr(id, msg){
+    var el = document.getElementById(id);
+    if(el){ el.textContent = msg; el.style.display = msg ? 'flex' : 'none'; }
+}
+function clearErr(id){ showErr(id, ''); }
+
+// Input live validation — border color
+function setValid(input, valid){
+    input.style.borderColor = valid ? '#22c55e' : '#ef4444';
+}
+
+// ===== SESSION HELPERS =====
+function getUsers()  { try{return JSON.parse(localStorage.getItem('sUsers')||'[]')}catch(e){return[]} }
+function saveUsers(u){ localStorage.setItem('sUsers', JSON.stringify(u)); }
+function getCurrentUser(){ try{return JSON.parse(localStorage.getItem('sCur')||'null')}catch(e){return null} }
+function setCurrentUser(u){ localStorage.setItem('sCur', JSON.stringify(u)); }
+function clearCurrentUser(){ localStorage.removeItem('sCur'); }
+
+// Admin credentials (must match admin.html)
+var ADMIN_LOGIN = 'admin';
+var ADMIN_PASS  = 'stanford2024';
+
+// ===== NAV AUTH UI UPDATE =====
+function updateNavAuth(){
+    var cur = getCurrentUser();
+    var guestBtns   = document.getElementById('guestBtns');
+    var userProfile = document.getElementById('userProfile');
+    var navUserName = document.getElementById('navUserName');
+    var navAvatar   = document.getElementById('navUserAvatar');
+    var adminLink   = document.getElementById('adminPanelLink');
+    if(!guestBtns || !userProfile) return;
+    if(cur){
+        guestBtns.style.display   = 'none';
+        userProfile.style.display = 'flex';
+        var displayName = cur.name ? (cur.name + ' ' + (cur.surname||'')) : (cur.username||cur.login||'User');
+        navUserName.textContent   = displayName.trim();
+        navAvatar.textContent     = displayName.trim().charAt(0).toUpperCase();
+        if(adminLink){
+            adminLink.style.display = cur.isAdmin ? 'inline-flex' : 'none';
+        }
+    } else {
+        guestBtns.style.display   = 'flex';
+        userProfile.style.display = 'none';
+    }
+}
+
+// ===== LOGOUT =====
+function logoutUser(){
+    clearCurrentUser();
+    updateNavAuth();
+}
+
+// ===== SIGN IN HANDLER =====
+function handleSignin(e){
+    e.preventDefault();
+    var username = document.getElementById('siUsername').value.trim();
+    var pass     = document.getElementById('siPass').value;
+    var ok = true;
+
+    clearErr('siUsernameErr'); clearErr('siPassErr');
+
+    if(username.length < 3){
+        showErr('siUsernameErr', '⚠ Foydalanuvchi nomi kamida 3 ta belgi bo\'lishi kerak');
+        setValid(document.getElementById('siUsername'), false);
+        ok = false;
+    } else {
+        setValid(document.getElementById('siUsername'), true);
+    }
+
+    if(pass.length < 6){
+        showErr('siPassErr', '⚠ Parol kamida 6 ta belgi bo\'lishi kerak');
+        setValid(document.getElementById('siPass'), false);
+        ok = false;
+    } else {
+        setValid(document.getElementById('siPass'), true);
+    }
+
+    if(!ok) return;
+
+    // Show loader
+    var btn = document.getElementById('signinBtn');
+    btn.querySelector('.btn-text').style.display = 'none';
+    btn.querySelector('.btn-loader').style.display = 'inline-flex';
+    btn.disabled = true;
+
+    setTimeout(function(){
+        var finishSignin = function(isAdminOk){
+            btn.querySelector('.btn-loader').style.display = 'none';
+            if(isAdminOk){
+                setCurrentUser({ username: 'admin', name: 'Admin', surname: '', isAdmin: true });
+                document.getElementById('signinSuccess').style.display = 'flex';
+                btn.style.display = 'none';
+                setTimeout(function(){
+                    window.location.href = 'admin.html';
+                }, 1200);
+                return;
+            }
+
+            // Check registered users
+            var users = getUsers();
+            var found = null;
+            for(var i=0; i<users.length; i++){
+                if((users[i].username === username || users[i].email === username) && users[i].password === pass){
+                    found = users[i];
+                    break;
+                }
+            }
+
+            if(found){
+                setCurrentUser(found);
+                document.getElementById('signinSuccess').style.display = 'flex';
+                btn.style.display = 'none';
+                setTimeout(function(){
+                    closeModal('signinModal');
+                    btn.querySelector('.btn-text').style.display = 'inline';
+                    btn.querySelector('.btn-loader').style.display = 'none';
+                    document.getElementById('signinSuccess').style.display = 'none';
+                    btn.style.display = '';
+                    btn.disabled = false;
+                    document.getElementById('signinForm').reset();
+                    updateNavAuth();
+                }, 1800);
+            } else {
+                btn.querySelector('.btn-text').style.display = 'inline';
+                btn.disabled = false;
+                showErr('siPassErr', '⚠ Login yoki parol noto\'g\'ri!');
+                setValid(document.getElementById('siPass'), false);
+            }
+        };
+
+        if(window.location && window.location.protocol !== 'file:'){
+            fetch('/api/admin-login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ login: username, password: pass })
+            })
+            .then(function(r){ return r.ok; })
+            .catch(function(){ return false; })
+            .then(finishSignin);
+        } else {
+            finishSignin(username === ADMIN_LOGIN && pass === ADMIN_PASS);
+        }
+    }, 600);
+}
+
+
+// ===== SIGN UP — STEP NAVIGATION =====
+var currentStep = 1;
+
+function goToStep(n){
+    if(n === 2 && !validateStep1()) return;
+    if(n === 3 && !validateStep2()) return;
+
+    // Update pages
+    for(var i=1;i<=3;i++){
+        var page = document.getElementById('regPage'+i);
+        if(page) page.style.display = (i===n) ? 'block' : 'none';
+    }
+    // Update step indicators
+    for(var j=1;j<=3;j++){
+        var ind = document.getElementById('step'+j+'-ind');
+        if(ind){
+            ind.classList.toggle('active', j===n);
+            ind.classList.toggle('done',  j<n);
+        }
+    }
+    currentStep = n;
+
+    // Fill summary on step 3
+    if(n===3) fillSummary();
+}
+
+function validateStep1(){
+    var fn = document.getElementById('suFirstName').value.trim();
+    var ln = document.getElementById('suLastName').value.trim();
+    var em = document.getElementById('suEmail').value.trim();
+    var ok = true;
+
+    clearErr('suFirstNameErr'); clearErr('suLastNameErr'); clearErr('suEmailErr');
+
+    if(fn.length < 2){
+        showErr('suFirstNameErr','⚠ Ism kamida 2 ta harf bo\'lishi kerak');
+        setValid(document.getElementById('suFirstName'),false); ok=false;
+    } else { setValid(document.getElementById('suFirstName'),true); }
+
+    if(ln.length < 2){
+        showErr('suLastNameErr','⚠ Familiya kamida 2 ta harf bo\'lishi kerak');
+        setValid(document.getElementById('suLastName'),false); ok=false;
+    } else { setValid(document.getElementById('suLastName'),true); }
+
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){
+        showErr('suEmailErr','⚠ Email manzil to\'g\'ri emas');
+        setValid(document.getElementById('suEmail'),false); ok=false;
+    } else { setValid(document.getElementById('suEmail'),true); }
+
+    return ok;
+}
+
+function validateStep2(){
+    var un  = document.getElementById('suUsername').value.trim();
+    var dir = document.getElementById('suDirection').value;
+    var pw  = document.getElementById('suPass').value;
+    var pwc = document.getElementById('suPassConfirm').value;
+    var ok  = true;
+
+    clearErr('suUsernameErr'); clearErr('suDirectionErr');
+    clearErr('suPassErr'); clearErr('suPassConfirmErr');
+
+    if(!/^[a-zA-Z0-9_]{3,20}$/.test(un)){
+        showErr('suUsernameErr','⚠ Faqat lotin harflari, raqam va _ (3–20 ta belgi)');
+        setValid(document.getElementById('suUsername'),false); ok=false;
+    } else { setValid(document.getElementById('suUsername'),true); }
+
+    if(!dir){
+        showErr('suDirectionErr','⚠ Yo\'nalishni tanlang');
+        setValid(document.getElementById('suDirection'),false); ok=false;
+    } else { setValid(document.getElementById('suDirection'),true); }
+
+    var strength = getPassStrength(pw);
+    if(pw.length < 8){
+        showErr('suPassErr','⚠ Parol kamida 8 ta belgi bo\'lishi kerak');
+        setValid(document.getElementById('suPass'),false); ok=false;
+    } else { setValid(document.getElementById('suPass'),true); }
+
+    if(pw !== pwc){
+        showErr('suPassConfirmErr','⚠ Parollar mos kelmadi');
+        setValid(document.getElementById('suPassConfirm'),false); ok=false;
+    } else if(pwc.length > 0) { setValid(document.getElementById('suPassConfirm'),true); }
+
+    return ok;
+}
+
+// ===== PASSWORD STRENGTH =====
+function getPassStrength(v){
+    var s=0;
+    if(v.length>=8)s++;
+    if(/[A-Z]/.test(v))s++;
+    if(/[0-9]/.test(v))s++;
+    if(/[^A-Za-z0-9]/.test(v))s++;
+    return s;
+}
+
+function checkPassStrength(v){
+    var s = getPassStrength(v);
+    var f = document.getElementById('strengthFill');
+    var t = document.getElementById('strengthText');
+    if(f && t){
+        f.style.width = (s*25)+'%';
+        f.style.background = ['#ef4444','#f97316','#eab308','#22c55e'][s-1]||'#e5e7eb';
+        t.textContent = ['Kuchsiz',"O'rtacha",'Yaxshi',"A'lo"][s-1]||'Parol kuchliligi';
+        t.style.color  = ['#ef4444','#f97316','#eab308','#22c55e'][s-1]||'#6b7280';
+    }
+    // Update rule icons
+    updateRule('rule-len',  v.length >= 8);
+    updateRule('rule-upper', /[A-Z]/.test(v));
+    updateRule('rule-num',   /[0-9]/.test(v));
+    updateRule('rule-sym',   /[^A-Za-z0-9]/.test(v));
+}
+
+function updateRule(id, passed){
+    var el = document.getElementById(id);
+    if(!el) return;
+    var svg = el.querySelector('svg');
+    if(passed){
+        el.style.color = '#22c55e';
+        if(svg) svg.innerHTML = '<path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293l-4 4a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L9 10.586l3.293-3.293a1 1 0 011.414 1.414z" fill="#22c55e"/>';
+    } else {
+        el.style.color = '#9ca3af';
+        if(svg) svg.innerHTML = '<circle cx="10" cy="10" r="8" fill="currentColor" opacity="0.3"/>';
+    }
+}
+
+// ===== USERNAME REALTIME CHECK =====
+function checkUsername(input){
+    var v = input.value.trim();
+    var status = document.getElementById('usernameStatus');
+    if(!status) return;
+    if(v.length < 3){ status.textContent=''; return; }
+    if(!/^[a-zA-Z0-9_]+$/.test(v)){
+        status.textContent='✗'; status.style.color='#ef4444';
+    } else {
+        status.textContent='✓'; status.style.color='#22c55e';
+    }
+}
+
+// ===== FILL SUMMARY =====
+function fillSummary(){
+    var fn  = document.getElementById('suFirstName').value.trim();
+    var ln  = document.getElementById('suLastName').value.trim();
+    var un  = document.getElementById('suUsername').value.trim();
+    var em  = document.getElementById('suEmail').value.trim();
+    var dir = document.getElementById('suDirection');
+    var dirText = dir && dir.selectedIndex > 0 ? dir.options[dir.selectedIndex].text : '—';
+
+    var el = function(id){ return document.getElementById(id); };
+    if(el('sumName'))      el('sumName').textContent      = fn + ' ' + ln;
+    if(el('sumUsername'))  el('sumUsername').textContent  = '@' + (un||'—');
+    if(el('sumEmail'))     el('sumEmail').textContent     = em||'—';
+    if(el('sumDirection')) el('sumDirection').textContent = dirText;
+}
+
+// ===== SIGN UP SUBMIT =====
+function handleSignup(e){
+    e.preventDefault();
+    var terms = document.getElementById('suTerms');
+    clearErr('suTermsErr');
+    if(!terms || !terms.checked){
+        showErr('suTermsErr','⚠ Shartlarga rozilik bildirish majburiy');
+        return;
+    }
+    var btn = document.getElementById('signupBtn');
+    btn.querySelector('.btn-text').style.display = 'none';
+    btn.querySelector('.btn-loader').style.display = 'inline-flex';
+    btn.disabled = true;
+
+    setTimeout(function(){
+        // Collect user data
+        var firstName = document.getElementById('suFirstName').value.trim();
+        var lastName  = document.getElementById('suLastName').value.trim();
+        var email     = document.getElementById('suEmail').value.trim();
+        var phone     = document.getElementById('suPhone') ? document.getElementById('suPhone').value.trim() : '';
+        var birthdate = document.getElementById('suBirthdate') ? document.getElementById('suBirthdate').value : '';
+        var username  = document.getElementById('suUsername').value.trim();
+        var direction = document.getElementById('suDirection');
+        var dirText   = direction && direction.selectedIndex > 0 ? direction.options[direction.selectedIndex].text : '';
+        var password  = document.getElementById('suPass').value;
+
+        var newUser = {
+            id:        Date.now(),
+            name:      firstName,
+            surname:   lastName,
+            email:     email,
+            phone:     phone,
+            birthdate: birthdate,
+            username:  username,
+            direction: dirText,
+            password:  password,
+            grade:     parseInt(document.getElementById('suGrade') && document.getElementById('suGrade').value ? document.getElementById('suGrade').value : 1),  // from grade selector
+            regDate:   new Date().toLocaleDateString('uz-UZ'),
+            regTime:   new Date().toLocaleTimeString('uz-UZ')
+        };
+
+        // Save to localStorage
+        var users = getUsers();
+        users.push(newUser);
+        saveUsers(users);
+
+        // Auto-login
+        setCurrentUser(newUser);
+
+        btn.querySelector('.btn-loader').style.display = 'none';
+        document.getElementById('signupSuccess').style.display = 'flex';
+        btn.style.display = 'none';
+        setTimeout(function(){
+            closeModal('signupModal');
+            // Reset form & steps
+            document.getElementById('signupForm').reset();
+            goToStepSilent(1);
+            btn.querySelector('.btn-text').style.display = 'inline';
+            document.getElementById('signupSuccess').style.display = 'none';
+            btn.style.display = '';
+            btn.disabled = false;
+            updateNavAuth();
+        }, 2500);
+    }, 2000);
+}
+
+
+function goToStepSilent(n){
+    for(var i=1;i<=3;i++){
+        var p = document.getElementById('regPage'+i);
+        if(p) p.style.display = (i===n)?'block':'none';
+    }
+    for(var j=1;j<=3;j++){
+        var ind=document.getElementById('step'+j+'-ind');
+        if(ind){ ind.classList.toggle('active',j===n); ind.classList.remove('done'); }
+    }
+    currentStep=n;
+}
+
+// ===== FLOATING ICONS PARALLAX =====
+var flyIcons = document.querySelectorAll('.fly-icon');
+document.addEventListener('mousemove',function(e){
+    var cx=window.innerWidth/2, cy=window.innerHeight/2;
+    var dx=(e.clientX-cx)/cx, dy=(e.clientY-cy)/cy;
+    flyIcons.forEach(function(ic,i){ var d=(i%3+1)*9; ic.style.transform='translate('+(dx*d)+'px,'+(dy*d)+'px)'; });
+});
+
+// ===== ECO SCHOOL PREVIEW MODAL =====
+function openEcoPreview(){ document.getElementById('ecoPreviewOverlay').classList.add('active'); document.body.style.overflow='hidden'; }
+function closeEcoPreview(){ document.getElementById('ecoPreviewOverlay').classList.remove('active'); document.body.style.overflow=''; }
+
+document.getElementById('openEcoSchool').addEventListener('click', function(e){ e.preventDefault(); openEcoPreview(); });
+if(document.getElementById('navEcoLink')){ document.getElementById('navEcoLink').addEventListener('click', function(e){ e.preventDefault(); openEcoPreview(); }); }
+document.getElementById('closeEcoPreview').addEventListener('click', closeEcoPreview);
+document.getElementById('ecoPreviewOverlay').addEventListener('click',function(e){ if(e.target===this) closeEcoPreview(); });
+
+// ===== RESTORE SESSION ON LOAD =====
+updateNavAuth();
+
+// ===== ADMIN QO'SHGAN USTOZLARNI KO'RSATISH =====
+
+// Standart kartalar (admin hech kim qo'shmasa shu chiqadi)
+var DEFAULT_TEACHERS_HTML = document.getElementById('facultyGrid') ? document.getElementById('facultyGrid').innerHTML : '';
+var _lastFacultySnapshot = null;
+
+function escFacHtml(s){
+    return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
+function getFacultySnapshot(){
+    try {
+        return (localStorage.getItem('siteTeachers') || '') + '||' + (localStorage.getItem('admStaff') || '');
+    } catch(e){
+        return '';
+    }
+}
+
+function loadFacultyFromAdmin(force){
+    var grid = document.getElementById('facultyGrid');
+    if(!grid) return;
+
+    var snap = getFacultySnapshot();
+    if(!force && _lastFacultySnapshot !== null && snap === _lastFacultySnapshot) return;
+    _lastFacultySnapshot = snap;
+
+    var siteList = [];
+    var staffList = [];
+    try { siteList = JSON.parse(localStorage.getItem('siteTeachers') || '[]'); } catch(e){ siteList = []; }
+    try { staffList = JSON.parse(localStorage.getItem('admStaff') || '[]'); } catch(e){ staffList = []; }
+    if(!Array.isArray(siteList)) siteList = [];
+    if(!Array.isArray(staffList)) staffList = [];
+
+    var seen = {};
+    var teachers = [];
+
+    siteList.forEach(function(t){
+        if(!t) return;
+        var key = ((t.name || '') + ' ' + (t.surname || '')).trim().toLowerCase();
+        if(key) seen[key] = true;
+        teachers.push(t);
+    });
+
+    staffList.forEach(function(s){
+        if(!s || s.role !== 'teacher') return;
+        var key = ((s.name || '') + ' ' + (s.surname || '')).trim().toLowerCase();
+        if(key && seen[key]) return;
+        if(key) seen[key] = true;
+        teachers.push({
+            name: s.name || '',
+            surname: s.surname || '',
+            role: s.subject || 'Ustoz',
+            bio: s.bio || '',
+            photo: s.photo || '',
+            email: s.email || ''
+        });
+    });
+
+    // Hech kim yo'q — standart kartalar
+    if(!teachers.length){
+        grid.innerHTML = DEFAULT_TEACHERS_HTML;
+        if(typeof checkAOS === 'function'){ checkAOS(); setTimeout(checkAOS, 50); }
+        return;
+    }
+
+    grid.innerHTML = teachers.map(function(t, i){
+        var full = ((t.name || '') + ' ' + (t.surname || '')).trim() || 'Ustoz';
+        var role = t.role || "O'qituvchi";
+        var bio  = t.bio  || (role + " fanidan tajribali o'qituvchi.");
+        var safePhoto = (typeof t.photo === 'string' && /^(data:image\/|https?:\/\/)/i.test(t.photo)) ? t.photo : '';
+        var av = safePhoto
+            ? '<div class="faculty-avatar"><img src="' + escFacHtml(safePhoto) + '" alt="' + escFacHtml(full) + '" style="width:100%;height:100%;object-fit:cover;display:block"></div>'
+            : '<div class="faculty-avatar">👨‍🏫</div>';
+        return '<div class="faculty-card" data-aos="flip-left" data-aos-delay="' + (i * 100) + '">' +
+            av +
+            '<h3>' + escFacHtml(full) + '</h3>' +
+            '<span class="faculty-role"><svg width="11" height="11" viewBox="0 0 20 20"><rect x="2" y="3" width="16" height="11" rx="2" fill="currentColor"/></svg> ' + escFacHtml(role) + '</span>' +
+            '<p>' + escFacHtml(bio) + '</p>' +
+            '<div class="faculty-social">' +
+            (t.email ? '<a href="mailto:' + escFacHtml(t.email) + '" title="Email"><svg width="13" height="13" viewBox="0 0 20 20"><path d="M2 4h16v2l-8 5-8-5V4zm0 4l8 5 8-5V16H2V8z" fill="currentColor"/></svg></a>' : '') +
+            '</div>' +
+        '</div>';
+    }).join('');
+
+    if(typeof checkAOS === 'function'){ checkAOS(); setTimeout(checkAOS, 50); }
+}
+
+// Sahifa yuklanishi bilan chaqir
+loadFacultyFromAdmin(true);
+
+// Boshqa tabdan (admin.html) o'zgartirish bo'lsa yoki tabga qaytilganda yangilansin
+window.addEventListener('storage', function(e){
+    if(e.key === 'siteTeachers' || e.key === 'admStaff' || e.key === 'teachersUpdated'){
+        loadFacultyFromAdmin(true);
+    }
+    if(e.key === 'sCZ' || e.key === 'admAnn' || e.key === 'siteUpdated'){
+        applySiteCustomize(true);
+        loadAnnouncementsFromAdmin(true);
+    }
+});
+window.addEventListener('focus', function(){
+    loadFacultyFromAdmin(false);
+    applySiteCustomize(false);
+    loadAnnouncementsFromAdmin(false);
+});
+window.addEventListener('pageshow', function(){
+    loadFacultyFromAdmin(false);
+    applySiteCustomize(false);
+    loadAnnouncementsFromAdmin(false);
+});
+document.addEventListener('visibilitychange', function(){
+    if(!document.hidden){
+        loadFacultyFromAdmin(false);
+        applySiteCustomize(false);
+        loadAnnouncementsFromAdmin(false);
+    }
+});
+
+// Scroll qilinganda ham o'zgarish bo'lgan-bo'lmaganini tekshir
+var _facLastCheck = 0;
+window.addEventListener('scroll', function(){
+    var now = Date.now();
+    if(now - _facLastCheck < 1500) return;
+    _facLastCheck = now;
+    loadFacultyFromAdmin(false);
+    applySiteCustomize(false);
+    loadAnnouncementsFromAdmin(false);
+});
+
+// ===== ARIZA TOPSHIRISH, NEWSLETTER VA MA'LUMOT MODALLARI =====
+function openApplyModal(e){
+    if(e) e.preventDefault();
+    var form = document.getElementById('applyForm');
+    if(form) form.reset();
+    showErr('apErr', '');
+    var suc = document.getElementById('applySuccess');
+    var btn = document.getElementById('applyBtn');
+    if(suc) suc.style.display = 'none';
+    if(btn) btn.style.display = '';
+    var cur = getCurrentUser();
+    if(cur && cur.name){
+        var nm = document.getElementById('apName');
+        var ct = document.getElementById('apContact');
+        var gr = document.getElementById('apGrade');
+        if(nm) nm.value = ((cur.name || '') + ' ' + (cur.surname || '')).trim();
+        if(ct && (cur.phone || cur.email)) ct.value = cur.phone || cur.email;
+        if(gr && cur.grade) gr.value = String(cur.grade);
+    }
+    openModal('applyModal');
+}
+
+function handleApplySubmit(e){
+    e.preventDefault();
+    var name = document.getElementById('apName').value.trim();
+    var contact = document.getElementById('apContact').value.trim();
+    var grade = document.getElementById('apGrade').value;
+    var track = document.getElementById('apTrack').value;
+    var note = document.getElementById('apNote').value.trim();
+    showErr('apErr', '');
+    if(name.length < 2 || contact.length < 4 || !grade){
+        showErr('apErr', '⚠ Ism, aloqa ma\'lumoti va sinfni to\'ldiring!');
+        return;
+    }
+    try {
+        var apps = JSON.parse(localStorage.getItem('admApps') || '[]');
+        apps.unshift({
+            id: Date.now(), name: name, contact: contact, grade: grade,
+            track: track, note: note, date: new Date().toLocaleDateString('uz-UZ')
+        });
+        localStorage.setItem('admApps', JSON.stringify(apps));
+
+        var notifs = JSON.parse(localStorage.getItem('admN') || '[]');
+        notifs.unshift({
+            id: Date.now() + Math.random(),
+            type: 'app',
+            title: 'Yangi ariza: ' + name + ' (' + grade + '-sinf)',
+            body: track + ' • ' + contact + (note ? ' • ' + note : ''),
+            time: new Date().toLocaleTimeString('uz-UZ'),
+            read: false
+        });
+        localStorage.setItem('admN', JSON.stringify(notifs.slice(0, 200)));
+    } catch(err){}
+    document.getElementById('applySuccess').style.display = 'flex';
+    document.getElementById('applyBtn').style.display = 'none';
+    setTimeout(function(){ closeModal('applyModal'); }, 1800);
+}
+
+function openProgramModal(el, e){
+    if(e) e.preventDefault();
+    var card = el && el.closest ? el.closest('.program-card') : null;
+    var titleEl = card ? card.querySelector('h3') : null;
+    var descEl = card ? card.querySelector('p') : null;
+    document.getElementById('infoModalIcon').textContent = '📚';
+    document.getElementById('infoModalTitle').textContent = titleEl ? titleEl.textContent : 'Dastur';
+    document.getElementById('infoModalBody').textContent = (descEl ? descEl.textContent + ' ' : '') + "Ushbu yo'nalish bo'yicha ariza topshirish uchun \"Ariza topshiring\" tugmasidan foydalanishingiz mumkin.";
+    openModal('infoModal');
+}
+
+function openInfoModal(kind, e){
+    if(e) e.preventDefault();
+    var icon = document.getElementById('infoModalIcon');
+    var title = document.getElementById('infoModalTitle');
+    var body = document.getElementById('infoModalBody');
+    if(kind === 'forgot'){
+        icon.textContent = '🔑';
+        title.textContent = 'Parolni tiklash';
+        body.textContent = "Parolingizni unutgan bo'lsangiz, maktab ma'muriyati bilan bog'laning (+1 (650) 723-2300 yoki info@stanford.edu) — admin panel orqali hisobingiz tekshirib beriladi.";
+    } else if(kind === 'privacy'){
+        icon.textContent = '🔒';
+        title.textContent = 'Maxfiylik siyosati';
+        body.textContent = "Ro'yxatdan o'tish va test natijalari faqat o'quv jarayoni hamda grant natijalarini hisoblash uchun brauzer xotirasida saqlanadi va uchinchi shaxslarga berilmaydi.";
+    } else {
+        icon.textContent = '📄';
+        title.textContent = 'Foydalanish shartlari';
+        body.textContent = "Platformadagi online quiz va materiallar Stanford School hamda Eco School o'quvchilari va abituriyentlari uchun mo'ljallangan.";
+    }
+    openModal('infoModal');
+}
+
+function subscribeNewsletter(){
+    var inp = document.getElementById('newsletterEmail');
+    var msg = document.getElementById('newsletterMsg');
+    if(!inp || !msg) return;
+    var em = inp.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){
+        msg.style.color = '#f87171';
+        msg.textContent = '⚠ To\'g\'ri email manzil kiriting';
+        return;
+    }
+    try {
+        var list = JSON.parse(localStorage.getItem('sNewsletter') || '[]');
+        if(list.indexOf(em) === -1) list.push(em);
+        localStorage.setItem('sNewsletter', JSON.stringify(list));
+    } catch(e){}
+    inp.value = '';
+    msg.style.color = '#4ade80';
+    msg.textContent = '✅ Yangiliklarga muvaffaqiyatli obuna bo\'ldingiz!';
+}
+
+// ===== ADMIN SOZLASH (sCZ) VA E'LONLAR (admAnn) =====
+var _lastCZSnapshot = null;
+function applySiteCustomize(force){
+    var raw = '';
+    try { raw = localStorage.getItem('sCZ') || ''; } catch(e){ raw = ''; }
+    if(!force && _lastCZSnapshot !== null && raw === _lastCZSnapshot) return;
+    _lastCZSnapshot = raw;
+    if(!raw) return;
+
+    var cz = {};
+    try { cz = JSON.parse(raw); } catch(e){ return; }
+    if(!cz || typeof cz !== 'object') return;
+
+    if(cz.name){
+        document.querySelectorAll('.logo-main').forEach(function(el){ el.textContent = cz.name; });
+        document.title = cz.name + (cz.tag ? ' ' + cz.tag : '');
+    }
+    if(cz.tag){
+        document.querySelectorAll('.logo-sub').forEach(function(el){ el.textContent = cz.tag; });
+    }
+    if(cz.c1 && /^#[0-9a-f]{3,8}$/i.test(cz.c1)){
+        document.documentElement.style.setProperty('--blue-main', cz.c1);
+    }
+    if(cz.c2 && /^#[0-9a-f]{3,8}$/i.test(cz.c2)){
+        document.documentElement.style.setProperty('--yellow-main', cz.c2);
+    }
+
+    var quizLink = document.getElementById('navQuizLink');
+    var grantStart = document.querySelector('.grant-start-btn');
+    if(quizLink) quizLink.style.display = (cz.quiz === false) ? 'none' : '';
+    if(grantStart) grantStart.style.display = (cz.quiz === false) ? 'none' : '';
+
+    var grantBanner = document.querySelector('.grant-banner');
+    if(grantBanner) grantBanner.style.display = (cz.grant === false) ? 'none' : '';
+
+    var navEco = document.getElementById('navEcoLink');
+    var ctaEco = document.getElementById('openEcoSchool');
+    if(navEco) navEco.style.display = (cz.eco === false) ? 'none' : '';
+    if(ctaEco) ctaEco.style.display = (cz.eco === false) ? 'none' : '';
+
+    var signupBtn = document.getElementById('openSignup');
+    if(signupBtn) signupBtn.style.display = (cz.reg === false) ? 'none' : '';
+}
+
+var _lastAnnSnapshot = null;
+function loadAnnouncementsFromAdmin(force){
+    var box = document.getElementById('siteAnnouncements');
+    if(!box) return;
+
+    var raw = '';
+    try { raw = localStorage.getItem('admAnn') || ''; } catch(e){ raw = ''; }
+    if(!force && _lastAnnSnapshot !== null && raw === _lastAnnSnapshot) return;
+    _lastAnnSnapshot = raw;
+
+    var anns = [];
+    try { anns = JSON.parse(raw || '[]'); } catch(e){ anns = []; }
+    if(!Array.isArray(anns) || !anns.length){
+        box.style.display = 'none';
+        box.innerHTML = '';
+        return;
+    }
+
+    var styles = {
+        info: { bg: 'rgba(59,130,246,0.1)', bd: 'rgba(59,130,246,0.35)', ic: 'ℹ️', clr: '#1d4ed8' },
+        warn: { bg: 'rgba(245,158,11,0.12)', bd: 'rgba(245,158,11,0.4)', ic: '⚠️', clr: '#b45309' },
+        ok:   { bg: 'rgba(16,185,129,0.12)', bd: 'rgba(16,185,129,0.38)', ic: '✅', clr: '#047857' }
+    };
+
+    box.style.display = 'grid';
+    box.style.gap = '0.75rem';
+    box.innerHTML = anns.slice(0, 5).map(function(a){
+        var st = styles[a.type] || styles.info;
+        return '<div style="display:flex;align-items:flex-start;gap:.85rem;padding:1rem 1.2rem;border-radius:14px;background:' + st.bg + ';border:1.5px solid ' + st.bd + ';box-shadow:0 6px 20px rgba(0,51,102,0.06)">' +
+            '<span style="font-size:1.3rem;line-height:1.2">' + st.ic + '</span>' +
+            '<div style="flex:1">' +
+                '<div style="display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap">' +
+                    '<strong style="color:' + st.clr + ';font-size:.95rem">' + escFacHtml(a.title) + '</strong>' +
+                    '<span style="font-size:.75rem;color:#64748b">' + escFacHtml(a.date || '') + '</span>' +
+                '</div>' +
+                '<p style="margin:.25rem 0 0;color:#334155;font-size:.86rem;line-height:1.55">' + escFacHtml(a.msg) + '</p>' +
+            '</div>' +
+        '</div>';
+    }).join('');
+}
+
+applySiteCustomize(true);
+loadAnnouncementsFromAdmin(true);
+
+</script>
+</body>
+</html>
